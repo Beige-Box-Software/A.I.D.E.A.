@@ -31,9 +31,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      # Plain Node scripts over packages/agent-review/src/board; nothing to install.
+      # Plain Node scripts over packages/aidea-board/src/board; nothing to install.
       - run: npm run check:board
-        working-directory: packages/agent-review
+        working-directory: packages/aidea-board
 
   package:
     name: CLI and skill (typecheck, tests, skill script is current)
@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: packages/agent-review
+        working-directory: packages/aidea-board
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

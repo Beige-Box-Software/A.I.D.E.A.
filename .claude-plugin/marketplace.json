@@ -1,17 +1,20 @@
 {
-  "name": "agent-review",
+  "name": "aidea",
   "owner": {
     "name": "papamills86-moon"
   },
   "metadata": {
-    "description": "The Agent Review Board: a board of expert reviewers that turns an idea into one prompt a coding agent can execute."
+    "description": "A.I.D.E.A.: a board of expert reviewers that turns an idea into one prompt a coding agent can execute."
   },
   "plugins": [
     {
-      "name": "agent-review",
-      "source": "./skills/agent-review",
-      "description": "A board of expert reviewers turns an idea, spec or change into one prompt a coding agent can execute. Runs inside your coding agent with no API key.",
+      "name": "aidea",
+      "source": "./skills/aidea",
+      "description": "A board of expert reviewers turns an idea, spec or change into one prompt a coding agent can execute. Runs inside your coding agent with no API key. Formerly agent-review.",
       "strict": false
     }
-  ]
+  ],
+  "renames": {
+    "agent-review": "aidea"
+  }
 }

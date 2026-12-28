@@ -10,9 +10,9 @@ This is a one-person project. Expect a first answer within about a week.
 
 The parts people install and run on their own machine are in scope:
 
-- the skill (`skills/agent-review/`) and its bundled script,
-- the command-line tool (`packages/agent-review/`),
-- the board logic both are built from (`packages/agent-review/src/board/`).
+- the skill (`skills/aidea/`) and its bundled script,
+- the command-line tool (`packages/aidea-board/`),
+- the board logic both are built from (`packages/aidea-board/src/board/`).
 
 Reports that are especially useful:
 

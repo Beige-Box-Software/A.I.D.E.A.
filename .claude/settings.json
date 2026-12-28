@@ -1,6 +1,6 @@
 {
   "extraKnownMarketplaces": {
-    "agent-review": {
+    "aidea": {
       "source": {
         "source": "github",
         "repo": "papamills86-moon/agent-review"
@@ -9,6 +9,6 @@
     }
   },
   "enabledPlugins": {
-    "agent-review@agent-review": true
+    "aidea@aidea": true
   }
 }
