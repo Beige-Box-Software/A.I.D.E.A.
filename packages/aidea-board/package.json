@@ -28,10 +28,11 @@
     "prepare": "node build.mjs"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
-    "@types/node": "^22.20.7",
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@types/node": "^22.20.8",
+    "acorn": "^8.19.2",
     "esbuild": "^0.28.2",
-    "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
