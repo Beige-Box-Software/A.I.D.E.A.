@@ -1,27 +1,27 @@
 # CLAUDE.md
 
-The Agent Review Board turns an idea into one prompt a coding agent can execute, by way of a board of expert reviewers. It ships two ways: an Agent Skill (also a Claude Code plugin) that uses the coding agent's own model, and a CLI that uses the person's own Anthropic key.
+A.I.D.E.A. (formerly the Agent Review Board) turns an idea into one prompt a coding agent can execute, by way of a board of expert reviewers. It ships two ways: an Agent Skill (also a Claude Code plugin) that uses the coding agent's own model, and a CLI that uses the person's own Anthropic key.
 
 ## Commands
 
-The repository root has no `package.json`: run everything in `packages/agent-review`. Development needs Node 22.18 or newer; the built scripts run on Node 20+.
+The repository root has no `package.json`: run everything in `packages/aidea-board`. Development needs Node 22.18 or newer; the built scripts run on Node 20+.
 
 ```bash
 npm install            # also builds dist/ and the skill's script
 npm run check          # what CI runs: board checks, typecheck, tests, "the committed skill script is current"
 npm run check:board    # the five offline board scripts alone; needs no install
-npm run build          # after any change to src/; commit skills/agent-review/scripts/agent-review.mjs with it
-AGENT_REVIEW_PROVIDER=mock node dist/agent-review-board.mjs run "an idea"   # the whole flow, canned answers
+npm run build          # after any change to src/; commit skills/aidea/scripts/aidea.mjs with it
+AIDEA_BOARD_PROVIDER=mock node dist/aidea-board.mjs run "an idea"   # the whole flow, canned answers
 ```
 
 None of these calls a model or needs a key. A paid end-to-end run is the CLI with a real key.
 
 ## Where a change goes
 
-- What the board does (reviewers, selection, tiers, prompts, parsing, model table): `packages/agent-review/src/board/`, which has its own CLAUDE.md. The rest of `src/` imports it only through `src/core/board.ts` and `src/core/board-limits.ts` and never copies it.
-- `skills/agent-review/scripts/agent-review.mjs` is built. Never edit it by hand.
-- Everything in `skills/agent-review/` is installed on users' machines with the plugin. Keep development notes out of it.
-- The JSON the harness commands print, the flags and the exit codes are what `skills/agent-review/SKILL.md` tells agents to rely on, and no test compares them. Change them together with SKILL.md, the help texts in `src/cli/main.ts` and `src/cli/bin-skill.ts`, and both READMEs.
+- What the board does (reviewers, selection, tiers, prompts, parsing, model table): `packages/aidea-board/src/board/`, which has its own CLAUDE.md. The rest of `src/` imports it only through `src/core/board.ts` and `src/core/board-limits.ts` and never copies it.
+- `skills/aidea/scripts/aidea.mjs` is built. Never edit it by hand.
+- Everything in `skills/aidea/` is installed on users' machines with the plugin. Keep development notes out of it.
+- The JSON the harness commands print, the flags and the exit codes are what `skills/aidea/SKILL.md` tells agents to rely on, and no test compares them. Change them together with SKILL.md, the help texts in `src/cli/main.ts` and `src/cli/bin-skill.ts`, and both READMEs.
 - A built-in reviewer: follow `design/adding-a-reviewer.md`. The other files in `design/` say in their Status line what is built.
 - A session in this repository loads the published skill from `main`, not your working tree. To try a change, run the built script by its path; for a change to SKILL.md, read the working-tree file and follow it instead of invoking the skill.
 
@@ -36,6 +36,7 @@ The comments in the files named here explain them, and most have tests.
 - **The safety screen** is skipped only by the person's own `--no-enhance`. No tier turns it off, and `continue` has no `--no-enhance` because a model wrote part of its idea. The screen reads the person's full text, never the summary. A screen that was refused, failed, cut off or repaired counts as `caution` at least, never `clean`. The Scope Cutter gets the person's original words only when the screen was clean or never ran.
 - **Nothing is faked.** A call that failed for a reason that may pass leaves no result, so `resume` or `retry` redoes it, and the brief is never written from a partial board. Any placeholder is named in the warnings.
 - **The person chooses** the tier, the ending (`--outcome`), whether there is another round and on which direction. The tool may mention an option (in `board` output, the warnings or `continue_usage`), in fixed words and names from this build, never with text from the request, never in `prompt.md` and never with a `--direction` filled in.
+- **The old name keeps working.** The product was `agent-review` until December 2026. The skill, plugin and marketplace are `aidea`; the CLI, package, folders and variables are `aidea-board` / `AIDEA_BOARD_*`, because `aidea` on npm is another tool that owns that command, `AIDEA_HOME` and `~/.aidea`. `src/storage/paths.ts` falls back to the old folders and variables, and `renames` in `.claude-plugin/marketplace.json` moves old plugin installs: never remove an entry from either.
 - **Token tracking** is never optional and never removed. Every API call is recorded, also one that failed or was cancelled after the stream started: in a run it goes to `usage.jsonl` (marked `partial`). `agents generate` has no run and only prints its tokens; a failed call there prints none yet, which is a gap to fix, not a pattern to copy.
 
 ## Do not add without discussion

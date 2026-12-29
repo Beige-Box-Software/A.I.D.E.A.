@@ -20,9 +20,9 @@ It is chosen by the person, per run. The default ending does not change.
 ## What the person does
 
 ```bash
-agent-review-board run --outcome ideation "an idea"          # API mode
-agent-review.mjs start --outcome ideation --idea-file ...    # harness mode
-agent-review-board regenerate <run> --outcome ideation       # from a finished run's reviews, one call
+aidea-board run --outcome ideation "an idea"          # API mode
+aidea.mjs start --outcome ideation --idea-file ...    # harness mode
+aidea-board regenerate <run> --outcome ideation       # from a finished run's reviews, one call
 ```
 
 `--outcome` takes `prompt` (default) or `ideation`. It is stored in `run.json` under `options.outcome`, rebuilt on read like every other field, and anything but those two words is refused.

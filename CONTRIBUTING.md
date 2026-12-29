@@ -6,9 +6,9 @@ Thanks for looking. This is a one-person project, so small, focused pull request
 
 | You want to change | Edit | Not |
 |--------------------|------|-----|
-| What the board does: reviewers, board selection, prompts, parsing, the model table | `packages/agent-review/src/board/` | anywhere else in the package (`src/` imports these files only through `src/core/board.ts` and `src/core/board-limits.ts` and never copies them) |
-| The command-line tool, run folders, key handling, the skill's script | the rest of `packages/agent-review/src/` | `skills/agent-review/scripts/agent-review.mjs` (it is built, never edited by hand) |
-| What the skill tells an agent to do | `skills/agent-review/SKILL.md` | |
+| What the board does: reviewers, board selection, prompts, parsing, the model table | `packages/aidea-board/src/board/` | anywhere else in the package (`src/` imports these files only through `src/core/board.ts` and `src/core/board-limits.ts` and never copies them) |
+| The command-line tool, run folders, key handling, the skill's script | the rest of `packages/aidea-board/src/` | `skills/aidea/scripts/aidea.mjs` (it is built, never edited by hand) |
+| What the skill tells an agent to do | `skills/aidea/SKILL.md` | |
 
 Adding a built-in reviewer has its own steps and checks: see [design/adding-a-reviewer.md](design/adding-a-reviewer.md).
 
@@ -19,23 +19,23 @@ The files in `src/board/` must stay portable: no Node, network or npm imports, `
 Node.js 22.18 or newer. Nothing here calls a model or needs a key.
 
 ```bash
-cd packages/agent-review
+cd packages/aidea-board
 npm install
 npm run check                      # board checks (selection, prompts, parsing), typecheck, tests, and "the committed skill script is current"
 ```
 
-After any change to `packages/agent-review/src/`, rebuild and commit the skill's script, or the last check fails:
+After any change to `packages/aidea-board/src/`, rebuild and commit the skill's script, or the last check fails:
 
 ```bash
-cd packages/agent-review
+cd packages/aidea-board
 npm run build
-git add ../../skills/agent-review/scripts/agent-review.mjs
+git add ../../skills/aidea/scripts/aidea.mjs
 ```
 
 To try the whole flow with canned answers and no key:
 
 ```bash
-AGENT_REVIEW_PROVIDER=mock node dist/agent-review-board.mjs run "an idea"
+AIDEA_BOARD_PROVIDER=mock node dist/aidea-board.mjs run "an idea"
 ```
 
 ## Ground rules

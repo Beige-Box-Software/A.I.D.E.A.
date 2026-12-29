@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /packages/agent-review
+    directory: /packages/aidea-board
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

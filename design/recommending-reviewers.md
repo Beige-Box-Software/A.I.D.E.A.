@@ -1,6 +1,6 @@
 # Design note: recommending new expert reviewers based on use
 
-Status: a second line was added to the hint on 2026-12-02 (see "Built-in reviewers that came close" below). The first signal is built (the maintainer said yes to it on 2026-12-01): `noSpecialistMatched()` and `COVERAGE_HINT` in `packages/agent-review/src/core/stages.ts`, printed by `board` and added to a finished run's warnings. Everything else in this note is design only. It was asked for by the board's review of the roster-expansion idea (2026-12-01), which approved hand-written reviewers and held this part back until a person decided.
+Status: a second line was added to the hint on 2026-12-02 (see "Built-in reviewers that came close" below). The first signal is built (the maintainer said yes to it on 2026-12-01): `noSpecialistMatched()` and `COVERAGE_HINT` in `packages/aidea-board/src/core/stages.ts`, printed by `board` and added to a finished run's warnings. Everything else in this note is design only. It was asked for by the board's review of the roster-expansion idea (2026-12-01), which approved hand-written reviewers and held this part back until a person decided.
 
 ## The problem
 
@@ -44,7 +44,7 @@ One line after the board is printed, in both modes:
 
 ```
 No specialist on this board matched your request. If a field is missing, you can add a reviewer for it:
-  agent-review-board agents generate "<profession>" --why "<what it should catch>"      (one small paid call, prints a draft)
+  aidea-board agents generate "<profession>" --why "<what it should catch>"      (one small paid call, prints a draft)
   or write one by hand: see references/reviewers.md
 ```
 
@@ -93,7 +93,7 @@ Zero model calls for the suggestion. A draft through `agents generate` is one Ha
 - **Have a model name the missing experts after every run.** This is the old gap analysis, switched off in the hosted version because its recommendations led nowhere. It costs a call per run and produces instruction text nobody asked for. It could return as an opt-in command (`agents suggest <run>`), never as a default step.
 - **Pool usage across all users to find missing experts.** Better signal, and it is how the built-in roster should eventually grow. It needs a server, consent, a retention rule and a decision about what a "usage signal" is when the usage is confidential ideas. The tool has no server now, on purpose. The honest substitute today is a GitHub issue template: "the board had no reviewer for my field".
 - **Seat a suggested reviewer for one run to try it.** Rejected: that is model-written text reaching the board without a person reading it.
-- **Share approved reviewers between people.** A project can already ship reviewers in `.agent-review/agents/`, off unless the person passes `--project-agents`. Anything wider is a shared pool, and anyone who can add to a shared pool can shape other people's boards.
+- **Share approved reviewers between people.** A project can already ship reviewers in `.aidea-board/agents/`, off unless the person passes `--project-agents`. Anything wider is a shared pool, and anyone who can add to a shared pool can shape other people's boards.
 
 ## Risks
 

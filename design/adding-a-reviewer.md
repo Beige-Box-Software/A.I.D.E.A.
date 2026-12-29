@@ -2,15 +2,15 @@
 
 How the first batch of software specialties (mobile, accessibility, performance, payments, developer tools) was added, written so the next batch, or a field outside software, follows the same steps. The second batch (ux, privacy, legal, support, analytics: lenses on a software idea that are not about its code) followed them. Nothing here calls a model or needs a key.
 
-A reviewer you only want for yourself does not need any of this: write a Markdown file and run `agents add` (see [skills/agent-review/references/reviewers.md](../skills/agent-review/references/reviewers.md)). This page is for reviewers that ship with the board.
+A reviewer you only want for yourself does not need any of this: write a Markdown file and run `agents add` (see [skills/aidea/references/reviewers.md](../skills/aidea/references/reviewers.md)). This page is for reviewers that ship with the board.
 
 ## What a reviewer is
 
-One entry in `REVIEWERS` in `packages/agent-review/src/board/reviewers.ts`. That file is the only place a built-in reviewer is defined; the command-line tool and the skill's script are built from it and never copy it.
+One entry in `REVIEWERS` in `packages/aidea-board/src/board/reviewers.ts`. That file is the only place a built-in reviewer is defined; the command-line tool and the skill's script are built from it and never copy it.
 
 | Field | Rule |
 |-------|------|
-| `id` | Lowercase, one word, letters and digits (`payments`, `devtools`). Not an existing id, and not a name the board uses for its own steps (`RESERVED_IDS` in `packages/agent-review/src/storage/agents-store.ts`). |
+| `id` | Lowercase, one word, letters and digits (`payments`, `devtools`). Not an existing id, and not a name the board uses for its own steps (`RESERVED_IDS` in `packages/aidea-board/src/storage/agents-store.ts`). |
 | `name` | The title shown on the board and cited in the verdict. Keep it under 28 characters so `agents list` stays aligned. |
 | `tags` | Three to five words shown on the board. They do not seat a built-in reviewer; triggers do. |
 | `default_on` | `false`. Four reviewers are always seated already, and each seat is a model call on every run. |
@@ -53,26 +53,26 @@ Write it like the others: the title, then the lens in one or two sentences, then
 Write these first and watch them fail.
 
 1. **An idea that seats it.** Add `eval/ideas/NN-<name>.json` with an idea in the field, `expect.board_includes` naming the new id and `expect.board_excludes` naming the reviewers that must stay off. `what_good_looks_like` lists what a good coding prompt for that idea covers.
-2. **Sentences that must not seat it.** In `packages/agent-review/scripts/check-selection.ts`, add to `nearMisses` the everyday sentences that use its words in another sense, and to `directHits` one plain sentence in its field.
+2. **Sentences that must not seat it.** In `packages/aidea-board/scripts/check-selection.ts`, add to `nearMisses` the everyday sentences that use its words in another sense, and to `directHits` one plain sentence in its field.
 3. **The boards that must not move.** The original ideas carry `expect.board_is`, the exact board in order. If one changes, either narrow the triggers or explain the change in the pull request.
-4. **The refused ids.** Add the id to the list in the `reviewer files` test in `packages/agent-review/test/unit.test.ts`.
+4. **The refused ids.** Add the id to the list in the `reviewer files` test in `packages/aidea-board/test/unit.test.ts`.
 
 Then:
 
 ```bash
-cd packages/agent-review
+cd packages/aidea-board
 npm run check:board                # selection, prompts, parsing, the brief; needs no install
 npm install
 npm run build                      # rebuilds the skill's script from src/
 npm run check                      # board checks, typecheck, tests, "the committed skill script is current"
-git add ../../skills/agent-review/scripts/agent-review.mjs
+git add ../../skills/aidea/scripts/aidea.mjs
 ```
 
 Preview a board and run the whole flow with canned answers:
 
 ```bash
-node dist/agent-review-board.mjs board "Add paid plans with Stripe and refunds"
-AGENT_REVIEW_PROVIDER=mock node dist/agent-review-board.mjs run --no-enhance "Add paid plans with Stripe and refunds"
+node dist/aidea-board.mjs board "Add paid plans with Stripe and refunds"
+AIDEA_BOARD_PROVIDER=mock node dist/aidea-board.mjs run --no-enhance "Add paid plans with Stripe and refunds"
 ```
 
 The mock run proves the reviewer is seated, reviewed, cited in the prompt's footer and recorded in `usage.jsonl`. It does not prove the prompt is any good: the mock answers are canned. Judging a new reviewer's findings takes a paid run with a real key, which a maintainer does by hand.
