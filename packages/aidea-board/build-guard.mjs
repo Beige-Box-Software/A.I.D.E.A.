@@ -1,7 +1,7 @@
 // What the skill's key-free script must not contain. build.mjs refuses to write the script when
 // skillBuildLeaks() returns anything; test/review3.test.ts feeds it code directly.
 
-import { parse } from "acorn";
+import ts from "typescript";
 
 // The skill build must not reach the network, run commands or read a key. These checks are a tripwire
 // for a change that brings such code in by accident, not a sandbox: node:fs alone can read and write
@@ -33,16 +33,15 @@ const forbiddenNames = new Set([
 ]);
 
 function forbiddenCode(code) {
-  // Throws on text that is not a valid module: a script the guard cannot read is not one to ship.
-  const program = parse(code, { ecmaVersion: "latest", sourceType: "module" });
+  const source = ts.createSourceFile("aidea.mjs", code, ts.ScriptTarget.ES2022, false, ts.ScriptKind.JS);
   const found = new Set();
   const visit = (node) => {
-    if (node.type === "Identifier" && forbiddenNames.has(node.name)) found.add(node.name);
-    else if (node.type === "ImportExpression") found.add("import()");
-    else if (node.type === "MemberExpression" && node.computed && node.object.type === "Identifier" && node.object.name === "process") found.add("process[...]");
-    for (const child of Object.values(node).flat()) if (child && typeof child.type === "string") visit(child);
+    if (ts.isIdentifier(node) && forbiddenNames.has(node.text)) found.add(node.text);
+    else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) found.add("import()");
+    else if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "process") found.add("process[...]");
+    ts.forEachChild(node, visit);
   };
-  visit(program);
+  visit(source);
   return [...found].sort();
 }
 
