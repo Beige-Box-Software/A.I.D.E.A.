@@ -155,7 +155,7 @@ export function mergeModelTable(
 }
 
 export const CONFIG_TEMPLATE = `{
-  "//": "A.I.D.E.A. user config. Keys: anthropic, models, concurrency, projectAgents, tier. See the README.",
+  "//": "AIDEA user config. Keys: anthropic, models, concurrency, projectAgents, tier. See the README.",
   "anthropic": {
     "apiKeyCommand": "security find-generic-password -s anthropic-api-key -w"
   },

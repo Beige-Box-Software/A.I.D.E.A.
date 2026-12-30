@@ -1,13 +1,13 @@
 ---
 name: aidea
-description: Reviews an idea, spec, plan or code change with a board of expert reviewers (security, QA, scope, platform cost, and others picked for the request) and turns their findings into one prompt a coding agent can execute, with requirements, guardrails, a plan, acceptance criteria and open questions. For an idea that is still early it can end in an ideation report instead (directions the idea could take and what to decide first), and take a chosen direction into another round. Use when the person wants an idea reviewed, pressure-tested, explored or turned into a build brief before any code is written, or asks for A.I.D.E.A. or the agent review board.
+description: Reviews an idea, spec, plan or code change with a board of expert reviewers (security, QA, scope, platform cost, and others picked for the request) and turns their findings into one prompt a coding agent can execute, with requirements, guardrails, a plan, acceptance criteria and open questions. For an idea that is still early it can end in an ideation report instead (directions the idea could take and what to decide first), and take a chosen direction into another round. Use when the person wants an idea reviewed, pressure-tested, explored or turned into a build brief before any code is written, or asks for AIDEA or the agent review board.
 license: MIT
 compatibility: Needs Node.js 20 or newer and a shell. Writes its working files under .aidea-board/ in the current folder (or .agent-review/, its old name, where a project already has that). Makes no network calls and needs no API key; the agent running the skill does the model work.
 ---
 
-# A.I.D.E.A.
+# AIDEA
 
-A.I.D.E.A. (Artificial Intelligence Does Everything Anyway) was called the Agent Review Board. You run a review board on the person's idea and come back with one coding-agent prompt. A small script keeps the state; you (and your subagents, if you have them) do the thinking. The script never calls a model and never reads a key, so this costs only your own usage: about 12 to 16 short writing tasks per idea at the standard tier, about 7 at `quick`.
+AIDEA (Artificial Intelligence Does Everything Anyway) was called the Agent Review Board. You run a review board on the person's idea and come back with one coding-agent prompt. A small script keeps the state; you (and your subagents, if you have them) do the thinking. The script never calls a model and never reads a key, so this costs only your own usage: about 12 to 16 short writing tasks per idea at the standard tier, about 7 at `quick`.
 
 ## The script
 

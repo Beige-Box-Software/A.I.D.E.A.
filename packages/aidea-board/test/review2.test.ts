@@ -240,7 +240,7 @@ test("a board with a reviewer this build does not have fails the step instead of
     store.writeJson("board.json", { ...board, members: [...board.members, { id: "oldreviewer", name: "Old Reviewer", tags: [], confidence: 1, reason: "x", pinned: false, custom: false, score: 0 }] });
     const step = advance(store, hctx);
     assert.equal(step.kind, "failed");
-    assert.match(failure(step).reason, /oldreviewer, which this version of A.I.D.E.A. does not have/);
+    assert.match(failure(step).reason, /oldreviewer, which this version of AIDEA does not have/);
     assert.equal(failure(step).retryable, false);
 
     store.writeJson("board.json", { members: "not a list" });

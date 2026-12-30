@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A.I.D.E.A. (formerly the Agent Review Board) turns an idea into one prompt a coding agent can execute, by way of a board of expert reviewers. It ships two ways: an Agent Skill (also a Claude Code plugin) that uses the coding agent's own model, and a CLI that uses the person's own Anthropic key.
+AIDEA (formerly the Agent Review Board) turns an idea into one prompt a coding agent can execute, by way of a board of expert reviewers. It ships two ways: an Agent Skill (also a Claude Code plugin) that uses the coding agent's own model, and a CLI that uses the person's own Anthropic key.
 
 ## Commands
 
@@ -37,7 +37,7 @@ The comments in the files named here explain them, and most have tests.
 - **Nothing is faked.** A call that failed for a reason that may pass leaves no result, so `resume` or `retry` redoes it, and the brief is never written from a partial board. Any placeholder is named in the warnings.
 - **The person chooses** the tier, the ending (`--outcome`), whether there is another round and on which direction. The tool may mention an option (in `board` output, the warnings or `continue_usage`), in fixed words and names from this build, never with text from the request, never in `prompt.md` and never with a `--direction` filled in.
 - **The old name keeps working.** The product was `agent-review` until December 2026. The skill, plugin and marketplace are `aidea`; the CLI, package, folders and variables are `aidea-board` / `AIDEA_BOARD_*`, because `aidea` on npm is another tool that owns that command, `AIDEA_HOME` and `~/.aidea`. `src/storage/paths.ts` falls back to the old folders and variables, and `renames` in `.claude-plugin/marketplace.json` moves old plugin installs: never remove an entry from either.
-- **The repository name ends in a dot** (`Beige-Box-Software/A.I.D.E.A.`), and the address without it does not exist. Never write it as a bare URL, because GitHub leaves the dot out of the link: use `[text](url)` or `<url>`. Give `git clone` a folder name, because Windows does not keep a trailing dot in one.
+- **The old addresses keep working** only through GitHub's redirects. The repository was `papamills86-moon/agent-review`, then `Beige-Box-Software/A.I.D.E.A.`, and is now `Beige-Box-Software/AIDEA`. A new repository or fork under an old address would end its redirect and cut off the installs that use it. The product name was written with dots until 2026-12-30; `eval/` keeps that spelling because it records what was run.
 - **Token tracking** is never optional and never removed. Every API call is recorded, also one that failed or was cancelled after the stream started: in a run it goes to `usage.jsonl` (marked `partial`). `agents generate` has no run and only prints its tokens; a failed call there prints none yet, which is a gap to fix, not a pattern to copy.
 
 ## Do not add without discussion

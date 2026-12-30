@@ -1,4 +1,4 @@
-# A.I.D.E.A.
+# AIDEA
 
 **Artificial Intelligence Does Everything Anyway.** Formerly the Agent Review Board; if you installed it under that name, see [Coming from agent-review](#coming-from-agent-review).
 
@@ -16,7 +16,7 @@ The skill is the folder [`skills/aidea`](skills/aidea/SKILL.md). It needs Node.j
 **Claude Code**, as a plugin:
 
 ```
-/plugin marketplace add Beige-Box-Software/A.I.D.E.A.
+/plugin marketplace add Beige-Box-Software/AIDEA
 /plugin install aidea@aidea
 ```
 
@@ -28,7 +28,7 @@ The plugin declares no version, so it follows this repository's commits: `/plugi
 {
   "extraKnownMarketplaces": {
     "aidea": {
-      "source": { "source": "github", "repo": "Beige-Box-Software/A.I.D.E.A." },
+      "source": { "source": "github", "repo": "Beige-Box-Software/AIDEA" },
       "autoUpdate": true
     }
   },
@@ -49,7 +49,7 @@ This does less than it looks like, on purpose: Claude Code does not let a reposi
 - **In Claude Code cloud sessions** (claude.ai/code), the file does nothing: a cloud session does not add the marketplaces a repository declares. Either add the plugin to your claude.ai account, or put these two lines in your cloud environment's setup script, which installs the current version from GitHub when each session starts (the commands were run in a cloud container and the skill loaded in the next session there; running them from a setup script has not been tried):
 
   ```bash
-  claude plugin marketplace add Beige-Box-Software/A.I.D.E.A. || true
+  claude plugin marketplace add Beige-Box-Software/AIDEA || true
   claude plugin install aidea@aidea || true
   ```
 
@@ -58,18 +58,18 @@ This repository carries the same `.claude/settings.json`, so a session here load
 **Any agent that reads Agent Skills**, with the cross-agent installer (it needs Node 22.20+ and asks which agents to install for):
 
 ```bash
-npx skills add Beige-Box-Software/A.I.D.E.A. --skill aidea
+npx skills add Beige-Box-Software/AIDEA --skill aidea
 ```
 
 **By hand**: copy the folder into the skills folder your agent reads.
 
 ```bash
-git clone https://github.com/Beige-Box-Software/A.I.D.E.A..git aidea    # both dots belong: the repository name ends in one
-cp -R aidea/skills/aidea ~/.agents/skills/    # Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, goose, Amp, Zed, Devin/Windsurf, Kilo
-cp -R aidea/skills/aidea ~/.claude/skills/    # Claude Code (also read by Copilot, Cursor, OpenCode, goose, Amp and Cline)
+git clone https://github.com/Beige-Box-Software/AIDEA.git
+cp -R AIDEA/skills/aidea ~/.agents/skills/    # Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, goose, Amp, Zed, Devin/Windsurf, Kilo
+cp -R AIDEA/skills/aidea ~/.claude/skills/    # Claude Code (also read by Copilot, Cursor, OpenCode, goose, Amp and Cline)
 ```
 
-Then ask your agent to review an idea, for example: "Run A.I.D.E.A. on this: shareable weekly meal plans for our recipe app."
+Then ask your agent to review an idea, for example: "Run AIDEA on this: shareable weekly meal plans for our recipe app."
 
 ### Which agents this has been tried in
 
@@ -82,7 +82,7 @@ Then ask your agent to review an idea, for example: "Run A.I.D.E.A. on this: sha
 
 ### Coming from agent-review
 
-The project was renamed in December 2026. The plugin and the skill are now `aidea`; the command-line tool, its folders and its variables are `aidea-board` (`aidea` on npm, with its command and `~/.aidea` folder, belongs to another project). The GitHub repository moved from `papamills86-moon/agent-review` to `Beige-Box-Software/A.I.D.E.A.` (the last dot is part of the name). GitHub redirects the old address, so installs and checkouts made with it still update.
+The project was renamed in December 2026. The plugin and the skill are now `aidea`; the command-line tool, its folders and its variables are `aidea-board` (`aidea` on npm, with its command and `~/.aidea` folder, belongs to another project). The GitHub repository moved from `papamills86-moon/agent-review` to `Beige-Box-Software/AIDEA`, by way of `Beige-Box-Software/A.I.D.E.A.`. GitHub redirects both old addresses, so installs and checkouts made with them still update.
 
 **Your key, settings, reviewers and runs stay where they are and keep working.** An `agent-review` settings folder and a project's `.agent-review/` folder are used until one with the new name stands in their place, and `AGENT_REVIEW_*` variables still count when the new one is not set. To move a folder, rename it (`~/.config/agent-review` to `~/.config/aidea-board`, `.agent-review` to `.aidea-board`); `doctor` says which are in use.
 
@@ -97,7 +97,7 @@ What to do depends on how you installed it:
 
 A setup script or `.claude/settings.json` that names `agent-review` needs the new names from the sections above. A script line that ends in `|| true` hides that it stopped working.
 
-If you added the marketplace as `aidea` from the old address, there is nothing to change. Claude Code refuses to add it again from the new one while the old entry is there; to switch, run `claude plugin marketplace remove aidea` (this also uninstalls the plugin), then install it as shown above.
+If you added the marketplace as `aidea` from an old address, there is nothing to change. Claude Code refuses to add it again from the new one while the old entry is there; to switch, run `claude plugin marketplace remove aidea` (this also uninstalls the plugin), then install it as shown above.
 
 ## What a run looks like
 

@@ -308,7 +308,7 @@ export function renderIdeation(report: IdeationReport, reviews: CleanReview[], v
   const reviewers = reviews.filter((r) => !r.refused).map((r) => r.name);
   out.push(
     "---",
-    `_Written by A.I.D.E.A. from ${reviewers.length} expert review${reviewers.length === 1 ? "" : "s"}` +
+    `_Written by AIDEA from ${reviewers.length} expert review${reviewers.length === 1 ? "" : "s"}` +
       (reviewers.length ? ` (${reviewers.join(", ")})` : "") +
       (verdict
         ? `. Board verdict: ${verdict.verdict.replace(/_/g, " ")}, overall risk ${verdict.overall_risk}${verdict.partial ? " (the verdict was incomplete)" : ""}.`

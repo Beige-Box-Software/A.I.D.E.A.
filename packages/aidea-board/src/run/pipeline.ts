@@ -546,7 +546,7 @@ function advanceRun(store: RunStore, ctx: PipelineContext): Step {
   if (missing.length > 0) return notLoaded(missing, "This run's board includes");
   // A built-in this build does not have (a run from another version, or an edited board): same rule, never review without it silently.
   const gone = board.members.filter((m) => !m.custom && !REVIEWER_BY_ID.has(m.id) && !store.exists(reviewPath(m.id))).map((m) => m.id);
-  if (gone.length > 0) return failedFinal(`This run's board includes ${gone.join(", ")}, which this version of A.I.D.E.A. does not have. Start a new run.`);
+  if (gone.length > 0) return failedFinal(`This run's board includes ${gone.join(", ")}, which this version of AIDEA does not have. Start a new run.`);
 
   // ── Reviews ──
   let reviewInput = request;
