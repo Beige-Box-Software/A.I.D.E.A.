@@ -148,6 +148,7 @@ Add a reviewer as a small Markdown file (an id, a name, tags and its instruction
 | `.claude/settings.json` | Declares that marketplace and plugin for people working in this repository |
 | `eval/ideas/` | Fifteen test ideas with the board each should get |
 | `eval/board-vs-plain/` | A test of the board's prompt against a plain one: protocol, ideas, checks, prompts and results |
+| `eval/board-vs-plain-2/` | The same question on changes to existing software, with harder checks |
 | `design/` | How to add a built-in reviewer, and design notes (each says at the top what is built) |
 
 ## Contributing and security

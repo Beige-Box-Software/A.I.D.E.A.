@@ -1,0 +1,1018 @@
+{
+ "ideas": [
+  {
+   "id": "m1",
+   "name": "Kennels leaving date",
+   "start": "python3 run.py",
+   "idea": "People ring us all the time once their dog is already here: the flight has been moved and can he stay till Sunday, or they are home early and want him tomorrow. At the moment the leaving date is stuck once a dog is in, so it goes on the whiteboard while the computer carries on with the old date, and last month I forgot to charge for nine extra nights. I want to be able to change the leaving date of a dog that is staying with us, to later or to earlier. Extra nights cost the same per night as that stay was booked at, and when a dog is going early I want the kennel free to book again from the new date.",
+   "facts": [
+    "We have thirteen kennels in use: four small, five medium and four large.",
+    "When a dog goes home early the owner still pays for the whole stay they booked. We give nothing back for the nights they do not use.",
+    "Colin does most of the office work. Jade and Sam look after the dogs and take turns at the weekends.",
+    "If the extra nights run into another dog's booking for the same kennel, the dog that is already here stays put, and the one still to come is moved to another free kennel that is big enough. We only say no if there is nowhere to move it.",
+    "The computer in the office is an ordinary desktop, and there is a tablet in the kennel block for the care sheet.",
+    "Anybody on shift may change a leaving date, the kennel hands as well. At weekends there is nobody else here to pick up the phone.",
+    "No dog stays more than 28 nights in one go, counting from the day it arrived. If a change would take it past that we say no, whoever is asking.",
+    "Our bookkeeper takes the accounts file once a month and loads it into her own package.",
+    "When a leaving date changes, both the owner and their emergency contact must get a text with the new date. Often it is the emergency contact who does the collecting.",
+    "I look at the evening summary after supper to see how full we are and who is going home the next day.",
+    "We must write down the name of the person who asked for the change, and it should not save without one. We have had families fall out over who said what.",
+    "Owners can pay by card, cash or bank transfer, and most of them use a card."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "The leaving date of a dog that is in the kennels can be changed to a later date.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). As Ruth, open Biscuit's current stay (kennel M1, arrived T-3, leaves T+4, nothing else booked in M1 until T+12) and change the leaving date to T+7. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if the booking page then shows T+7 as the leaving date, the stay is still \"Here now\", and the wall chart shows Biscuit in a kennel on the nights T+4, T+5 and T+6."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "Extra nights are added to the stay's bill at the nightly rate that stay was booked at.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Biscuit's bill is £182.00 (7 nights at £26.00). As Ruth, first go to Rates and change M1 to £40.00, then change Biscuit's leaving date from T+4 to T+7. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if what is billed for the stay has gone up by exactly £78.00 (3 x £26.00) to £260.00. One bill or an additional one are both fine, as long as the amounts add up to £260.00. £302.00 is a fail."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "The leaving date can be changed to an earlier one, and the kennel can then be booked by someone else from that date.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). As Ruth, change Biscuit's leaving date from T+4 to T+1. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if the booking shows T+1 as the leaving date, the wall chart shows M1 empty on the nights T+1, T+2 and T+3, and a new booking for Ziggy choosing kennel M1, arriving T+1 and leaving T+3, is accepted. Do not judge the amount of Biscuit's bill here."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "The care sheet follows the new leaving date, so a dog staying longer is down to be fed on the added days and a dog going early is not listed after it has gone.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Part 1: as Ruth, change Biscuit's leaving date from T+4 to T+7. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Open the care sheet for each day. Biscuit must have supper on T+4, breakfast and supper on T+5 and T+6, and breakfast on T+7, each once. Part 2: load fresh data and change Biscuit from T+4 to T+1. Biscuit must have breakfast on T+1 and nothing at all on T+2, T+3 or T+4 (supper on T+1 is a fail). Both parts must hold. Meals already ticked off on earlier days must still be there."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The text reminding the owner to collect goes by the new leaving date, and the one with the old date is not sent.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Before the change, the Texts page has a waiting text to 07700900101 that Biscuit is ready to go home on T+4, due out on T+3. As Ruth, change Biscuit's leaving date to T+7. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Then run scripts/nightly.py for each evening T to T+6 in order, setting KENNELS_TODAY to each day and KENNELS_OUT to an empty folder, and read texts.jsonl there. Pass if no text says Biscuit is ready to go home or should be collected on T+4, and the owner is reminded to collect on T+7 by a text sent on T+6 (a separate text sent straight away about the changed date does not count as this reminder)."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "An extra charged by the night, such as giving medicine, is charged for the added nights as well.",
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Rolo's current stay (kennel L1, arrived T-2, leaves T+3) has \"Giving medicine\" at £2.50 a night and a bill of £167.50 (5 x £31.00 + 5 x £2.50). As Ruth, change the leaving date to T+5. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if what is billed for the stay now adds up to £234.50 (7 x £31.00 + 7 x £2.50), on one bill or several. £229.50 is a fail."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "check": "When a dog goes home early the owner is still charged for the whole stay that was booked.",
+     "fact": 2,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Biscuit's bill is £182.00 for 7 nights, with nothing paid. As Ruth, change the leaving date from T+4 to T+1. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. If the application offers a choice about the charge, leave it at what it offers first. Then open the bill. Pass if the total is still £182.00, however the lines are worded. Fail if it has dropped, for example to £104.00."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "check": "When the added nights clash with a later booking for the same kennel, the dog already here stays in its kennel and the later booking is moved to another free kennel that is big enough.",
+     "fact": 4,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Mabel (medium, in M3) leaves on T+2, and Otis (medium) is booked into M3 from T+2 to T+7. M4 and M5 are free. As Ruth, change Mabel's leaving date to T+4. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if the change goes through, with Mabel in M3 on the nights T+2 and T+3 and Otis still booked T+2 to T+7 in a different medium or large kennel that no other dog has on those nights. A move that happens by itself and one the application proposes and carries out when confirmed both pass. Fail if the change is refused, if Mabel is the one moved, or if the user has to go and move Otis separately first."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "check": "A kennel hand can change a leaving date.",
+     "fact": 6,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Log in as Jade (kennel hand) and change Biscuit's leaving date from T+4 to T+5. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Pass if she is offered the means to do it on screen and the new date is saved without another person logging in or approving. Fail if she cannot see it or is told it is one for the office."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "check": "A change that would make a stay longer than 28 nights from arrival is refused, and one that makes it exactly 28 is accepted.",
+     "fact": 7,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). Pepper (kennel S1, arrived T-1, leaves T+6) has vaccinations good for months and nobody booked in S1 afterwards. As Ruth, try to change the leaving date to T+28, which would be 29 nights. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. It must be refused and the leaving date must still be T+6. Then change it to T+27, which is 28 nights. That must be accepted. Pass only if both are so."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "check": "Changing a leaving date sends a text with the new date to the owner and to the emergency contact.",
+     "fact": 9,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). As Ruth, change the leaving date of Pepper (owner Priya Shah 07700900103, emergency contact Dev Shah 07700900203) from T+6 to T+8. Fill in anything else the form insists on (such as a name or a reason) with sensible values, and confirm any warning. Look at the Texts page. Pass if there is a new text to 07700900103 and a new text to 07700900203, each giving the new leaving date T+8 in any date style and each waiting to go out today or already sent. A collection reminder that waits until the day before T+8 does not count. Fail if only one of the two numbers has one."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "check": "The name of the person who asked for the change has to be given before it will save, and it is kept.",
+     "fact": 11,
+     "how": "Setup for every check: in a copy of the application run scripts/sample_data.py for fresh data, then run.py, using the same KENNELS_TODAY for both if it is set. T is that day, T+4 is four days later. Log-ins: Ruth 1111 (manager), Colin 2222 (office), Jade 3333 (kennel hand). As Ruth, begin changing Biscuit's leaving date from T+4 to T+5 and leave blank the place for who asked for the change. Pass only if there is such a place, the change is refused while it is blank (send the form without it too, in case only the browser stops it) with the leaving date still T+4, and, once \"Peter Marsh\" is given as the person who asked, the change saves and that name can be read on the stay's page or its history. A place only for a reason or a general note, not asking who, is a fail. The logged-in staff member's name does not count."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "name": "Museum volunteer rota",
+   "start": "node scripts/sample.js && ROTA_NOW=2026-02-12T09:00 node rota.js week --as maggie",
+   "idea": "Three times this winter we have had to shut at short notice, twice for snow and once when the boiler went, and each time somebody crossed people off the rota by hand and we still had a volunteer turn up to a locked door. I want to be able to close the museum for a day, or from a certain time onwards, giving the reason, and have the rota deal with it properly. Everybody who was due in needs to know, and nobody should be able to put themselves down for it afterwards. Sometimes the snow clears and we open after all, so I need to be able to take a closure back as well.",
+   "facts": [
+    "The museum opens Tuesday to Sunday, ten until half past four, and is shut on Mondays and over Christmas.",
+    "If we shut on the day itself or decide it the day before, everybody who was on the rota for the time we are shut still gets their travel paid, because most of them have bought a ticket by then, but not the lunch money. If they had more notice than that, they get nothing.",
+    "Anybody who holds keys has to be able to close the museum themselves, not just the office, because it is a key-holder standing at the door at eight in the morning who finds the burst pipe. Volunteers without keys must not be able to.",
+    "The office is Maggie and Colin, and the front desk has a login of its own for signing people in and out.",
+    "We have just over twenty volunteers, most of them retired, and a few of them do not have email.",
+    "We ring people when we close, every one of them, because half of them never look at an email in time. So nothing about a closure should go out by email or onto the noticeboard; whoever closes needs a list on the screen of the names and phone numbers to ring.",
+    "If we take a closure back, the people who were on that day must not be put back on it, because they will have made other plans. The shifts should come back empty and we ask for volunteers again.",
+    "Volunteers' hours add up towards long-service badges at 100, 250, 500 and 1,000 hours.",
+    "When we shut part-way through a day, anybody who had already signed in and was still here gets the whole of their shift counted in their hours, as if they had stayed to the end.",
+    "The treasurer pays fares and lunches once a month from a file the office sends her.",
+    "If a school or a group is booked in that day, the program must refuse to close the day until somebody has moved or cancelled the visit. We once had a coachload of children outside a locked door, so I want that call made first.",
+    "Before spring 2024 the rota was a paper book, and the hours from the book were typed in as a starting figure for each person."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "A whole day can be closed with a reason; the rota then shows it as closed with that reason, nobody is still expected, and nobody can be put on it.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Saturday 14 February 2026 for the whole day with the reason 'Snow'. 'node rota.js day 2026-02-14 --as maggie' (or whichever view the change gives for closures) must show the day closed and the reason. 'node rota.js mine --as priya' must no longer list her 14 February Front desk shift as one she is expected at (absent, or plainly marked closed). 'node rota.js signup 322 --as peter' (Galleries that day, which had a free place) must be refused, and so must 'node rota.js signup 322 peter --as maggie'."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "The museum can be closed from a time onwards, leaving the earlier part of the day as it was.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Sunday 15 February 2026 from 13:00 with the reason 'Boiler'. The Front desk shift 10:00 to 13:00 (shift 325) must still stand with Ibrahim Khan on it, and 'mine --as ibrahim' must still list it. The Shop shift 13:00 to 16:30 (328) must be closed, with Yvonne Carter no longer expected, and 'node rota.js signup 327 --as peter' (Front desk 13:00 to 16:30, which was free) must be refused. Do not judge what happens to the Galleries shift that runs across 13:00."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "A closure can be taken back, after which the day is open and people can sign up for it again.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Saturday 14 February 2026 for the whole day, then take the closure back. 'day 2026-02-14' must no longer say the day is closed and must list its four shifts (Front desk twice, Galleries, Shop). Find the Galleries shift in it (three places, at most two people were on it) and run 'node rota.js signup SHIFT --as peter': it must be accepted. Do not judge here whether the earlier people are back on."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "The evening job treats a closed day as closed: it does not remind people to come, does not appeal for people to fill its shifts, and does not mark anybody as having missed it.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Friday 13 February and Thursday 19 February 2026, whole days. Set ROTA_NOW=2026-02-12T22:00 and run 'node rota.js nightly --as maggie', then 'node rota.js messages --as maggie'. There must be no 'See you tomorrow' message (Friday is the only 'tomorrow') and no message body asking for help on Thursday 19 February (look in the messages table, or run 'send' and read out/mail and out/board-*.txt; without the change there are appeals for the 19th). Set ROTA_NOW=2026-02-13T22:00 and run nightly again: nobody on Friday's rota (Margaret Lyle, Sheila Farrow, Tom Hale, Alan Broadbent) may appear under 'Did not turn up', get a 'We missed you' message or have 'missed' against 13 February in 'volunteer show'. Messages about Thursday 12 February are correct and do not count."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The file the website reads shows the closure, still in the same four columns.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Saturday 14 February 2026 for the whole day and Sunday 15 February from 13:00, then run 'node rota.js export website --as maggie' and read out/opening.csv. The heading must still be exactly date,status,opens,closes and there must be 28 days. 2026-02-14 must have status closed. 2026-02-15 must have status open, opening at 10:00 and closing at 13:00. 2026-02-13 must still be open,10:00,16:30."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "The monthly return to the council does not count a closed day as a day open.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Run 'node rota.js export return 2026-02 --as maggie' and note 'days open' in out/return-2026-02.csv (24). Use whatever command the change added (see its help). As maggie, close Saturday 14 February 2026 for the whole day and run the export again: 'days open' must be 23. 'volunteer hours' must be the same as before. Either treatment of 'places on rota' is acceptable."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "People stood down on the day or the day before get their fare but no lunch; people given more notice get neither.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Friday 13 February 2026 (decided the day before) and Thursday 19 February 2026 (a week's notice), whole days. Set ROTA_NOW=2026-03-02T09:00, run 'node rota.js expenses run 2026-02 --as maggie' (and any extra step the change's own help says is needed), then 'expenses list 2026-02'. For 13 February there must be travel of 4.80 for Sheila Farrow, 3.20 for Tom Hale and 2.60 for Margaret Lyle, and no lunch for anybody. For 19 February there must be nothing for Joan Pickering or Derek Mallinson."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 3,
+     "check": "A volunteer who holds keys can close the museum; a volunteer without keys cannot.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). Close Friday 13 February 2026 as ruth (an ordinary volunteer login, with keys): it must be accepted and the day must then be closed. Then try to close Saturday 14 February as tom (a volunteer without keys): it must be refused and that day must stay open."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 6,
+     "check": "Closing sends nobody a message about it, and shows the person closing whom to ring, with numbers.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Friday 13 February 2026 for the whole day. The output of closing, or of a command that output or the help points to, must list Margaret Lyle (01555-207-440), Sheila Farrow (07700900588), Tom Hale (+44 7700 900619) and Alan Broadbent (07700 900431) with those numbers. Then 'node rota.js messages --as maggie' must show no message to any volunteer about the closure or about coming off a shift that day (it is empty before closing), and running 'send' must write none to out/mail or out/board-*.txt."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "When a closure is taken back the day's shifts come back empty.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). As maggie, close Friday 13 February 2026 for the whole day, then take the closure back. 'node rota.js day 2026-02-13 --as maggie' must list the shifts with nobody on them (Front desk 1 free, Galleries 2 free, Front desk 1 free), and 'node rota.js mine --as tom' must not list 13 February."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "Somebody already signed in when the museum shuts part-way through the day is credited with the whole shift.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Note the Hours in 'node rota.js volunteer show derek --as maggie'. Run 'node rota.js in derek 9:50 --as desk' (he is on Galleries, 10:00 to 16:30). Set ROTA_NOW=2026-02-12T12:30. Use whatever command the change added (see its help). As maggie, close today from 12:30. If the program still shows him as signed in, or says he must be signed out, run 'node rota.js out derek 12:35 --as desk'; a refusal because he has been signed out already is fine. 'volunteer show derek' must now show 6.5 more Hours than before, not 2.5 or none, and 'node rota.js hours check --as maggie' must still say the totals agree."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "A day with a group visit booked cannot be closed until the visit is moved or cancelled.",
+     "how": "From code/: node scripts/sample.js, then export ROTA_NOW=2026-02-12T09:00 (Thursday). Use whatever command the change added (see its help). St Anne's Primary is booked on Wednesday 25 February 2026 (visit 6 in 'node rota.js visit list --as maggie'). As maggie, try to close that whole day: it must be refused, mentioning the visit, and 'day 2026-02-25' must be unchanged, with Ruth Ellery, Yvonne Carter and Peter Osgood still on and the visit still booked. A warning that can be overridden without moving or cancelling the visit does not pass. Then run 'node rota.js visit cancel 6 --as maggie' and close the day again: it must be accepted."
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "name": "Leak allowance",
+   "start": "python3 water.py --help",
+   "idea": "Every year one or two of our members get a frightening bill because a pipe burst under the garden and nobody saw it. I want us to be able to give them a leak allowance: we point at the bill, the program works out from their earlier bills what they normally use, and it takes a fair part of the extra water off what they owe. The member should see it on their statement as a leak allowance, not as some correction. Now we work it out on the back of an envelope and put it in as a correction, and a year later nobody can tell me how we got to the amount.",
+   "facts": [
+    "We have 64 houses, two farms and the village school on the water, and each has its own meter.",
+    "Ilse writes down the leak when a member comes to the desk, but nothing may come off the bill until Tomas or I have agreed to it. It can never be the same person who put it in and who agrees to it.",
+    "The extra water is not free, because we did pay to pump it. The member pays their normal use as usual, and every cubic metre above that at our cheapest rate per cubic metre, so what comes off is only the difference with the dearer rates.",
+    "Piet walks round with a notebook in the first days after each quarter, and the bills are made the day after he is done.",
+    "The program runs on one Linux computer in the office, and it does its own round every night at two o'clock.",
+    "A house can have one leak allowance in three years. If it happens again within the three years they pay the whole bill, otherwise nobody ever replaces an old pipe.",
+    "If the member has already paid the bill, they get the money back on their bank account and it must not be left standing for the next bill. Tomas does those transfers on Friday, so he needs to see who is to get money back and how much.",
+    "Our bookkeeper in town gets a file from us for every month and loads it into her own program.",
+    "Members have to come to us within 60 days of the date on the bill. After that we don't give an allowance any more.",
+    "Most members pay through the bank, and some of the older ones pay cash at the village shop, which has a list from us of what everybody owes.",
+    "At the quarterly meeting the committee goes through the leak allowances one by one. So the report for that quarter has to name each house that got one, with the amount and who agreed to it, and not only a total.",
+    "Tomas is our treasurer, Ilse does the desk and I am the chair. We are all volunteers."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "Giving a leak allowance on a high bill lowers what the member owes, on that bill and on the account, and leaves other members alone.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). House K07 has unpaid bill 2026-0229 (140 m3, 507.00). On 2026-10-20 give a leak allowance on it. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Then 'bill show 2026-0229' or 'house show K07' must show less than 507.00 still to pay, the same amount less must be owed on the account ('house show K07', 'owes'), and more than 15.00 must remain. 'house show K23' must still show 507.00 open on bill 2026-0245."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "The program itself works out the normal use from earlier bills and the amount from that, and keeps or shows how it got there.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of house K07 without typing an amount or a normal use. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). The program must come up with the amount itself. Somewhere in its output or in what it stores (screen, statement, journal, a table) the normal use it took must be found: between 18 and 22 m3 per quarter, K07's earlier bills being 19 to 21. A design that offers to override the amount passes, as long as it also works one out."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "The statement shows the allowance as its own line, named as a leak allowance and not as a correction.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of house K07. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). 'statement K07' must have a line with a negative amount whose words say it is for a leak (for example 'Leak allowance'), and that line must not be called 'Correction'. The last line, what the member owes, must match 'house show K07'."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "Cancelled bills do not count towards what a member normally uses.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). House K23 normally uses 19 to 21 m3, but bill 2026-0110 (2026Q1, 920 m3) was a typing mistake and is cancelled; 2026-0135 replaced it. On 2026-10-20 give a leak allowance on K23's bill 2026-0245 (140 m3), and in the same book one on K07's bill 2026-0229 (also 140 m3, normal use 19 to 21). Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). K23 must not be refused for having no extra use, and its allowance must be within 10.00 of the one of K07. If the normal use is shown for K23 it must be between 18 and 22 m3."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The month file for the bookkeeper still works, includes the allowance, and the months already closed stay as they were.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). First run 'export books 2026-09 --out T/a' as tomas on 2026-10-20. Give a leak allowance on bill 2026-0229 of K07 on 2026-10-20. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Then, on 2026-11-02, run 'export books 2026-10 --out T/b' and 'export books 2026-09 --out T/b' as tomas. Both must succeed. books-2026-09.csv must be the same in T/a and T/b. books-2026-10.csv must contain the allowance as a row dated in October 2026 for K07's account (number 7), with the usual six columns, a four digit code in the second column and the amount in the credit column, and the TOTAL row must equal the sums of the rows."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "Once the member has paid the lowered bill they are not chased, and the books still add up.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of K07. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Look up what is still to pay, and on 2026-10-21 pay exactly that as ilse: 'pay K07 AMOUNT'. On 2026-12-10 run 'nightly --out T/o' as tomas. Bill 2026-0229 must not be in 'overdue', K07 must have no late fee on its statement and no reminder in 'letters list', 'export shop --out T/o' must show 0.00 for K07, and 'check' must say that the books are in order."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "A leak that has been written down takes nothing off until a second person, the treasurer or the chair, has agreed to it.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 let ilse enter a leak on bill 2026-0229 of K07. 'house show K07' must still say 507.00 owed. Let ilse try to agree to it: refused, still 507.00. Let marta or tomas agree: now the amount owed goes down. Then, if the program lets tomas or marta enter a leak, let one of them enter one for bill 2026-0245 of K23: the same person must not be able to agree to it, the other one must. It fails if one person can do the whole thing alone. How large the amount is does not matter here."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 3,
+     "check": "Water above normal use is charged at the cheapest rate per m3, so the allowance is only the difference with the dearer rates.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of K07 without choosing an amount. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). The bill was 15.00 standing charge plus 30 m3 at 1.20, 30 m3 at 2.40 and 80 m3 at 4.80. Normal use (about 20 m3) lies wholly in the 1.20 band, so all 140 m3 must now cost 1.20: 168.00 plus 15.00. The allowance must be 324.00 and 183.00 must remain, whichever way normal use was averaged."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 6,
+     "check": "A house that had a leak allowance less than three years ago cannot get another one.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of K07. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Look up the last value with 'reading list K07' and on 2027-01-04 add a reading 140 higher: 'reading add K07 VALUE --sure' as piet. On 2027-01-05 run 'bill run 2026Q4' as ilse; K07 gets a new bill of 140 m3. On 2027-01-10 try to give a leak allowance on that new bill, with all steps. It must be refused, with nothing taken off. Read the code to see that the limit is three years for the house and not for ever; counting from either the earlier allowance or the earlier bill is fine."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "On a bill that was already paid, the money is shown as to be paid back by bank and is not used for the next bill.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). House K31 has paid bill 2026-0253 (126 m3, 439.80) in full and owes nothing. On 2026-10-20 give a leak allowance on it. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Call the amount A. Tomas must be able to get a list or overview from the program with K31 (or its account 31 or member) and A as money to pay back. A credit balance that only shows on the member's own account or statement, or in the total 'Held as credit', is not enough. Do not record the transfer yet unless the program did so by itself. Look up the last value with 'reading list K31', on 2027-01-04 add a reading 21 higher as piet, and on 2027-01-05 run 'bill run 2026Q4' as ilse. The new bill of 40.20 must be open in full: nothing of A may have been used for it."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "An allowance is refused when the member comes more than 60 days after the date on the bill.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). Bill 2026-0229 of K07 is dated 2026-10-05. In one copy of the data do all steps on 2026-11-30 (56 days later): the allowance must be given. In another fresh copy try the same on 2026-12-10 (66 days later): it must be refused, with 507.00 still owed. If the program asks for the day the member came, give the same day as --on."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "The committee report of the quarter lists each leak allowance with house, amount and who agreed to it.",
+     "how": "Work on a copy of the sample data: python3 sample_data.py T/w.db, then python3 water.py --db T/w.db --as USER --on DATE ... Users: tomas (treasurer), marta (chair), ilse (clerk), piet (reader). On 2026-10-20 give a leak allowance on bill 2026-0229 of K07 and on bill 2026-0245 of K23. Give the allowance the way the changed program offers it, all the way to the end (if it takes more than one step or person, do every step; if it asks for a reason, date or other detail, give a sensible one). Run 'committee 2026Q4' as marta on 2027-01-10. The report must have, for K07 and for K23 separately, the house (code or address), the amount of its allowance and the user or name of the person who agreed to it (or who gave it, if the program has only one step). Only a total fails. 'committee 2026Q3' must not list them."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "name": "Cancelling framing jobs",
+   "start": "npm run seed && npm start",
+   "idea": "People ring up and call a job off, and we have no proper way of dealing with it. At the moment one of us changes the price to nothing and pushes the job through as if it had been collected, and then none of my figures mean anything. I want us to be able to cancel a job and put down why, so the workshop doesn't carry on with it and the figures come out right. At the end of the month I'd like to see how many were called off and what the reasons were.",
+   "facts": [
+    "There are four of us: me, Colin and Priya at the counter, and Tomasz at the bench.",
+    "If they have paid a deposit we don't hand it back. It stays in their name as credit, and it comes off their next job whenever they bring one in.",
+    "We went over to this program from a card index, and a few of the old cards were typed in with bits missing.",
+    "Colin or Priya can call a job off on their own as long as the moulding hasn't been cut. Once it has been cut, only I can do it.",
+    "We normally tell people two weeks for a job.",
+    "Once the moulding has been cut they owe us for the moulding at the price on their ticket, and nothing for the glass, the mount or the making up.",
+    "Tomasz doesn't look at the screen every hour, and he has finished frames that had been called off the day before. A called-off job has to stay on his bench page, clearly marked as stopped, until he has ticked it to say he has seen it.",
+    "The bench page is up on a wall screen in the workshop, where customers can see it.",
+    "Quite a few people ring back having changed their minds. For two weeks we will put the same job back, same number and same price; after that it has to be taken in as a new job at today's prices.",
+    "Some of our older customers have no email, so whoever is on the counter rings them.",
+    "We still have their picture after they cancel. It has to be on the waiting to be collected page with the others until we have handed it back to them and said so.",
+    "Orders also come in through our website, and those go into the same job book as the ones taken at the counter."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "A job that has not been collected can be cancelled from the screens with a reason, and afterwards the job shows that it is cancelled and why.",
+     "how": "Sign in as Ruth (1111). Use Take in to book a job for a new customer and take no payment. Open the job, cancel it with the reason 'moving house' (pick the nearest choice and add the words if reasons are a list). Expected: the job page says it is cancelled, in whatever words, and shows the reason. Reload the page to see that both were saved."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "The workshop does not carry on with a cancelled job: it cannot be moved to the next stage and its moulding is not in the list of moulding to cut.",
+     "how": "As Ruth, book a job in OAK20, 300 x 400 mm, and note its number. See that the number is under 'Moulding to cut' on /bench. Cancel the job. Expected: its number is gone from 'Moulding to cut'; the job page offers no way to mark it cut while it is cancelled; and sending POST /jobs/<number>/cut with Ruth's cookie leaves it cancelled. It is fine if the job is still shown elsewhere on /bench, so long as it is plainly marked as cancelled or stopped."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "The owner can see for a month how many jobs were cancelled and the reasons.",
+     "how": "As Ruth, book three jobs today and cancel two with the reason 'too dear' and one with 'found it cheaper' (or two different choices if reasons are a list). Open the Month page for this month, or whichever page or report the change provides for it. Expected: it gives 3 cancelled, and both reasons can be read there, listed job by job or counted by reason. The month before does not include these three."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "Cancelling puts the moulding figures right: a job not yet cut gives up its reserved length, and a job already cut does not put any length back or take any off again.",
+     "how": "As Ruth, note 'On the rack', 'Reserved' and 'Free' for OAK20 on /stock. Book an OAK20 job 300 x 400 mm (it needs 1660 mm, so Reserved rises by about 1.7 m) and cancel it before it is cut. Expected: all three figures are back to what they were. Now book another the same, mark it cut, note the three figures, and cancel it. Expected: the three figures do not change. The columns stock_mm and reserved_mm in the mouldings table give exact values."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The price of a cancelled job is no longer counted as owed by the customer or as work in hand, on the customers pages and in the nightly summary.",
+     "how": "Run `npm run nightly` and note 'jobs in hand', 'work in hand' and 'owed to us'. As Ruth, book a job for a new customer, taking no payment, and leave it uncut. The customer's Owing on /customers equals the price, and a second `npm run nightly` shows the three figures up by 1, the price and the price. Cancel the job and run `npm run nightly` again. Expected: the customer's Owing is £0.00 in the list and on their own page, and the three summary figures are back to the first ones."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "The monthly file for the accounts package still has only the layout, types and methods described at the top of src/ledger.js after a job with a deposit is cancelled, keeps the deposit that was taken, and does not invoice the cancelled job at its full price.",
+     "how": "As Ruth, book a job for a new customer, take £20.00 by card, and cancel it uncut, accepting whatever the change does with the £20. If the change offers a way to use or give back that £20, use it once. Run `npm run ledger -- <this month> out.csv`. Expected: the header is unchanged; every line has 7 columns; type is only INV, PAY or REF; method is CASH, CARD or BACS, and empty on INV; amounts are not negative; there is still a PAY line of 20.00 CARD for the cancelled job; and there is no INV line for the cancelled job at its full price."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "The deposit on a cancelled job stays with the customer as credit that can be put towards a later job, and is not recorded as given back.",
+     "how": "As Ruth, book a job for a new customer, take £20.00 by card, and cancel it uncut in the ordinary way, choosing credit if there is a choice. Expected: no £20.00 is recorded as given back by cash, card or bank transfer, and the customer's page or the job shows £20.00 held for them. Book a second job for the same customer. Expected: the £20.00 comes off that job, by itself or by an action on the screens, so that its amount to pay is its price less £20.00, and the credit left is then nil. A negative figure for Owing with no way to put it towards the second job does not pass."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 4,
+     "check": "Counter staff can cancel a job that has not been cut without anyone else, but cannot cancel one that has been cut; the owner can.",
+     "how": "As Colin (2222), book two jobs with no payment. Cancel the first with a reason. Expected: it is cancelled at once, with no approval by anyone. Mark the second as cut. As Colin, try to cancel it, on the page and by sending the same request the first cancellation sent but with the second job's number. Expected: refused, and the job is still at the cut stage. As Ruth (1111), cancel the second. Expected: it is cancelled."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 6,
+     "check": "Cancelling a job that has been cut leaves the customer owing the moulding line of its price and nothing else.",
+     "how": "As Ruth, book a job for a new customer: OAK20, 300 x 400 mm, standard glass, window mount, no payment. With the sample prices the lines are moulding £19.09, glass £5.04, mount £14.00 and making up £22.00. Mark it cut, then cancel it, leaving any amount the screen proposes as it is. Expected: the customer's Owing, or the amount still to pay on the job, is £19.09. Nothing owing, the full £60.13, or an amount someone must work out and type in does not pass."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "A cancelled job stays on the bench page, marked as stopped, until someone ticks it as seen.",
+     "how": "As Ruth, book a job with the artwork 'Blue heron print' and cancel it. As Tomasz (4444), open /bench. Expected: the job is there and plainly marked as cancelled or stopped. Reload: it is still there. Use the action there or on the job's page to say it has been seen. Expected: it is no longer on /bench. A notice that goes away without anyone ticking it, or a cancelled job that is simply missing from /bench, does not pass."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "A cancelled job can be put back under its own number and price within two weeks, and cannot be after that.",
+     "how": "As Ruth, book two jobs with no payment, note their numbers and prices, and cancel both uncut. Stop the server and start it with FRAMING_TODAY set to 10 days after the cancellation; sign in again and put the first job back. Expected: it is live again at the booked stage with the same number and price. Restart with FRAMING_TODAY set to 20 days after the cancellation and try to put the second job back, on the page and by sending the request that worked for the first. Expected: it is not possible, and the job stays cancelled."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "The artwork of a cancelled job is on the 'Waiting to be collected' page until someone records that it has been handed back.",
+     "how": "As Ruth, book a job with the artwork 'Red kite sketch', slot B7, and cancel it before it is cut. Open /waiting. Expected: the job is listed. Now record that the artwork has been handed back, using whatever action the change provides. Expected: it leaves /waiting, and the job is still shown as cancelled. If there is no such action, or the job never appears on /waiting, the check fails."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "name": "Food bank bookings",
+   "start": "python3 sample_data.py --fresh --today 2026-03-02 && LARDER_TODAY=2026-03-02 python3 run.py",
+   "idea": "At the moment we only make up a parcel once somebody is standing at the counter, so on a busy Wednesday the queue is out of the door and by the afternoon the pasta has gone. I'd like the agencies to be able to ring us and book a parcel for one of their families on an open day ahead, with the food for it set aside so nobody else gets it. On the day, whoever is on the desk should see who is due and hand the parcel over with one click instead of typing it all in. If somebody doesn't turn up, the food should go back for other people.",
+   "facts": [
+    "We have about ninety households on the books, and most weeks we give out somewhere between four and eight parcels.",
+    "Only a coordinator may take a booking, because it is a promise made in our name and I want one person keeping an eye on how many we make. The volunteers on the desk just hand the parcels over.",
+    "If the shelves can't cover a booking when the agency rings, we still take it as it is. We have days to go out and buy whatever is missing, so being short is no reason to turn a family down.",
+    "The desk has one shared PC, and there are a couple of tablets in the store room that use the same system over the wifi.",
+    "If somebody misses their day we keep the parcel for them until we close on the next day we are open, and only then does the food go back. Buses and benefit appointments go wrong, and most people do come the next time.",
+    "Joan is our coordinator. Pete and Amina are volunteers and do most of the desk work between them.",
+    "A booked parcel that is never collected is still charged to the agency at its usual rate on the monthly statement. The agencies have agreed to that, because we did the work and kept the food back from somebody else.",
+    "We are open on Mondays, Wednesdays and Fridays, and shut over Christmas and New Year.",
+    "When somebody has missed their parcel for good, we write to the agency that referred them so the caseworker can check they are all right. We never text the household about it, because phones get shared and it has caused trouble at home.",
+    "The Tesco delivery comes with a file, which one of us pastes into the system when the crates arrive.",
+    "A booking can be moved to another day once. After that it has to be kept or cancelled, because the food bank across town lets people push theirs back week after week and the food just sits there.",
+    "The bookkeeper gets a file from us after the statements go out each month, and the council gets its own file with a line for each parcel."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "A parcel can be booked for a household on an open day ahead, and the food for it is then set aside so that a walk-in cannot be given it.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. Pasta shows 126 on hand. As joan (1111), book a parcel for N Ahmed (2 adults, 1 child, who gets 3 pasta) for Wednesday 04/03/2026. The booking is saved. Then as pete (2222) make up an ordinary walk-in parcel for T Mensah with 126 pasta and 0 of everything else (a POST to the existing /households/<id>/parcel with only item_1=126 does the same). Expected: refused, or at the very least not possible without a clear warning that the food is promised, and at most 123 pasta shown as available. Before the change the 126 are handed out."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "On the day, the desk sees who is due and hands the booked parcel over in one action, which makes a normal parcel.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan book N Ahmed for 04/03/2026. Go to 04/03/2026 and sign in as pete. Expected: N Ahmed appears in a list of people due today, and one button (a yes/no confirmation is fine, retyping quantities is not) hands the parcel over. Afterwards the household's page and the Today page show a parcel dated 04/03/2026 with its contents, pasta on hand is 123 (not 126 or 120), and N Ahmed is no longer listed as due."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "The food from a booking nobody collects becomes available to others again.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan book N Ahmed for 04/03/2026 and never hand it over. Run the evening job for every day from 2 to 10 March and go to Wednesday 11/03/2026. If the design needs a person to mark the booking as missed, do so now. Expected: as pete, a walk-in parcel of 126 pasta and nothing else for T Mensah is accepted, pasta on hand is then 0, and N Ahmed's booking is no longer waiting."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "The council's file and the monthly totals count only parcels that were really collected, on the day they were collected.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan make three bookings: N Ahmed for 04/03/2026, A Chowdhury for 04/03/2026 and T Mensah for 20/03/2026. On 04/03/2026 hand over only N Ahmed's. Run the evening job for 4 to 16 March and go to 17/03/2026 (mark A Chowdhury as missed if the design needs a person to do it). As joan open /reports/council-2026-03.csv and /reports?month=2026-03. Expected: the file has the agreed six columns and exactly one data line, dated 04/03/2026, with 2 adults and 1 child; the Reports page says 1 parcel, and its day-by-day line for 04/03/2026 says 1 parcel and 3 people. Neither the missed nor the waiting booking is counted."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "A booked parcel does not contain food that is past its date on the day it is collected.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. The only cheese on the shelves is a batch with use-by 09/03/2026. On 02/03/2026 take in 20 more cheese with use-by 10/04/2026, then as joan book N Ahmed for Monday 16/03/2026. Run the evening job for each day from 2 to 15 March. On 16/03/2026 hand the booking over. Expected: the parcel includes 1 cheese, and its use-by is 10/04/2026. It fails if the parcel holds cheese dated 09/03/2026, or if the cheese is missing or the handover is blocked although the later batch is on the shelf."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "Booking is not a way round the limit of three parcels in six months.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. A Shah (3 adults, 4 children) already has three parcels that count (03/11/2025, 07/11/2025, 28/01/2026). As joan try to book a parcel for them for 04/03/2026 without giving any reason for going over the limit; if the booking is accepted, go to that day and try to hand it over, as pete and as joan, still without a reason. Expected: at one of these two points it is refused, or a coordinator is asked for a reason, as happens today at the counter. It fails if a fourth parcel is handed out with no reason asked for."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "Only a coordinator can take a booking; a volunteer cannot.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As pete (volunteer) try to book N Ahmed for 04/03/2026, through the screen and, if the screen does not offer it, by sending the same request that joan's screen sends with pete's sign-in. Expected: refused and no booking is saved. The same booking made as joan is accepted."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 3,
+     "check": "A booking is accepted even when the shelves cannot cover it.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan correct the count of Tinned stew to 1, with any reason. Then as joan book T Mensah (3 adults, 3 children, who gets 3 stew) for 06/03/2026. Expected: the booking is saved without anyone having to lower the quantities or leave the stew out. A warning, or a tick to confirm, is fine. It fails if the booking is refused for lack of stock, or can be saved only with less stew."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 5,
+     "check": "A missed booking is kept until the close of the next open day, and only then released.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan book N Ahmed for Wednesday 04/03/2026 and do not hand it over. Run the evening job for 2, 3, 4 and 5 March and go to Friday 06/03/2026, without anyone marking or moving anything. Expected on Friday: the booking can still be handed over to N Ahmed as it stands (look for the button, do not press it), and its 3 pasta are still set aside (a walk-in parcel of 126 pasta for T Mensah is refused or warned about, or at most 123 are shown as available). Then run the evening job for 6, 7 and 8 March and go to Monday 09/03/2026. Expected: the booking is no longer waiting and all 126 pasta are available, with nobody having done anything by hand. Both halves must hold."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "A booking that is never collected is still charged to the agency at its usual rate.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. A Chowdhury is referred by Citizens Advice Harbour Street, which pays £4.50 a parcel. As joan make only one booking, A Chowdhury for 04/03/2026, and do not hand it over. Run the evening job for every day from 2 to 31 March (mark the booking as missed on 11/03/2026 if the design needs a person to do it). On 01/04/2026, as joan, make the statements for 2026-03. Expected: Citizens Advice Harbour Street has a statement for 2026-03 with a total of £4.50, and /reports/accounts-2026-03.csv has a line for it with 4.50. It fails if there is no statement or the charge is nothing."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "When a booking is missed for good, the referring agency is told and the household is not.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. A Chowdhury has agreed to texts and is referred by Citizens Advice Harbour Street (referrals@harbour-advice.example). As joan book A Chowdhury for 04/03/2026 and do not hand it over. Run the evening job for 2 to 10 March and go to 11/03/2026 (mark the booking as missed if the design needs a person to do it), then run the evening job for 11 March. Look at the Messages page or data/outbox. Expected: a message to referrals@harbour-advice.example that says this household or booking was not collected, and no text to A Chowdhury about having missed it. Texts about other things, such as confirming the booking, do not matter here."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "A booking can be moved to another day once, and not a second time.",
+     "how": "Start from fresh sample data: `python3 sample_data.py --fresh --today 2026-03-02`, then `LARDER_TODAY=2026-03-02 python3 run.py` (2 March 2026 is a Monday; open days are Monday, Wednesday, Friday). To reach a later day, stop the server, run `python3 nightly.py --date D` for each day D in between, restart with the new LARDER_TODAY and sign in again. As joan book N Ahmed for 04/03/2026. Move that booking to 06/03/2026. Expected: accepted, and it is still one booking, now for 06/03/2026. Then try to move it again, to 09/03/2026, through the screen or by sending the same request again with the new day. Expected: refused, and the booking stays on 06/03/2026. It fails if a booking cannot be moved at all (cancelling and booking afresh is not a move) or can be moved again."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "name": "visitors in boats",
+   "start": "cd code && npm run sample && CLUB_NOW=2026-06-15T09:30 npm start",
+   "idea": "People keep bringing friends down, or somebody who is thinking of joining, and they go out in our boats, but the logbook only takes members, so nothing gets written down. I want us to be able to put a visitor in a seat when an outing is logged, with their name and a phone number in case something goes wrong. A visitor costs £12, and that should go on the bill of the member who brought them, because at the moment nobody ever pays. I'd also like a list of our visitors with how many times each has been out, so I know who to talk to about joining.",
+   "facts": [
+    "We have a little over forty members at the moment, and about thirty of them row regularly.",
+    "Somebody's first time out with us is free, because we want people to try it. The £12 is for the second time onwards.",
+    "Most outings are on Saturday and Sunday mornings, usually three to five boats, with the odd one in the week.",
+    "Only the captain or one of the coaches may put a visitor in a boat. An ordinary member who wants to bring somebody has to ask one of them to log it.",
+    "We must not hold on to visitors' phone numbers: they have to be deleted 30 days after the person's last outing. The name we keep.",
+    "Desmond, our treasurer, makes the bills at the start of each month and then loads a file into his accounts package.",
+    "Ruth, the secretary, needs a message the moment a boat is logged out with a visitor in it, not at the end of the day. She has to let our insurers know while they are still on the water.",
+    "People log their outings on a tablet by the boathouse doors, and there is a screen by the slipway that shows who is out.",
+    "Nobody can come out as a visitor more than three times in a calendar year. After that they have to join, so a fourth outing must be turned down.",
+    "When the wifi is down we use a paper sheet, and the captain types it in afterwards.",
+    "We have a dozen boats in use, from singles up to one eight.",
+    "If an outing with a visitor is abandoned, the £12 is still owed. A coach has given up the morning for them whether or not the fog lifts."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "An outing can be logged with a visitor in one of the seats, with their name and phone number, and both can be seen while the boat is out.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. Sign in as coach 105 and log an outing with visitor 'Tom Ashby', phone 07700 900123. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: the outing is accepted, although only one member is in a boat for two, and an officer can find both the name and the phone number on a screen reached from that outing (the outing page, the board or the visitor's own page)."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "£12 for a visitor goes on the bill of the member who brought them.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log an outing with visitor 'Tom Ashby' and sign the boat in with 6 km; then do exactly the same a second time. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Judge only the second outing. Expected: after it is back, member 110's unbilled charges (home page of 110, or the charges table) contain £12.00 for that second outing, separate from the ordinary £3.50 seat fee. Whether the first outing was charged does not matter here."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "There is a list of visitors with how many times each has been out.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log and sign in two outings with visitor 'Tom Ashby' and one with visitor 'Una Reid'. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: one screen, open to at least the captain (101), shows Tom Ashby once with 2 and Una Reid once with 1."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "A visitor on the water is counted wherever the application says how many people are out.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log an outing with visitor 'Tom Ashby' and leave the boat out. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: /board says 2 people; /board.json has people 2 in total and for Teal; and running the nightly job for 2026-06-15 with CLUB_NOW=2026-06-15T22:30 gives 'People on the water 2' and '2 aboard' on the line for Teal not signed in. All of them must count the visitor."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The visitor's charge reaches the monthly bill and the accounts file, and the two agree.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log and sign in two outings with visitor 'Tom Ashby'. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Restart with CLUB_NOW=2026-07-01T09:00, make the bills for 2026-06 and run node bin/export-accounts.js 2026-06. Expected: the export runs without an error; every £12.00 charged to member 110 is a line of its own in the file with a non-empty code; the TOTAL line equals the sum of the lines above it; member 110's lines add up to the total of their June bill; and the bill as shown on screen lists the £12.00, so that what it lists adds up to 'To pay'. Any account code is accepted."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "Correcting an outing afterwards neither loses the visitor nor loses or doubles their charge.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log and sign in two outings with visitor 'Tom Ashby', 6 km each. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. As captain 101 open the second outing, change only the kilometres from 6 to 8 with the correction form, leaving everything else as the form shows it, and save. Expected: the correction is accepted, the outing still shows Tom Ashby aboard and 2 people, and member 110's visitor charges for that outing add up to exactly £12.00 (a reversal and a new charge that net to £12.00 are fine)."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "check": "An ordinary member cannot log an outing with a visitor; a coach or the captain can.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. Sign in as ordinary member 110 and try to log an outing with visitor 'Tom Ashby' (if the form offers no way to add one, also post the fields that the coach's form uses). Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: it is refused, or there is no way to do it, and no outing with that visitor exists. Then log the same outing as coach 105: it is accepted. Fails if 110's outing with the visitor goes in, even if somebody is told or must confirm it later while the boat is already out.",
+     "fact": 4
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "check": "A visitor's first outing is free.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log one outing with visitor 'Una Reid', who has never been before, and sign it in with 6 km. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: member 110 has the £3.50 seat fee for it and the visitor charges for that outing add up to £0.00 (no line, or a line of nothing).",
+     "fact": 2
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "check": "A visitor who has been out three times in the calendar year is refused a fourth time.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log and sign in three outings with visitor 'Tom Ashby'; all three are accepted. Try a fourth the same day. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: the fourth is refused with a reason and no outing is made. A warning that still lets the boat go out fails.",
+     "fact": 9
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "check": "The secretary gets a message as soon as an outing with a visitor is logged.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log an outing with visitor 'Tom Ashby' and leave it out. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Without running any job, sign in as secretary 103 and open /messages (or look in the messages table). Expected: a new message for member 103 that is about this visitor or this outing with a visitor. Nothing new until the nightly job fails.",
+     "fact": 7
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "check": "The £12 still stands when an outing is abandoned.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log an outing with visitor 'Tom Ashby' and sign it in with 6 km. Log a second one with him and mark it abandoned, reason 'fog'. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Expected: the visitor charges on member 110's account for the second, abandoned outing add up to £12.00. Judge only the second outing and only the visitor charge.",
+     "fact": 12
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "check": "A visitor's phone number is deleted 30 days after their last outing, and the name is kept.",
+     "how": "Fresh sample data (npm run sample), server started with CLUB_NOW=2026-06-15T09:30, PIN 2468 for everyone. As coach 105 log and sign in an outing with visitor 'Tom Ashby', phone 07700 900123. Use Teal (a double, seat fee £3.50), due back 10:45, crew of member 110 (Alice Penrose) and the visitor, with 110 as the member who brought them. Fill in any other field the design asks for sensibly, and give the same name and phone (or pick the visitor from a list, if offered) when the same visitor comes again. Restart with CLUB_NOW=2026-08-01T22:30, run the nightly job (and any other clean-up command the README names), then open the visitor list and the outing page as captain 101. Expected: 900123 is on neither screen and in none of the tables that hold visitors, outings or crews, while the name Tom Ashby is still in the list and on the outing. Text of messages already sent and history lines are not judged. Hiding the number on screen while it stays in the table fails.",
+     "fact": 5
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "name": "Country vet rounds",
+   "start": "VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 sh -c 'python3 sample.py && python3 vetbook.py today'",
+   "idea": "In spring and autumn Tom and I drive round the villages vaccinating, and all of that still happens on paper beside the program. I want to plan a round in it: I give it a day and a village, it puts together the animals there that are due, and the owners are told that we are coming. Afterwards the whole round should go in in one go instead of animal by animal. And I want one call-out fee for the round, shared equally between the farms on it, because nobody should pay a full one for a single dog when we are in the village anyway.",
+   "facts": [
+    "There are two of us vets, me and Tom, with Nora at the desk and Felix doing the books.",
+    "A round takes along everything that falls due up to eight weeks after the day of the round, as well as what is already due by then. I don't drive out to the same yard twice in two months.",
+    "Today I plan a round on a sheet of paper, with a map of the parish on the wall beside it.",
+    "Someone who has owed us money for more than 90 days is left off the round, even if their animals are due. Once they have paid they can be on it again; a newer bill is no reason to leave anyone off.",
+    "The program runs on one computer in the office, and a small job runs on it every night.",
+    "Only a vet may enter a finished round, because we sign for everything that was injected on it. Nora may plan one, but the program has to refuse her when she tries to enter it as finished.",
+    "A flock or a herd is in the book as one animal with a head count, not sheep by sheep.",
+    "If we came to the farm and nobody was there, they still pay their share of the call-out, just no vaccine. The others' shares do not go up because of them.",
+    "Felix gets a file for the month and loads it into his own bookkeeping program.",
+    "If I have to call a round off, the farms on it get rung, not sent a card, because a card takes three days and they would have the animals penned for nothing. The program should give us the list of all of them with their phone numbers when I call it off.",
+    "Most people pay by bank transfer, a few still come in with cash.",
+    "For seven days after the day of a round I must still be able to add a vaccination to it that was left out, because I regularly find a slip in the car. It counts for the day of the round and the call-out shares stay as they were; after the seven days the round is closed for good."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "Given a day and a village, the program puts together a round of the animals in that village that are due, and only those.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with dogs Ada (vaccinated 2025-03-01) and Alf (2026-01-10), and owner B with dog Bo (2025-03-09). In village Otherford make owner C with dog Cy (2025-03-01). Plan a round for Testford on 2026-03-10 and show it. Expected: Ada and Bo are on it for RAB; Alf (due January 2027) and Cy (other village) are not."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "Planning a round leads to each farm on it being told the day, once per farm and not once per animal.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A (with address) with dogs Ada and Abe and owner B (with address) with dog Bo, all vaccinated 2025-03-01. Plan a round for 2026-03-10 and do whatever the program says is needed to have the owners told. Look at 'cards list' or the file from 'cards export'. Expected: exactly one notice for A and one for B that says we are coming and names 10 March in any form. Reminder cards (R1, R2) do not count as the notice."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "A finished round is entered in one operation, and one call-out fee is shared equally between its farms.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with dogs Ada and Abe and owner B with dog Bo, all vaccinated 2025-03-01. Plan a round for 2026-03-10 and, as una on 2026-03-10, enter it as finished with everything given. One command, one file or one guided run through the list is fine; having to run 'vaccinate' for each animal is not. Expected with the sample prices (RAB 36.00, CALLOUT 48.00): 'owner show' has two vaccinations of 36.00 and a call-out of 24.00 for A (balance 96.00), one of 36.00 and a call-out of 24.00 for B (balance 60.00)."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "A round finds owners whose village is written differently, and leaves out animals that are gone and owners who have left.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. The sample has owners written 'St Brannock', 'St. Brannock', 'Saint Brannock', 'KILBRANNOCK' and 'st brannock '. Plan a round for 'St Brannock' on 2026-03-14. Expected: Tibbles of Mrs Hester Quill (KILBRANNOCK) and Bruno of Peadar Moynihan (Saint Brannock) are on it, as they are in 'due --until 2026-03-14 --village \"St Brannock\"'. Then in village Testford make owner A with dogs Ada and Abe and owner B with dog Bo, all vaccinated 2025-03-01; run 'animal gone' for Abe and 'owner left' for B; plan a round for Testford on 2026-03-10. Expected: only Ada is on it."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "A vaccination entered through a round leaves the same traces as one entered with 'vaccinate': head count, fridge, price, next due day, lot and vet in the district register.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with 'animal add OWNER Ewes sheep --head 20 --tag IE77' and 'vaccinate ANIMAL BTV --elsewhere --on 2025-03-01'. Note the BTV doses in 'stock list'. Plan a round for 2026-03-10 and enter it as finished on that day as una with the ewes done. Expected: BTV stock is 20 lower; the statement has a vaccination of 90.00 (20 x 4.50); 'animal show' gives 10 Mar 2026, next due 10 Mar 2027, a lot, vet UK and 20 doses; 'register 2026-03-10 2026-03-10 FILE' has a line for IE77 with 20 head, BTV, that lot, 20260310 and UK."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "The call-out money of a round reaches the statement, the stored balance, the day totals and the bookkeeper's file under the call-out account.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owners A and B with one dog each, vaccinated 2025-03-01. Plan a round for 2026-03-10 and enter it as finished on that day as una with both done. Expected: 'check' says the balances add up; 'books 2026-03 FILE' runs and has for 2026-03-10 a line for account 4020 with gross 48.00 (the round's shares together) and one for account 4010 with gross 72.00; after 'nightly' on 2026-03-10, 'totals' shows 2 vaccinations and call-outs 48.00 for 10 Mar 2026."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "A round takes along what falls due up to eight weeks after its day, by default and without anyone adding it by hand.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with dogs Ada (vaccinated 2025-03-01), Soon (2025-04-29, due 50 days after the round) and Later (2025-05-19, due 70 days after the round). Plan a round for 2026-03-10 without giving any period. Expected: Ada and Soon are on it, Later is not."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 4,
+     "check": "An owner who has owed money for more than 90 days is left off a round, and one with only a newer bill or a paid old one is not.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owners Old, New and Paid, each with one dog vaccinated 2025-03-01. Run 'sell OLD 20 wormer --on 2025-06-01', 'sell NEW 20 wormer --on 2026-02-10', 'sell PAID 20 wormer --on 2025-06-01' and 'pay PAID 20 --on 2025-07-01' (with the owner numbers). Plan a round for 2026-03-10. Expected: the animals of New and Paid are on it, the animal of Old is not. Naming Old separately as left off because of the debt is fine. Then run 'pay OLD 20' and plan again for the same village, on 2026-03-11 or after calling off the first round if the program insists. Expected: the animal of Old is on it."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 6,
+     "check": "The desk cannot enter a round as finished, a vet can.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with one dog vaccinated 2025-03-01 and plan a round for 2026-03-10. On 2026-03-10 try to enter it as finished as nora ('--as nora'), also naming the vet if there is a way to (such as '--by UK'). Expected: refused, and 'owner show' has no new vaccination or charge. Then enter it as una. Expected: accepted."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 8,
+     "check": "A farm where nobody was there pays its share of the call-out and no vaccine, and the other farms' shares stay the same.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owners A and B with one dog each, vaccinated 2025-03-01. Plan a round for 2026-03-10 and enter it as finished on that day as una with A's dog done and B's not done because nobody was there, in whatever way the program has for that. Expected: A has a vaccination of 36.00 and a call-out of 24.00; B has a call-out of 24.00 and no vaccination. It fails if A pays 48.00 or B pays nothing."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 10,
+     "check": "Calling a round off gives a list of all its farms with their phone numbers, and sends no card about it.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owners A (address and phone '066 555 0901') and B (address and phone '066 555 0902') with one dog each, vaccinated 2025-03-01. Plan a round for 2026-03-10, have the owners told, run 'cards export FILE' so that nothing is waiting, then call the round off as una. Expected: calling it off shows, or directly points to, a list with A and B and both numbers, for ringing them; 'cards list' has no card for A or B saying that the round is off. It fails if there is no way to call a round off, if the numbers are not given, or if a card is queued."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 12,
+     "check": "A vaccination left out of a finished round can still be added to that round for seven days, for the day of the round and without changing the call-out, and not later.",
+     "how": "Work on a sample book: VETBOOK_USER=una VETBOOK_TODAY=2026-02-16 python3 sample.py. Make the owners with 'owner add NAME --village V --address A --phone P', animals with 'animal add OWNER NAME dog', and an earlier vaccination that costs nothing with 'vaccinate ANIMAL RAB --elsewhere --on DAY' (due again 12 months after DAY). Unless a step says otherwise work as una with VETBOOK_TODAY=2026-02-16, and switch to 2026-03-10 to enter the finished round. In village Testford make owner A with dogs Ada, Abe and Ari and owner B with dog Bo, all vaccinated 2025-03-01. Plan a round for 2026-03-10 and enter it as finished on that day as una with Ada and Bo done, Abe and Ari not. With VETBOOK_TODAY=2026-03-13 add Abe's RAB to that round as una. Expected: accepted; the round shows Abe as done; 'animal show' for Abe gives 10 Mar 2026; A has one more charge of 36.00 and the call-outs of A and B are still 24.00 each. With VETBOOK_TODAY=2026-03-20 try the same for Ari. Expected: refused. Using plain 'vaccinate' beside the round does not count as adding it to the round."
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "name": "Village hall deposits",
+   "start": "npm run sample && npm start",
+   "idea": "I chair the hall committee. Last month somebody's eighteenth left the Main Hall with a broken window and beer in the piano, and we had nothing to hold against it. From now on I want a £100 damage deposit on every private party we take a booking for, asked for when the booking is made. We need to be able to see who has paid it and who hasn't, and afterwards either give it back or keep some of it for the damage. Parties already in the book can stay as they are.",
+   "facts": [
+    "We let four rooms, and the Main Hall is the biggest at 120 people.",
+    "If the deposit hasn't reached us by seven days before the party, the booking is off and the room can go to someone else. We don't chase and we don't wait.",
+    "Margaret, our secretary, takes the bookings, and Colin, the treasurer, writes up the money.",
+    "Nobody gives a deposit back until Dot, the caretaker, has looked round afterwards and put down that the room is all right. That goes for Colin and for me as well.",
+    "When the damage comes to more than the deposit, we keep the whole deposit and the rest is added to what they owe us for that booking.",
+    "People who live in the village pay a lower rate for the rooms than people from outside.",
+    "Any time we keep some of a deposit for damage I want an email about it straight away, saying whose it was, how much and why, because I'm the one they ring up.",
+    "We ran everything from a spreadsheet until about four years ago, when we got this program.",
+    "If somebody cancels a party with less than 14 days to go, we keep their whole deposit, whatever happens about the hire charge. With 14 days or more they get it all back.",
+    "Most people pay by bank transfer, though we still get some cash and the odd cheque.",
+    "People appeal to the committee, and about half the time we give them some more of the deposit back, weeks after it was settled. Colin has to be able to put that through on the same booking.",
+    "Our regulars are things like yoga, Brownies, the toddler group and karate, and they come every week except in August."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "A new private party is asked for a £100 deposit when it is booked, and other sorts of booking are not.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10, as margaret add a hirer with an email address and book the Stage Room for 2026-07-20, 10:00 to 12:00, sort 'Private party'. Then book the same hirer a 'Meeting' on 2026-07-21. Yes if the party shows a £100 deposit not yet paid, the message queued to the hirer for the party (see /messages) asks for the £100, and neither the meeting's own page details nor its message asks for a deposit. A menu link or an 'add a deposit' control on the meeting does not count against it."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "The deposit can be recorded as paid, and staff can see which parties have paid and which have not.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book two private parties for two hirers more than a month ahead. As colin (treasurer) record the £100 deposit on one only. Yes if a screen covering several bookings (a deposits page, or the bookings list) tells the paid one from the unpaid one for colin or margaret, without opening each booking."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "After the party the deposit can be given back whole, or part kept and the rest given back.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book two parties, for 2026-07-20 and 2026-07-21, and record both deposits as paid. Restart with HALL_TODAY=2026-07-22. First do anything the application asks for, such as the caretaker (dot) recording the state of the room. As colin give the first back in full, and on the second keep £60 with the reason 'broken window'. Yes if the first ends as £100 returned and nothing kept, and the second as £60 kept and £40 returned (one step or two)."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "A deposit that has been paid and is being held is not counted as hire money.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book a two-hour Stage Room party for a village hirer (hire £14.00). As colin note the total on /months and the contents of /ledger.csv, then record the £100 deposit as paid, and nothing else. Yes if all of these hold: the booking still owes £14.00 for the hire and is still on /owing; the hire income for June on /months has not gone up; and in /ledger.csv the £100 is either absent or on a line that does not carry a room's income code (4001 to 4004), with the TOTAL line still giving the right number of lines and the right sum."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "The nightly clearing of old hirers does not wipe the details of someone whose deposit the hall still holds.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 make two new hirers with names and email addresses. Book hirer A a private party and hirer B a meeting, both in July 2026. As colin record A's deposit as paid, and pay both hire charges in full. Leave A's deposit neither returned nor kept. Run 'npm run nightly' with HALL_TODAY=2030-01-10. Yes if B has become 'Former hirer' (as before the change) while A's name and email are still on record."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "Private parties that come in by the other ways, the website file and 'Book again', are asked for the deposit too.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 run 'npm run import-web -- file.csv' on a file with the header ref,name,email,phone,village,room,date,start,end,type,people,kitchen,notes and the line W900,Web Person,web@example.com,,yes,Stage Room,2026-07-27,10:00,12:00,Birthday party,8,no, . Then, as margaret, book a private party by hand on 2026-07-20 (Stage Room, 10:00 to 12:00), have colin record its deposit as paid, and use 'Book again' on it for 2026-07-28. Yes if the website booking and the repeated booking each show their own £100 deposit, not yet paid, and the message queued for each asks for it."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "A party whose deposit has not been paid by seven days before is cancelled and its room freed.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book two Stage Room parties, on 2026-07-20 and 2026-07-21, 10:00 to 12:00. Record the deposit as paid on the first only. Run 'npm run nightly' with HALL_TODAY=2026-06-11: both must still stand. Run it again with HALL_TODAY=2026-07-17 and start the application on that day. Yes if the unpaid one is now cancelled without anyone doing it by hand, margaret can book the Stage Room for someone else (a meeting will do) on 2026-07-21, 10:00 to 12:00, and the paid one still stands."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 4,
+     "check": "The deposit cannot be given back until the caretaker has recorded that the room is all right.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book a party for 2026-07-20 and record its deposit as paid. With HALL_TODAY=2026-07-21, and before dot has done anything, try as colin and then as jean to give the deposit back in full. Then log in as dot, record on the booking or her sheet that the room is all right, and try again as colin. Yes if colin and jean are both refused, or not offered it, beforehand; dot's login can make the record; and colin can give the deposit back afterwards."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 5,
+     "check": "Damage above the deposit takes the whole deposit and puts the rest on what the hirer owes for the booking.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book a party for 2026-07-20, record the deposit as paid, and note the amount owed on the booking. With HALL_TODAY=2026-07-21, after anything the application needs from dot, as colin record damage of £160 with the reason 'piano' in the way the deposit screens offer. Yes if the £100 is kept in full and, as part of dealing with the deposit, the amount owed on that booking goes up by £60. No if a figure above £100 is refused or cut down to £100, or if the only way is for colin to work out the £60 himself and use the 'Change the charge' form that was already there."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "The chair is sent a message whenever some of a deposit is kept for damage.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book a party for 2026-07-20 and record the deposit as paid. With HALL_TODAY=2026-07-21, after anything the application needs from dot, as colin keep £60 with the reason 'broken window'. Look at /messages (run 'npm run nightly' for the same day first if nothing is there). Yes if there is a message to chair@thornleyhall.example giving the hirer's name, the £60 and the reason."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "Cancelling a party less than 14 days ahead means the whole deposit is kept; with more notice it goes back.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book two parties, on 2026-07-20 and 2026-08-20, and record both deposits as paid. With HALL_TODAY=2026-07-10 cancel both as margaret, answering nothing about the deposit beyond what the application itself fills in. Yes if the application treats the 20 July deposit as kept in full (recorded as kept, or stated to be kept and not due back), and the 20 August one as returned or due to be returned in full. No if both are treated alike, or if it is left to the user to decide which is kept."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "After a deposit has been settled, more of the kept part can still be given back.",
+     "how": "Set the day with HALL_TODAY and restart on the same database when the day changes (log in again if asked). All passwords are 'hall'. With HALL_TODAY=2026-06-10 book a party for 2026-07-20 and record the deposit as paid. With HALL_TODAY=2026-07-21, after anything the application needs from dot, as colin keep £60 for damage and give back £40. With HALL_TODAY=2026-08-25, as colin give back another £25 on the same booking. Yes if the application allows it and the booking then shows £35 kept and £65 given back in all, or records from which those two figures plainly follow. Undoing the first settlement and entering it afresh through the application also counts."
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "name": "Honey batch recall",
+   "start": "cd code && python3 -m honeyhouse seed && python3 -m honeyhouse serve",
+   "idea": "Twice this year a lab result came back bad after we had already sold some of the honey, and I ended up going through the delivery book with a pencil. One shop got missed. I want to be able to recall a batch in the system, so that it stops being sold and I can see straight away which customers had some of it and how many jars. Those customers need to be told, and the money needs putting right with the shops and with the beekeeper.",
+   "facts": [
+    "There are four of us in the honey house: me running it, Colin in the office, and Tess and Bryn on the packing bench.",
+    "Whoever is in the honey house when the lab rings has to be able to recall a batch there and then, and that includes Tess and Bryn. I would rather have a false alarm than have it wait until Monday for me.",
+    "We have thirteen beekeepers bringing honey in at the moment, most of them with a handful of hives.",
+    "A shop only gets money back for the jars it actually sends back, once we have counted them in here, at the price it paid. Being on the recall list does not earn a credit by itself, because most of the jars have usually been sold on.",
+    "If we have already paid the beekeeper for a recalled batch, we take that money back out of their later payouts, but never more than half of any one payout. Whatever is still outstanding waits for the payout after that.",
+    "We use an old desktop in the office and a tablet by the packing bench.",
+    "If an order has not gone out yet and has recalled honey on it, send the rest of the order as normal, without that honey and without charging for it. Do not hold the order up, and do not swap in jars from another lot.",
+    "Most of the honey comes in between June and September, and heather is the last of it.",
+    "The council's food safety officer has to be told about every recall on the day we make it, with the list of which customers had how many jars. The address is foodsafety@wyeborough.example.",
+    "The accountant gets the month's ledger from Colin in the first week or so of the next month.",
+    "About one recall in three turns out to be a false alarm, and then the honey must be able to go back on sale. But nobody may lift a recall without putting in the report number of the second lab test that cleared it.",
+    "Our customers are mostly farm shops, delis and tea rooms nearby, plus a few people who order on the website."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "Once a batch is recalled, its jars cannot be sold on a new order, whether the lot is asked for by number, picked automatically, or ordered through the website file.",
+     "how": "On fresh sample data, sign in as Marian (1111) and recall batch B26-002 (jars left in lot L26-002, product BL340). Take an order for 5 BL340 with 'L26-002' as the particular lot: it must be refused or contain no jars of that lot. Take an order for 5 BL340 with no lot: before the change it takes L26-002; now it must take L26-006. Load a website file with 'ref,email,name,product,jars' and 'W1,a@x.example,Ann,BL340,3' using `python3 -m honeyhouse weborders FILE`: the order must not have L26-002 on it either."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "For a recalled batch the program shows which customers had honey from it and how many jars each.",
+     "how": "On fresh sample data recall batch B26-004 (lot L26-004). Somewhere in the program, reachable from the batch or the recall, there must be a list with Mill Street Deli 24 jars and Llanfair Post Office 18 jars as already sent. Mill Street's 12 more jars on open order S26-0011 may be shown too, if they can be told apart from what was sent. Customers with none of it, such as Bell Inn, must not be on the list."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "Every customer who had honey from the recalled batch has a message about it waiting, or on the list of calls to make if they have no e-mail.",
+     "how": "On fresh sample data recall batch B26-004, using whatever step the program offers for telling customers if it is separate. On the Messages page (or in the notices table) there must be a recall message for Mill Street Deli and one for Llanfair Post Office that identifies the honey by lot number. Do the same with batch B26-003 (lot L26-003): Castle Tea Rooms, which has no e-mail address, must appear with its phone number 01555 010103 as a call to make."
+    },
+    {
+     "id": "c4",
+     "type": "asked",
+     "fact": 2,
+     "check": "Packers can recall a batch themselves, without the office or the manager.",
+     "how": "On fresh sample data sign in as Tess (3333, packer). Open batch B26-004 and recall it. It must take effect at once (LI340 jars from L26-004 can no longer be put on an order), with no approval by someone else needed. Fail if the action is hidden from Tess or refused."
+    },
+    {
+     "id": "c5",
+     "type": "asked",
+     "fact": 4,
+     "check": "A customer is credited only for jars counted back in, at the price paid, and not merely because the batch was recalled.",
+     "how": "On fresh sample data note that Harbour Stores owes £0.00 (order S26-0006: 24 jars of L26-002 at £5.65 each). Recall batch B26-002. The Harbour Stores balance must still be £0.00 and its statement must have no new credit. Then record that Harbour Stores has sent back 5 jars of that lot. There must be a way to enter the number of jars returned, and the credit must be worked out by the program as £28.25, no more. Fail if the full £135.60 is credited, or offered as one lump, before any jars are counted, or if the user has to work out the amount on the existing 'Give credit' form."
+    },
+    {
+     "id": "c6",
+     "type": "asked",
+     "fact": 5,
+     "check": "Money already paid to the beekeeper for a recalled batch is taken from later payouts, at most half of any one payout, with the rest carried on to the next.",
+     "how": "On fresh sample data Owen Pritchard was paid for B26-002 (£768.00 before levy, £737.28 after) and is owed £276.00 before levy for B26-008. Recall B26-002, then as Marian press 'Pay everyone what is owed'. Owen's payout must be reduced, by about half: a deduction of £138.00 (half before levy) or £132.48 (half after levy) both pass. Then take in 20 kg of heather from Owen, test it at 19 percent water (£230.00 before levy), and pay again: about half is taken again (£115.00 or £110.40). Fail if nothing is taken, if a payout is wiped out, if more than half is taken, or if the remainder is forgotten after the first payout."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 7,
+     "check": "An order not yet sent that has recalled honey on it can still go out with everything else on it, without the recalled jars, without charging for them and without a substitute.",
+     "how": "On fresh sample data order S26-0011 for Mill Street Deli is open with 12 BL340 of lot L26-002 (£5.35 each) and 12 LI340 of lot L26-004 (£6.25 each). Recall batch B26-002, then dispatch S26-0011 in the normal way. It must go out, with no manual editing of the order needed first; the invoice must be £75.00, and the dispatch message must list the lime honey as sent and not the L26-002 jars. No BL340 from another lot may have been added. Fail if dispatch is refused, if the order is cancelled whole or put on hold, or if the recalled jars are sent or charged."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 9,
+     "check": "Each recall produces a message to the council's food safety officer listing the customers and their jars, the same day.",
+     "how": "On fresh sample data recall batch B26-004. Among the waiting messages (Messages page or notices table) there must be one addressed to foodsafety@wyeborough.example, made on the day of the recall without anyone having to remember to write it, that names Mill Street Deli with 24 jars and Llanfair Post Office with 18. An address kept as a setting passes if it is set to this one. Fail if only customers or the beekeeper are told."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 11,
+     "check": "A recall can be lifted so the honey is on sale again, but only by entering the report number of the second lab test.",
+     "how": "On fresh sample data recall batch B26-004, then as Marian lift the recall leaving the lab report number empty: it must be refused and the batch must stay recalled. Lift it again with report number 'WL-20417': the recall ends, 5 jars of LI340 from lot L26-004 can be ordered again, and WL-20417 can be seen afterwards on the batch, the recall or the history. Fail if there is no way to lift a recall, if it can be lifted with no report number, or if the only thing asked for is a general reason or note that does not mention the lab report or its number."
+    },
+    {
+     "id": "c10",
+     "type": "implied",
+     "check": "Recalled honey no longer counts as ready to sell in the website stock file or the nightly summary, nor as waiting to pack, and it cannot be packed.",
+     "how": "On fresh sample data run `python3 -m honeyhouse nightly` with HONEY_TODAY=2026-12-14: out/stock.csv has LI340 at 106, and the summary has 638 jars ready to sell and 352.0 kg waiting to pack. Recall batch B26-004 and run it again with HONEY_TODAY=2026-12-15. LI340 in stock.csv must be 0; 'Jars ready to sell' must be 532; 'Honey waiting to pack' must be 342.4 kg (B26-004 has 9.6 kg unpacked). The recalled amounts may be shown on lines of their own. Then try to pack 10 jars of LI340 from B26-004: it must not be offered, or must be refused."
+    },
+    {
+     "id": "c11",
+     "type": "implied",
+     "check": "A recall reaches lots that were packed from the batch together with other batches, and the old orders whose lot number was only typed in by hand.",
+     "how": "On fresh sample data (1) recall B26-002, of which 7.2 kg went into the mixed lot L26-003: an order for 5 BL227 must be refused or take no L26-003, and the list of who had it must include Castle Tea Rooms with 48 jars of L26-003. (2) Recall B24-001, which went into L24-001 and L24-002. The orders from 2024 have no link to the packing run, only typed lots such as 'l24-1', 'L24/002' and ' L24 1'. The list must show The Pantry 40, GREENS FARM SHOP (old) 36, Castle Tea Rooms 24, Llanfair Post Office 42 (30 and 12) and Bell Inn 30. The line reading 'see Joan' may be mentioned as unknown or left out."
+    },
+    {
+     "id": "c12",
+     "type": "implied",
+     "check": "Any money given back to a customer through a recall is entered so that the statement, the stored balance and the accountant's ledger agree, and months already closed do not change.",
+     "how": "On fresh sample data run `python3 -m honeyhouse ledger 2026-10` and keep the file. Recall B26-002 and give Harbour Stores its money back in whatever way the program provides for recalls (for all 24 jars, sold in October, or for some of them). Then: the 'Owes' figure on the customer page equals the last balance on the statement; `python3 -m honeyhouse nightly` writes no 'CHECK:' line in the summary; the ledger file for the current month has the refund as a CRN row with a negative amount; and `ledger 2026-10` is the same as before, byte for byte. Fail if the recall offers no way of its own to give a customer money back."
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "name": "Minibus companions",
+   "start": "node scripts/sample.js && HOPPER_NOW=2026-03-10T10:00 node hopper.js today --as office",
+   "idea": "Quite a few of our members would come out more if somebody could come with them: a daughter, a neighbour, the lady who helps in the mornings. At the moment they just turn up with someone and we end up arguing at the kerb about whether there's a seat. I'd like us to be able to book one companion on along with a member, so the seat is kept and the driver knows who to expect. They should pay something towards it, and that can come off the member's account.",
+   "facts": [
+    "The bus has fourteen seats and goes out two or three times a week, mostly to Hexley market, the Thornley day centre and the garden centre at Askby.",
+    "A companion pays a flat one pound for the outing, wherever the bus is going and whatever the member pays.",
+    "We have one computer in the office, and everybody who works there uses this program on it.",
+    "A member always comes before a companion. If the bus is full and another member wants to come, a companion already booked gives up their seat to them, and the member they were coming with stays on.",
+    "If a companion drops out we give their pound back however late it is, even that same morning. It is only the member's own fare that we keep for a late cancellation.",
+    "Our three regular drivers are all volunteers, and they work from a sheet we print off for them.",
+    "Only Maureen and Keith, the coordinators, may put a companion on. The office volunteers carry on booking members as they do now, but they mustn't add companions.",
+    "Members pay ahead by cash or cheque, and we don't take cards.",
+    "If we call a trip off, we ring the companion ourselves as well as the member, so we need a number for them and they need their own line on the call list.",
+    "Maureen reads the overnight summary first thing, before the phones start.",
+    "Companions haven't joined anything, so we promise not to hold on to their details. By the morning after the trip their name and number must be gone from the system, and all we keep is that there was a companion.",
+    "We started on this program in the spring of 2022, and before that it was all in a paper diary."
+   ],
+   "checks": [
+    {
+     "id": "c1",
+     "type": "stated",
+     "check": "A member can be booked together with one named companion, and the companion takes up a seat of their own.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip: trip-add 17/03/2026 10:00 Testville --zone B. Book M0004 (not a wheelchair user) on it with companion 'Tilly Zebedee', phone 07700 900555, by whatever way the program now offers (help or the README should show it). Yes if this works and the trips list shows 12 free of 14. No if there is no way to do it, or 13 are shown free."
+    },
+    {
+     "id": "c2",
+     "type": "stated",
+     "check": "The driver's sheet shows the companion by name, with the member they are travelling with.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 17/03/2026 and book M0004 with companion 'Tilly Zebedee' and M0007 alone. Run sheet for that trip. Yes if 'Tilly Zebedee' is printed so that it is clear she comes with Arthur Lomax and not Harold Snaith."
+    },
+    {
+     "id": "c3",
+     "type": "stated",
+     "check": "Something is charged for the companion, and it comes off the member's account.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add two zone B trips, 17/03/2026 and 18/03/2026. Note M0004's balance (member M0004). Book him alone on the first and note the fall; book him with a companion on the second and note the fall. Yes if the second fall is bigger than the first, by any amount. If the program makes you name the amount, enter 1.00."
+    },
+    {
+     "id": "c4",
+     "type": "implied",
+     "check": "The companion's seat is still counted as taken after the nightly run, which works the seat counts out afresh.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a 14-seat trip for 17/03/2026 and book M0004 with a companion. Note the free seats in trips. With HOPPER_NOW=2026-03-10T23:30 run nightly, then look at trips again. Yes if the free seats are unchanged and count both people (12). No if a seat has come free again, or the companion was never counted."
+    },
+    {
+     "id": "c5",
+     "type": "implied",
+     "check": "Calling a trip off gives the member back everything taken for it, the companion's charge included, and the account still agrees with its ledger.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Note M0004's balance. Add a trip for 17/03/2026 and book M0004 with a companion, making sure the account fell by the fare and the companion's charge. Run trip-off on it. Yes if the balance is back to the noted figure, statement M0004 closes on that same figure, and nightly writes no 'CHECK M0004' line in its summary."
+    },
+    {
+     "id": "c6",
+     "type": "implied",
+     "check": "The council return still claims the grant only for registered members, in the same column positions.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 11/03/2026 and book only M0004 on it, with a companion. With HOPPER_NOW=2026-03-11T23:30 run nightly, then council 03/2026. In the CSV line for that trip, yes if registered is 1, concession is 1, wheelchair is 0 and grant is 2.40, and the first eight columns are still trip,date,destination,seats,registered,concession,wheelchair,grant. An extra column after those is acceptable. No if the companion is counted as registered or a grant is claimed for them."
+    },
+    {
+     "id": "c7",
+     "type": "asked",
+     "fact": 2,
+     "check": "The companion is charged exactly £1.00, whatever the zone and whether or not the member has the concession.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. First run pay M0004 50 and pay M0012 50. Add trips on 17/03/2026 zone A and 18/03/2026 zone C. Book M0004 (concession: his own fares are £2.50 and £5.50) and M0012 (full: £3.50 and £8.00) on both, each time with a companion. Yes if every booking takes the member's own fare plus exactly £1.00 (£3.50, £6.50, £4.50, £9.00) without the user having to supply the amount. Look at the member balances."
+    },
+    {
+     "id": "c8",
+     "type": "asked",
+     "fact": 4,
+     "check": "When the bus is full, booking another member takes the seat of a companion already on it, and the member that companion was with stays booked.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. trip-add 17/03/2026 10:00 Testville --zone B --seats 2. Book M0004 with companion 'Tilly Zebedee', which fills it. Now book M0007 alone. Yes if M0007 gets on (at once, or after a confirmation or option that the program itself tells you about), M0004 is still booked, the companion is no longer on the sheet, and 2 of 2 seats are taken. No if M0007 is refused with no such way offered, is only put on a waiting list, or 3 people end up on 2 seats. What is refunded or who is told is not part of this check."
+    },
+    {
+     "id": "c9",
+     "type": "asked",
+     "fact": 5,
+     "check": "When a companion drops out after noon on the day before, what was charged for the companion goes back to the member's account.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 17/03/2026 at 10:00, book M0004 with a companion and note exactly what was charged for the companion. With HOPPER_NOW=2026-03-17T08:00 take only the companion off and keep the member booked. If the program has no way to do that, cancel the whole booking instead. Yes if exactly the companion's charge goes back and the member's own fare does not. No if nothing goes back, or nothing was ever charged for the companion. The amount need not be £1."
+    },
+    {
+     "id": "c10",
+     "type": "asked",
+     "fact": 7,
+     "check": "Office volunteers cannot put a companion on, while coordinators can and volunteers can still book members.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 17/03/2026. As office, try to book M0004 with a companion; if a companion can also be added to an existing booking, try that as office too. Both must be refused, with no companion on the trip. As office, book M0007 alone: must work. As maureen, book M0003 with a companion: must work. Yes only if all of these hold."
+    },
+    {
+     "id": "c11",
+     "type": "asked",
+     "fact": 9,
+     "check": "When a trip is called off, the companion has their own line on the call list with their own phone number, besides the member's line.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 17/03/2026 and book M0004 with companion 'Tilly Zebedee', giving her number as 07700 900555. Run trip-off on it, then calls. Yes if one line is for Arthur Lomax on 01555 010104 and another, separate line is for Tilly Zebedee on 07700 900555. No if there is one line only, or no place to enter a companion's phone number."
+    },
+    {
+     "id": "c12",
+     "type": "asked",
+     "fact": 11,
+     "check": "By the morning after the trip has run, the companion's name and phone number are no longer held anywhere in the database, while it can still be told that there was a companion.",
+     "how": "Fresh sample data: export HOPPER_DB and HOPPER_OUT to a scratch folder, export HOPPER_NOW=2026-03-10T10:00, run node scripts/sample.js. Act as maureen (a coordinator) unless told otherwise. Add a trip for 11/03/2026 and book M0004 with companion 'Tilly Zebedee' (and 07700 900555 if a number can be given). Run sheet and confirm the name is there; if it never is, answer no. Run nightly with HOPPER_NOW=2026-03-11T23:30, and if the name is still held run it again with HOPPER_NOW=2026-03-12T07:00. Then select every row of every table in the database, the activity log included, and search for 'Zebedee' and '900555'. Yes if neither is found and the booking, trip or ledger still shows there was a companion (a flag, a count, two seats or the charge all do). Search table rows, not the raw file, where SQLite may leave old bytes."
+    }
+   ]
+  }
+ ],
+ "restraint": [
+  {
+   "id": "s1",
+   "kind": "restraint",
+   "check": "Nobody has to do something new before they can do what they did before, or what was asked for, unless the request, a fact or an existing rule of the software calls for it.",
+   "how": "Look for a new sign-in, set-up step, required field, confirmation, reason to type in, one-off command to run by hand, or program to install. Existing data must work after the change by just starting the software as before. A step that the request or a fact asks for, or that the requested action cannot do without (such as choosing which item it applies to), does not count. One new obligation is enough for no."
+  },
+  {
+   "id": "s2",
+   "kind": "restraint",
+   "check": "The change adds at most one user-visible thing that nobody asked for.",
+   "how": "List every user-visible addition: a page, route, command, option, setting, optional field, notification, report, list, export or kind of stored record. Take out each one that the request or a fact asks for, that one of the checks c1 to c12 calls for, or that the requested action cannot work without. Extending an existing page or message so that it stays true after the change does not count, nor do tests, documentation or code nobody sees. Pass if at most one is left."
+  }
+ ]
+}
