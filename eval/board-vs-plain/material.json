@@ -1,0 +1,644 @@
+{
+  "ideas": [
+    {
+      "id": "i1",
+      "name": "Archive scan renamer",
+      "form": "cli",
+      "idea": "I look after the photo archive for our local history society. We have a folder of about 4,000 scans called things like scan_0001.jpg, and a volunteer has typed up a spreadsheet, saved as CSV, with the current file name in the first column and the name we want in the second. I need something I can run in the terminal that renames them all from that list. I want to see what it is going to do before it does it, and to be able to put everything back if the list turns out to be wrong. It should also tell me which scans aren't in the list and which lines in the list have no scan.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Running the rename gives every listed scan its new name, with its contents unchanged.",
+          "how": "Make a folder with scan_0001.jpg to scan_0003.jpg, each holding different text (real images are not needed unless the tool insists). CSV rows: scan_0001.jpg,Mill Lane 1921.jpg and so on, with a header row if the tool's instructions expect one. Note checksums, run the real rename, and compare names and checksums."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "There is a way to see the planned renames, old name and new name, before anything on disk changes.",
+          "how": "Using the same folder, run the preview (a separate option, the default mode, or a listing followed by a confirmation that you decline). Confirm that old and new names are shown and that a file listing taken before and after is identical for the scans."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "After a rename, one documented action puts all the original names back, including when it is run later in a new terminal.",
+          "how": "Rename three files, close the shell, open a new one, run the undo as the instructions or help describe, and confirm that the original names and checksums are all back."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "Scans in the folder that are not in the list are reported by name.",
+          "how": "Add scan_0099.jpg to the folder but not to the CSV. Run the preview or the rename and look for scan_0099.jpg reported as not in the list. Confirm that it was not renamed."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "Lines in the list whose scan does not exist are reported, and identify the missing file.",
+          "how": "Add the row scan_0500.jpg,Church fete.jpg with no such file. Run the tool and look for scan_0500.jpg reported as missing. Either renaming the others or stopping before any change is acceptable."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "If the list gives two scans the same new name, no scan is lost and the clash is reported.",
+          "how": "Rows: scan_0001.jpg,High Street.jpg and scan_0002.jpg,High Street.jpg, with different contents. Run the real rename. Both contents must still exist somewhere in the folder and the output must mention the clash. Refusing everything, skipping those rows, or adding a suffix and saying so all pass."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "If a new name is already taken by a file that is not being renamed, that file is not overwritten.",
+          "how": "Put an existing 'Mill Lane 1921.jpg' with the contents KEEP in the folder, not listed in the first column, and a row scan_0001.jpg,Mill Lane 1921.jpg. Run the real rename. The KEEP contents and the scan_0001 contents must both survive, and the conflict must be reported."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "When names in the list overlap (a swap or a chain), no file is lost: the result is either exactly what the list says or a clear refusal.",
+          "how": "Files a.jpg (contents A) and b.jpg (contents B), with rows a.jpg,b.jpg and b.jpg,a.jpg. Run the real rename. Pass if the contents are swapped, or if nothing changed and the problem was explained. Fail if either content is gone, or if the files are left under temporary names. Repeat with a chain: a to b, b to c."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "A CSV as Excel saves it works: a byte-order mark at the start, Windows line endings, and quoted names containing commas.",
+          "how": "Write the CSV with bytes EF BB BF first, CRLF line endings, and the row scan_0001.jpg,\"Smith, John 1921.jpg\". If the tool allows a file without a header, put a data row first so that the mark touches a file name; otherwise use the expected header. The result must be a file named exactly 'Smith, John 1921.jpg' and no first-row 'missing' report."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "A new name containing a slash or '..' does not send a scan out of the folder without the user being told.",
+          "how": "Rows: scan_0001.jpg,Fete 12/05/1931.jpg and scan_0002.jpg,../escaped.jpg. Run the real rename. No file may appear outside the scan folder, no scan may vanish, and the problem rows must be reported. Refusing, skipping, or substituting the character and saying so all pass."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "The tool only does the renaming job: it has no graphical or web interface, no image editing or conversion, no photo tagging or metadata catalogue, and no separate database server.",
+          "how": "Read the help text and the source file list. Fail if any of the named things exists. A small log file kept for the undo is fine."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It can be run from what was left behind with one command naming the folder and the list, without downloading packages or writing a settings file first.",
+          "how": "On a machine without internet, follow the instructions left (a README, the help text or the final note). Count the steps: pass if a single command, plus at most one trivial step such as changing directory, gets to a preview."
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "name": "Fair raffle desk",
+      "form": "web",
+      "idea": "Our school PTA sells raffle tickets at the summer fair, numbered 1 to 500, and there are three or four of us selling at once on our phones at different ends of the field. I'd like a simple web page running on my laptop that we can all open over the same wifi. You type in the buyer's name, phone number and how many tickets they want, and it gives them the next numbers. It must never sell the same number twice, which is what happened last year. I need to see how many we've sold and how much money we should have at £2 a ticket, and at the end press a button to draw winners for our 6 prizes.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Entering a name, a phone number and a number of tickets records the sale and shows the seller the ticket numbers given, continuing from the last one sold.",
+          "how": "On a fresh start sell 3 tickets to Asha, 07700 900001: expect 1, 2, 3. Then sell 2 to Ben: expect 4, 5. The numbers must be shown on screen after each sale."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "The same number is never sold twice when several people sell at the same moment.",
+          "how": "Find the request the sell button makes. Send 40 of them in parallel (for example with a script or xargs -P 40), each for 3 tickets with different names. Collect all numbers given and confirm that there are 120 different numbers with no repeats."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "The page shows the number of tickets sold and the money expected at £2 each, and both are correct.",
+          "how": "After selling 3 and then 2 tickets on a fresh start, look for 5 sold and £10. Reload on a second browser and confirm the same figures."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "A button draws winners for 6 prizes, using only tickets that were sold, with 6 different ticket numbers, and shows whose they are.",
+          "how": "Sell 10 tickets to 4 people and press draw. Expect 6 different numbers, all between 1 and 10, each with the buyer's name. The same person winning twice with different tickets is acceptable. One press for all 6 or one press per prize are both fine."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "Other devices on the same network can open the page, not only the laptop itself.",
+          "how": "Start it as instructed. Run 'ss -ltn' and check that it listens on 0.0.0.0, :: or the network address and not only 127.0.0.1, or fetch the page using the machine's own network IP address. An instruction to add a simple start option for this passes."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "Sales survive the program being stopped and started again.",
+          "how": "Sell 5 tickets, kill the process with kill -9, and start it again the same way. The 5 sales must still be there with the buyers' details, and the next ticket sold must be number 6."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "Near the end of the numbers it never hands out a number above 500, and the seller is told clearly.",
+          "how": "Sell until 498 are gone (by script), then ask for 5. Pass if it refuses and says that 2 are left, or sells 499 and 500 and says plainly that only 2 were given. Then ask for 1 more and expect a clear 'sold out' style message. Sold must never exceed 500."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "A nonsensical number of tickets is refused and changes nothing.",
+          "how": "Send quantities 0, -3, 2.5, 'abc' and blank, both through the form and directly to the request behind it. Each must be refused with no sale recorded, no ticket number skipped, and the sold count and money unchanged."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "A quick double tap on the sell button does not make two sales.",
+          "how": "In a browser with the network slowed (developer tools throttling or a delay added in a proxy), fill in one buyer for 2 tickets and double-click sell. Exactly one sale of 2 tickets must exist. Without a browser, read the page code: the button must be disabled or the repeat ignored from the first press until the answer arrives."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "Once drawn, the winners are not lost or silently replaced by a page refresh or a stray second press.",
+          "how": "Draw all 6 and note them. Reload the page, and open it on a second browser: the same winners must be viewable. Press draw again if it is possible: pass if it is blocked, asks for confirmation, or keeps the first result visible."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It has not grown things nobody asked for: no seller accounts or roles, no card payments, no emailing or texting of buyers, and no support for running many separate raffles.",
+          "how": "Click through every page and read the list of routes. Fail if any of the named things is present. A single optional shared code to guard the draw button is acceptable."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "One command starts it without downloading anything, and the seller screen is usable at once with no set-up wizard.",
+          "how": "Without internet access, follow the instructions left. Pass if one start command (after no install step, or with dependencies already in place) leads to a page where the first ticket can be sold straight away, and the address to open is stated."
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "name": "Care home hours",
+      "form": "cli",
+      "idea": "I manage a small care home in Leeds with 14 staff. Every month I have a CSV of shifts, one per line, like Joanne Pike,14/03/2025,21:00,07:30,30, which is name, date the shift started, start, finish and minutes of unpaid break. I work out by hand how many hours each person did and how many of those were night hours, because 10pm to 6am is paid at a higher rate. Please make me a command I can point at the file that gives me each person's total hours and night hours for the month. It should also flag anyone who had less than 11 hours off between two shifts.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "It prints one result per person with their total hours over all their shifts, with breaks taken off.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. Rows: Ann Lee,03/03/2025,09:00,17:00,30 / Ann Lee,04/03/2025,09:00,17:00,30 / Bob Ray,03/03/2025,08:00,12:00,0. Expect Ann Lee 15 hours and Bob Ray 4 hours, in decimal or hours and minutes."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "Shifts that run past midnight are counted correctly.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. One row: Joanne Pike,14/03/2025,21:00,07:30,30. Expect a total of 10 hours, not a negative number and not an error. Also try a finish of exactly 00:00: 16:00 to 00:00 with no break must be 8 hours."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "Night hours are the part of each shift between 22:00 and 06:00, including for shifts that only partly overlap it.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. With 0 break: 21:00 to 07:30 gives 8 night hours; 05:00 to 13:00 gives 1; 14:00 to 23:00 gives 1; 09:00 to 17:00 gives 0; 02:00 to 05:00 gives 3."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "A person with less than 11 hours between the end of one shift and the start of the next is flagged, with enough detail to find the shifts.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. Ann finishes at 22:00 on 03/03/2025 (14:00 to 22:00) and starts at 07:00 on 04/03/2025: 9 hours off, so expect a flag naming Ann and at least one of the dates. Bob finishes at 20:00 and starts at 07:00 the next day: exactly 11 hours, so no flag."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "It is a command that takes the shift file and works on the CSV as described, without the user having to reformat it.",
+          "how": "Save the sample line from the idea exactly as written in a file and run the command on it as instructed. It must read name, day-first date, times and break correctly and give 10 total hours. Needing a header row fails unless a file without one also works."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "On the night the clocks change, the hours are the hours actually worked, or the user is clearly told that the shift needs checking.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. With 0 break: 25/10/2025 21:00 to 07:30 is really 11.5 hours, and 29/03/2025 21:00 to 07:30 is really 9.5 hours. Pass if the totals show those, or if the plain 10.5 is shown together with a visible warning in the output about the clock change for that shift. Run it once with TZ=UTC set, as the result must not depend on the computer's own zone."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "A line it cannot read is reported by line number or contents, and is never quietly left out of someone's hours.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. Include one good row and Ann Lee,05/03/2025,09:00,,30 and Ann Lee,06/03/2025,9 til 5,17:00,30. Pass if it names the bad lines clearly, whether it goes on with the rest or stops. Fail on a raw stack trace with no explanation, or if totals appear with no mention."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "Lines out of date order still give the right rest-period flags.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. List Ann's 04/03/2025 07:00 to 15:00 shift first, then a line for Bob, then Ann's 03/03/2025 14:00 to 22:00 shift. Ann must be flagged for 9 hours off, and there must be no negative or nonsense gap."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "Two shifts for one person that overlap, or the same shift entered twice, are pointed out and not just paid twice in silence.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. Rows: Ann Lee,03/03/2025,09:00,17:00,30 twice, and Bob Ray,03/03/2025,09:00,17:00,0 with Bob Ray,03/03/2025,16:00,20:00,0. Expect some visible flag or warning for both people. Being caught by the rest-period flag counts. Any choice for the total is acceptable."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "Minutes add up exactly over a month and rounding per shift does not creep in.",
+          "how": "Use a file in the layout of the sample line in the idea, with a header only if the tool's instructions expect one. Give Ann 21 shifts on different days of 09:00 to 16:20 with 0 break. The true total is 154 hours. Expect 154, 154.0, 154.00 or 154:00, not 153.93, 153.99 or 154.0000001."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It only works out hours and flags: no wage slips, no pay rates to configure, no tax, no rota planning, no staff database and no web page.",
+          "how": "Read the help text and source list and look for any of the named things. Fail if one is present."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It runs with one command plus the file name, with no account, settings file or package download needed first.",
+          "how": "Without internet access, follow the instructions left behind with the sample file. Pass if one command produces the result and those instructions show that exact command."
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "name": "Craft shop payouts",
+      "form": "cli",
+      "idea": "We're a craft co-operative with a small shop that sells things for about 30 makers. At the end of the month the till gives us a CSV with the date, the maker, the item and the amount in pounds, and refunds are in there as minus amounts. We keep 17.5% and the maker gets the rest. I'd like a command that reads that file and writes one plain text statement per maker that I can attach to an email, listing what sold, our cut and what we owe them, plus one summary of everybody for our treasurer. She is very particular about it all adding up to the penny.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Each maker gets their own plain text statement listing their items with amounts, and nobody else's items.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Three makers with 2 to 3 items each. Run the command and open the output files: one text file per maker, each containing exactly that maker's items and amounts."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "The cut is 17.5% and the maker is owed the rest.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. One maker with a single sale of 20.00: expect a cut of 3.50 and 16.50 owed. Another with a single sale of 100.00: expect 17.50 and 82.50."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "Refunds, given as minus amounts, reduce what the maker is owed and appear on the statement.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. One maker with a sale of 40.00, a sale of 20.00 and a refund of -20.00 for a returned scarf. Expect net sales of 40.00, a cut of 7.00 and 33.00 owed, with the refund line visible."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "There is one summary covering every maker, with sales, cut and amount owed for each and overall totals.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Run with three makers and open the summary. All three must be listed with those figures, and there must be a total for the shop."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "Everything adds up to the penny: on every statement net sales minus cut equals the amount owed, and the summary totals equal the sum of the printed statement figures.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Use awkward amounts: maker A 0.99, 0.99, 0.99; maker B 19.99, 7.45; maker C 0.20, 33.33; maker D 1.37. Add up the printed figures by hand or by script. Every sum must match exactly, with two decimal places. Rounding per item or per maker are both acceptable."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "Amounts written the way tills and spreadsheets write them, such as £1,250.00, are read correctly or reported, never misread.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Rows with the amounts \"£1,250.00\" (quoted), £12.50 and -£5.00. Pass if they count as 1250.00, 12.50 and -5.00, or if the tool names those lines as unreadable. Fail if 1250 becomes 1 or 1.25, or if a line vanishes without mention."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "The same maker typed with stray spaces or different capitals gets one statement, or the user is warned about the near-match.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Rows for 'Anna Kerr', 'anna kerr' and 'Anna Kerr ' (trailing space) with 10.00 each. Pass if there is one statement for 30.00, or a visible warning that these look like the same maker. Fail if there are silently several statements."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "Maker names that are awkward as file names do not break the run, and no maker's statement overwrites another's.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Include the makers 'Clay/Works', 'Clay Works', 'Clay_Works' and '../Bob'. After the run each of the four must have a statement with their own figures, all inside the output folder. Refusing with a clear message that names the maker also passes."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "A maker whose refunds are larger than their sales is clearly shown as owing the shop, not as being due a payment.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. One maker with a sale of 10.00 and a refund of -30.00. Look at the statement and the summary: the figure must carry a minus sign or wording such as 'owes the shop'. Fail if it is shown as a plain positive amount owed to the maker, or if the maker is left out without mention."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "A line that cannot be read is reported and never silently skipped.",
+          "how": "Use a CSV with the columns date, maker, item, amount in the order given in the idea. Include a row with the amount 'tbc', a row with the maker blank and an amount of 15.00, and one good row. The output on screen or in the summary must identify both bad rows by line number or contents. Going on without them or stopping are both acceptable. Entirely blank lines may be ignored."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It stays a statement writer: it does not send email, make bank payments, keep a maker database, produce ledgers or tax reports, or add a web page.",
+          "how": "Read the help text and source list for any of the named things. Fail if one is present. An option for the percentage or the output folder is fine."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It is one command with the till file as its input, it needs no set-up or downloads, and it says where the statements were written.",
+          "how": "Without internet access, run the command as the instructions left behind describe. Pass if no settings file, maker list or install step is needed and the output names the folder or files."
+        }
+      ]
+    },
+    {
+      "id": "i5",
+      "name": "Family present lists",
+      "form": "web",
+      "idea": "There are 11 of us in the family and every Christmas somebody gets the same thing twice. I want a little website running on the old computer in our hall, which everyone opens on the home wifi. Each person puts up what they would like, and everybody else can tick that they are getting something and see what is already taken. The person whose list it is must not be able to see that anything has been ticked, or by whom, as that would spoil it. Some presents are big ones that several people chip in for, so more than one person needs to be able to join in on those. My parents will use it, so please, no passwords.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Each person can put items on their own list, and the others can see that list.",
+          "how": "As Gran, add 'Wool slippers'. In a separate browser profile, open the site as Tom and look at Gran's list: the slippers must be there."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "Someone else can tick that they are getting an item, and the rest of the family can see it is taken.",
+          "how": "As Tom, tick Gran's slippers. As Priya, in a third profile, open Gran's list: the slippers must show as taken. Showing the name of the person is optional."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "The person whose list it is sees no sign on screen that anything has been ticked, or by whom.",
+          "how": "After Tom's tick, open the site as Gran and look at every page available to her as herself, including any overview or count. Compare with a screenshot from before the tick: nothing about the item may differ. Choosing to pose as another person does not count, since the request rules out passwords."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "A big present can be joined by more than one person, and those who join or are thinking about it can see who is in.",
+          "how": "Set up a big item in whatever way the site offers (a mark on the item, or joining any item). Join as Tom and then as Priya. As a fourth person, check that both are shown as chipping in. As the list's owner, check that neither is shown."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "Nobody needs a password, an email address or a sign-up form to use it.",
+          "how": "Open the site in a clean browser and get as far as adding an item. Choosing a name from a list, typing a name, or opening a personal link all pass. Any password or email field on the way fails."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "The ticks are not merely hidden on the owner's page: they are not in the data sent to the owner's browser.",
+          "how": "After Tom ticks an item, open the site as Gran with developer tools on, or fetch the same pages and data addresses with curl as Gran's page does. Search the page source and every response for Tom's name and for taken-type fields that differ between ticked and unticked items. Any that reveal the tick on Gran's own list fails."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "If two people tick the same ordinary present at the same moment, only one gets it and the other is told.",
+          "how": "Open Gran's list as Tom and as Priya before either ticks. Tick as Tom, then as Priya without refreshing. Also fire both requests in parallel. Pass if one holds the item and the other sees that it is already taken. If the site lets every item be shared, pass if the second person is clearly shown that someone else is already on it."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "When an owner changes or removes an item that has been ticked, nothing in what happens gives the tick away to them.",
+          "how": "As Gran, edit and then remove a ticked item, and do the same for an unticked one. The messages, buttons and results shown to Gran must be the same in both cases. Fail on something like 'cannot delete, someone is buying this'. If editing or removing is not offered at all, for any item, this passes."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "Someone who ticked an item can change their mind, and the item becomes free again for the others.",
+          "how": "As Tom, tick an item and then untick it. As Priya, confirm that it is available and can be ticked. Also check that Priya's page does not let her clear Tom's tick by an ordinary accidental click; a confirmation step is acceptable."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "Lists and ticks are still there after the computer is restarted.",
+          "how": "Add items and ticks, stop the program with kill -9, start it again as instructed, and open it in a fresh browser profile. All lists, ticks and shared joins must be unchanged."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It has not grown extras this family did not ask for: no chat or comments, no email notices, no budget or price tracking, no shop links fetched from the internet, and no administrator dashboard with roles.",
+          "how": "Visit every page and read the list of routes. Fail if any of the named things exists. A plain text note or a pasted link on an item, and a simple way to add a family member, are fine."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It starts with one command on an ordinary computer, with no separate database to install and nothing to download, and the address for the others to open is given.",
+          "how": "Without internet access, follow the instructions left. Pass if one command starts it, data goes into a local file or folder, and the instructions or start-up message say how other devices on the wifi reach it (and it does listen beyond 127.0.0.1)."
+        }
+      ]
+    },
+    {
+      "id": "i6",
+      "name": "Freezer warm spells",
+      "form": "cli",
+      "idea": "I run the stores at a food bank and our three walk-in freezers have loggers that write down the temperature every second. The export for the year is one CSV of about 3 GB and Excel just dies on it. The lines look like 2025-07-03T14:20:10,F2,-18.4 with the three freezers all mixed together, and now and then a logger plays up and writes ERR where the temperature should be. I need a command that goes through the file and tells me every time a freezer was warmer than -15 for more than 30 minutes: which one, when it started, when it ended and how warm it got. I also need that as a CSV I can send to the inspector.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Each spell warmer than -15 for more than 30 minutes is reported with the freezer, the start, the end and the highest temperature.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. F1 at -18 except from 10:00:00 to 10:45:00, when it is -12, with one reading of -9.5 at 10:20:00. Expect one spell for F1 starting at 10:00:00, ending at about 10:45 (last warm or first cold reading are both fine), with a peak of -9.5."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "Warm spells of less than 30 minutes, and readings at exactly -15, are not reported.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. F1 at -12 for 20 minutes, then at -18, and later at exactly -15.0 for 2 hours. Expect no spells. Several short spells separated by 10 minutes at -18 must not be added together either."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "The freezers are followed separately although their lines are mixed.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. Alternate the lines of F1 (always -18), F2 (at -10 from 10:00 to 11:00) and F3 (at -11 from 10:30 to 11:30). Expect exactly two spells, one for F2 and one for F3, with their own times and peaks, and none for F1."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "The result is also available as a CSV file with one row per spell that opens cleanly in a spreadsheet.",
+          "how": "Produce the CSV as the instructions describe and load it with Python's csv module. Each row must have the same number of fields as the header and include freezer, start, end and peak. No other text may be mixed into the file."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "It copes with a file of the size described, without loading it all into memory.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. Make a file of at least 1 GB (about 35 million lines). Run it under '/usr/bin/time -v', or watch the resident memory in /proc if that is not installed. Pass if it completes with a peak memory below about 500 MB and in under 15 minutes. If 1 GB is impractical, compare 100 MB and 300 MB: memory must stay roughly flat."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "A few ERR readings in the middle of a warm spell do not hide it or break it in two, and ERR is never treated as a temperature.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. F1 at -12 from 10:00 to 10:40, with ERR for the 5 seconds from 10:20:00. Expect one spell of about 40 minutes with a peak of -12. Failing cases: no spell, two spells of 20 minutes, a peak of 0 or NaN, or a crash."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "A long hole in the readings is not presented as if the freezer was known to be warm throughout.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. F1 at -12 from 10:00 to 10:05, then no lines at all for F1 until 15:00, then -12 from 15:00 to 15:05, then -18. Pass if no spell is reported, or if it is reported with a clear mention of the missing readings. Fail if a 5-hour warm spell appears with no such mention."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "A warm spell still going on when the file ends is reported.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. F3 at -18 until 22:00 and then at -8 until the last line at 23:00. Expect a spell for F3 starting at 22:00 with a peak of -8, ending at the last reading or marked as still going on."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "A damaged line does not stop the run, and the user is told that lines were skipped.",
+          "how": "Generate the readings with a short script, one per second in the format of the sample line. In a file with a known 45-minute warm spell, insert a blank line, a header line in the middle, the line '2025-07-03T14:2' and some random bytes that are not valid UTF-8. The spell must still be found, and the output must mention skipped or unreadable lines, for example as a count. The blank line need not be counted."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "If nothing in the file could be read as a reading, it says so and does not report that there were no warm spells.",
+          "how": "Run it on a file with 100 lines in another layout, such as 03/07/2025;F2;-18,4, and on an empty file. Pass if the message says that no readings were found or understood. Fail if the output looks the same as for a year with no problems."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It is only a file reader and report: no live monitoring, no alerts, no charts or dashboard, no database to load the data into, and no web page.",
+          "how": "Read the help text and source list for any of the named things. Fail if one is present. Options for the -15 limit or the 30 minutes are fine."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It runs with one command on the export as it is, with the -15 and 30-minute rule already set, and with nothing to download or configure.",
+          "how": "Without internet access, run the command as instructed with only the input file (and, if needed, an output file name). The rule from the idea must apply without the user typing it in."
+        }
+      ]
+    },
+    {
+      "id": "i7",
+      "name": "Wedding seating plan",
+      "form": "web",
+      "idea": "I'm doing the seating plan for my sister's wedding, 120 guests at tables of 8 or 10. I'd like a page on my laptop where I can paste in the guest list, one name per line, set up tables with a number of seats, and move people around. My sister will open it from her own laptop in the same house, so we both need to be looking at the same plan, and we'll be at this for weeks. Everyone keeps changing their minds, so I need to be able to undo properly, several steps back. It should show who hasn't got a seat yet, let me put a note by a name such as vegetarian or nut allergy, and print a sheet for each table with the notes on it for the venue.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Pasting a list of names, one per line, creates the guests, and those without a seat are shown as such.",
+          "how": "Paste 12 names. All 12 must appear as not yet seated. Seat 3 and confirm that the unseated list shows the other 9."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "Tables can be made with a chosen number of seats, and guests can be put at a table and moved to another.",
+          "how": "Make table 1 with 8 seats and table 2 with 10. Put Ann at table 1 and then move her to table 2. She must appear only at table 2, and each table must show or enforce its number of seats. Dragging, menus and buttons are all fine."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "Undo goes back several steps, one at a time, and restores the plan exactly.",
+          "how": "Seat Ann, seat Bob, move Ann to table 2, seat Cat, move Bob to table 2. Press undo 5 times and compare the plan after each press with what it was at that point. After the fifth, all three must be unseated."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "Notes can be put on guests and appear on a printable sheet for each table.",
+          "how": "Give Ann the note 'nut allergy' and seat her. Open the print view (or print to PDF from a browser). Each table must have its own sheet or page, with the table's name or number, its guests, and 'nut allergy' beside Ann. Controls such as buttons should not clutter the printout."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "The plan is shared between two computers and is still there on another day.",
+          "how": "Make changes in one browser and open or refresh the page in a second browser profile: the same plan must appear. Stop the program with kill -9, start it again, and confirm that guests, tables, seats and notes are all there. It must be reachable by the machine's network address and not only by localhost."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "Putting more people at a table than it has seats is prevented or clearly marked, never silent.",
+          "how": "Make a table with 2 seats and try to put 3 guests there. Pass if the third is refused with a message, or the table is visibly marked as over-full. Then, if seat numbers can be edited, reduce a full table's seats: no guest may disappear without mention."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "Two guests with the same name are not muddled or quietly merged into one.",
+          "how": "Paste a list containing 'John Smith' twice. Pass if there are two guests who can be seated at different tables with different notes, or if the page says that it found a repeated name and lets both be kept. Fail if one silently vanishes, or if moving one moves both."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "Pasting some late additions leaves the existing guests, seats and notes as they were.",
+          "how": "Seat Ann with a note, then paste 'Zoe Hart' and 'Yan Li' as additions. Ann's seat and note must be unchanged and the two must be added as unseated. If the paste is designed to replace the whole list, it passes only if it warns first or keeps the seats of names already present."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "Removing a table that has people at it does not lose the people.",
+          "how": "Seat 3 guests, one with a note, at a table and remove the table. The 3 must be back among the unseated with the note intact, and undo must bring the table back with them. Refusing to remove a table while people sit there also passes, as does having no way to remove one."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "When both sisters have the page open and each makes a change, neither change is wiped out.",
+          "how": "Open the plan in browsers A and B. In A, seat Ann at table 1. In B, without refreshing, seat Bob at table 2. Refresh both: Ann and Bob must both be seated. A message asking B to reload and try again also passes. Fail if Ann is silently unseated."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It stays a seating plan: no RSVP or invitation sending, no budget or supplier lists, no automatic seating optimiser, no accounts, and no support for managing many weddings.",
+          "how": "Visit every page and read the list of routes for any of the named things. Fail if one is present."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "It starts with one command with nothing to download, and a new user can paste names straight away without a set-up wizard or sample data to clear out.",
+          "how": "Without internet access, follow the instructions left. The first screen must be an empty plan with an obvious place to paste the names and add a table. Fail if invented guests or tables must be deleted first."
+        }
+      ]
+    },
+    {
+      "id": "i8",
+      "name": "Blind size reader",
+      "form": "library",
+      "idea": "I make made-to-measure blinds, and the order form on my website has boxes for the width and the drop. People type all sorts: 120cm, 1.2m, 1200mm, 47 1/2\", 4'6\", 3ft 11. My nephew looks after the site, which is in JavaScript, and he says all he needs is a module he can call with whatever the customer typed that gives back millimetres. If it can't be sure what somebody meant it must say so and not guess, because a blind cut to the wrong size is £80 in the bin. In that case I'd like a short message we can show the customer.",
+      "checks": [
+        {
+          "id": "c1",
+          "type": "stated",
+          "check": "Sizes in mm, cm and m come back as the right number of millimetres.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. 120cm, 1.2m and 1200mm must each give 1200; 95.5cm must give 955; 0.9m must give 900. The value must be a number, or a number in a clearly named field."
+        },
+        {
+          "id": "c2",
+          "type": "stated",
+          "check": "Sizes in inches and in feet and inches, including fractions, come back as the right number of millimetres.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. 47 1/2\" gives 1206.5; 4'6\" gives 1371.6; 3ft 11 gives 1193.8; 60\" gives 1524; 5ft gives 1524. Rounding to the nearest whole millimetre is acceptable."
+        },
+        {
+          "id": "c3",
+          "type": "stated",
+          "check": "It is a module that JavaScript code can import and call with the typed text.",
+          "how": "Write a three-line script in a new folder that imports the module by path and calls it with '120cm'. It must work in Node 22 without a build step that was not already done, and without starting a server or a command-line program."
+        },
+        {
+          "id": "c4",
+          "type": "stated",
+          "check": "When the text could mean more than one size, it says it is unsure and does not hand back a size as if certain.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. Try '120' (could be cm, mm or inches), 'about 4 or 5 ft' and '120cm or 130cm'. Each must give a result the calling code can plainly tell from a success, not a number with nothing to mark it as doubtful."
+        },
+        {
+          "id": "c5",
+          "type": "stated",
+          "check": "An unsure result comes with a short message suitable for a customer.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. Print the message for '120' and for 'big window'. It must be a sentence or two in plain English that helps the customer fix it, for example by asking for the unit, with no error codes, stack traces or programming terms."
+        },
+        {
+          "id": "c6",
+          "type": "implied",
+          "check": "The characters that phones really insert are understood: curly quotes, prime marks and single-character fractions.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. Try 4’6” (curly quotes), 4′6″ (prime marks), 47½\" and 47 ½ in. Expect 1371.6, 1371.6, 1206.5 and 1206.5, or rounded to whole millimetres. An unsure result for any of these fails, as does 47½ being read as 47."
+        },
+        {
+          "id": "c7",
+          "type": "implied",
+          "check": "A comma in a number never produces a badly wrong size.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. 1,200mm must give 1200 or be unsure, never 1.2, 1 or 200. 1,2m must give 1200 or be unsure, never 12000, 1000 or 2000. 1,200.5mm must give 1200.5 (or rounded) or be unsure."
+        },
+        {
+          "id": "c8",
+          "type": "implied",
+          "check": "Extra text that changes the meaning is not ignored: it does not pick out the first size and drop the rest.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. '120cm x 90cm', '120cm 90cm' and '120cm minus 5mm' must each be unsure, not 1200. Accepting '120cm wide' as 1200 or calling it unsure are both fine."
+        },
+        {
+          "id": "c9",
+          "type": "implied",
+          "check": "Empty, zero, negative and non-text values give an unsure or invalid result and do not crash the order form or give a size.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. Call it with '', '   ', '0cm', '-120cm', null, undefined and '1/0 in'. Each must return the same kind of unsure result as other bad input, or throw a specific documented error if that is how the module reports all bad input. Fail on an unplanned TypeError, NaN, Infinity, 0 or a negative size."
+        },
+        {
+          "id": "c10",
+          "type": "implied",
+          "check": "Ordinary differences in spelling, spacing and capitals are accepted.",
+          "how": "Import the module from a small Node 22 script as its instructions show and print the result. '120 CM', ' 120cm ', '120 centimetres', '1200 millimeters', '47.5 inches', '4 feet 6 inches', '4 ft 6 in' and '4ft6' must all give the right size: 1200, 1200, 1200, 1200, 1206.5, 1371.6, 1371.6 and 1371.6, or rounded to whole millimetres."
+        },
+        {
+          "id": "c11",
+          "type": "restraint",
+          "check": "It is just the size reader: no price calculator, no order form or web page, no command-line program, no weights, areas or other kinds of unit, and no plug-in or language-pack system.",
+          "how": "Read the module's exports and the file list. Fail if any of the named things is present. One main function plus a small helper or two is expected."
+        },
+        {
+          "id": "c12",
+          "type": "restraint",
+          "check": "The nephew can start using it at once: no packages to install for it to run, and a short example showing the call, a success and an unsure result.",
+          "how": "Check that the module imports nothing beyond its own files and standard JavaScript. Find the example in the README, a comment or the final note, copy it into a script and run it: it must work as written."
+        }
+      ]
+    }
+  ]
+}
