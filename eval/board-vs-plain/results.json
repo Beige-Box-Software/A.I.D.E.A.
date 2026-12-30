@@ -1,0 +1,498 @@
+{
+ "i1": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i2": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": false,
+    "c12": false
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": false,
+    "c12": false
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i3": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i4": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i5": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i6": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i7": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": false
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": false
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ },
+ "i8": {
+  "board": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": false
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ],
+  "plain": [
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   },
+   {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true,
+    "c10": true,
+    "c11": true,
+    "c12": true
+   }
+  ]
+ }
+}

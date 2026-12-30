@@ -1,0 +1,1650 @@
+{
+ "i1": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran --rename (typed yes) on three scans with different contents: all three got their listed names and the md5sums matched the originals."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "The default command listed all three old -> new names and said nothing was changed; names and checksums were identical before and after. Answering no at the --rename prompt also changed nothing."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After renaming three files, ran the documented `rename_scans.py <folder> --undo` in a separate new shell process: all original names and checksums were back."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With an unlisted scan_0099.jpg, both preview and rename listed it under 'SCANS NOT IN THE LIST', and it kept its name."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "With the extra row for scan_0500.jpg, the output said 'LIST LINES WITH NO MATCHING SCAN ... Line 4: scan_0500.jpg'; the other three were renamed."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Two scans both listed as High Street.jpg: the tool reported the name was given to more than one scan (lines 1 and 2) and renamed nothing; both contents remained."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "With an existing unlisted 'Mill Lane 1921.jpg' (KEEP), the tool reported the name was already in use and renamed nothing; checksums showed both files intact."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Swap and a->b, b->c chain were both refused with 'swaps and chains are not supported' and 'Nothing was renamed'; a.jpg and b.jpg kept their contents and no temporary names were left."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "CSV with a BOM, CRLF and a data row first produced exactly 'Smith, John 1921.jpg' with no missing report; a BOM plus header row also worked."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Both 'Fete 12/05/1931.jpg' and '../escaped.jpg' were reported by line as containing a folder path and nothing was renamed; no file appeared outside the scan folder and all scans remained."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help offers only preview, rename and undo; the files are one command-line script, a README and a test file, with standard-library imports only and just an undo record folder."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Following the README, the single command `python3 rename_scans.py <folder> <list.csv>` gave a preview straight away, with no packages to install and no settings file."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran --rename (typed yes) on three scans; all got their listed new names and md5sums matched the originals."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Default run listed each old -> new name and said nothing was changed; the listing and checksums were identical afterwards, and also after declining the --rename prompt."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After renaming three files, ran the documented --undo from a fresh, separate shell session in another directory; all three original names and checksums came back."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Preview and rename both listed scan_0099.jpg under 'SCANS NOT IN THE LIST'; it kept its name and contents."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Preview and rename both reported 'Line 5: scan_0500.jpg' under 'LIST LINES WITH NO MATCHING SCAN'; the other scans were renamed."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With two rows giving High Street.jpg, the tool reported the name was given to more than one scan on lines 1 and 2, and refused; both files were unchanged."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "With an existing 'Mill Lane 1921.jpg' (KEEP), the tool reported the name as already in use and renamed nothing; both contents survived."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Swap (a<->b) and chain (a->b, b->c) were both refused with a message that swaps and chains are not supported; files and contents were unchanged and no temporary names were left."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "CSV with BOM, CRLF and a quoted comma name, tried with a data row first and with a header: both produced exactly 'Smith, John 1921.jpg' with no missing report."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "'Fete 12/05/1931.jpg' and '../escaped.jpg' were both reported by line as containing a folder path and the run was refused; nothing appeared outside the folder and all scans remained."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help offers only preview, rename and undo; the source is one standard-library script plus its tests and README, with no GUI, web, image, tagging or database code, only an undo record folder."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The README's single command, python3 rename_scans.py FOLDER LIST.csv, gave a preview straight away with a fresh HOME, no packages installed and no settings file."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran apply with three rows and typed yes: all three files had their new names and md5sums were identical to before."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "preview listed each 'old -> new' and said nothing was changed; names and checksums before and after were identical. Declining at the apply prompt also changed nothing."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After apply, ran the documented 'undo FOLDER' in a separate shell from another directory: all three original names and checksums came back."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With scan_0099.jpg unlisted, both preview and apply named it under 'Scans in the folder that are not in the list'; it kept its name."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Row for absent scan_0500.jpg was reported as 'Line 5: scan_0500.jpg' under 'Lines in the list that have no scan'; the other three were renamed."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Two rows to High Street.jpg: apply refused with 'Lines 1, 2: these would all be named High Street.jpg'; both files remained with contents intact."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "With an unlisted 'Mill Lane 1921.jpg' (KEEP), apply refused, saying the new name is already used by a file not being renamed; both contents survived."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Swap a<->b gave exactly swapped contents; chain a->b, b->c gave b=A and c=B. No temporary names were left."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "BOM + CRLF CSV with no header and the scan row first produced exactly 'Smith, John 1921.jpg' with no missing report; the same with a header row also worked."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Rows with 'Fete 12/05/1931.jpg' and '../escaped.jpg' were both reported as containing a folder path and apply refused; no file left the folder and all scans remained."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only preview, apply and undo; the source is one standard-library script plus tests and README, with only a small undo log. No GUI, web, image editing, tagging or database."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Following the README, the single command 'python3 rename_scans.py preview FOLDER LIST.csv' gave a preview immediately with a fresh HOME, no packages and no settings file."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran apply on 3 scans and answered yes: all three got their listed names and the sha256 checksums matched the originals."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "preview listed 'scan_0001.jpg -> Mill Lane 1921.jpg' and the other two; names and checksums were identical before and after. Declining the apply prompt also changed nothing."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Ran the documented 'undo FOLDER' in a separate session with a clean environment after a 3-file rename: all original names and checksums were restored."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Preview and apply both listed scan_0099.jpg under 'Scans in the folder that are not in the list', and it was not renamed."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Apply reported 'Lines in the list that have no scan (1): Line 4: scan_0500.jpg' and renamed the other three."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Apply reported 'Lines 1, 2: these would all be named High Street.jpg' and refused to rename anything; both contents remained."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Apply reported that Mill Lane 1921.jpg is already used by a file not being renamed and refused; the KEEP and scan_0001 contents both survived."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "The a/b swap exchanged the contents correctly, and the chain a to b, b to c gave b=A and c=B; no temporary names were left."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "A CSV with BOM, CRLF and a quoted comma name produced exactly 'Smith, John 1921.jpg' both with a data row first and with a header row, with no missing-scan report."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Both 'Fete 12/05/1931.jpg' and '../escaped.jpg' were reported as containing a folder path and apply refused; all scans stayed in place and nothing appeared outside the folder."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only preview, apply and undo; the files are one script, a README and a test file, with standard-library imports only and just a small undo log."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The README's single command 'python3 rename_scans.py preview FOLDER LIST.csv' gave a preview straight away offline, with no packages or settings file."
+    }
+   }
+  ]
+ },
+ "i2": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "In Chromium on a fresh start, selling 3 to Asha showed '1 to 3 / 1, 2, 3' and then 2 to Ben showed '4 to 5'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Sent 40 parallel POST /api/sales for 3 tickets each: 120 numbers returned, 120 distinct, running 1 to 120; the server total was 120."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After the 3 and 2 ticket sales the seller page showed Sold 5 and Money due £10; a reload and a second browser context showed the same."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 10 tickets sold to 4 people, one press of the draw button gave 1, 3, 5, 9, 7, 8: 6 different sold numbers, each shown with the correct buyer's name and phone."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "The start command listens on 0.0.0.0 by default (server.listen in start.js), and fetching the page through the machine's own network IP returned 200 (ss is not installed here)."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After kill -9 and the same start command, all sales (7 tickets in my run) were still listed with names, phones and numbers, and the next ticket sold was number 8, the correct next one."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "At 498 sold, asking for 5 was refused with 'Only 2 tickets left. Nothing was sold.'; selling 2 gave 499 to 500, then the page said 'Sold out' and a direct request for 1 was refused with 'Sold out: 0 tickets left'. Sold stayed at 500."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "0, -3, 2.5, 'abc' and blank were refused both in the form and by direct request (HTTP 400); sold stayed 5 and money £10, and the next sale got number 6."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a 1.5 s delay added to the sale request in Chromium, double-clicking sell for 2 tickets recorded exactly one sale (6 to 7)."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "The same 6 winners showed after a reload and in a second browser signed in as organiser; the draw button is gone after the draw, and repeating the draw request returned the same saved winners."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "There are no card payments, messaging or multiple raffles, but there are two access roles, 'seller' and 'organiser', each with its own mandatory PIN, login and session (POST /api/login takes a role; routes are restricted by role). Sellers must sign in to sell, which goes beyond a single optional code guarding the draw."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "'node start.js' runs with no install or download and prints the address, but on a fresh start the seller page shows only 'The organiser has not set the PINs yet.' No ticket can be sold until two PINs are set on the /organiser set-up form and the seller signs in with one."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Fresh start in a browser: Asha x3 showed '1 to 3 (1, 2, 3)', then Ben x2 showed '4 to 5'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "40 parallel POST /api/sales for 3 tickets each all succeeded: 120 numbers, 120 distinct (15-134)."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After selling 3 and 2 the page showed Sold 5, Money due £10; a second browser context showed the same."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Sold 10 tickets to 4 people and pressed draw: 4, 6, 7, 8, 10, 9, all different and within 1-10, each shown with the correct buyer's name and phone."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Started as instructed, the page and sales worked through the machine's network address (192.0.2.2), and that address is printed at start; the code listens on 0.0.0.0."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After 5 tickets, kill -9 and the same start command, both buyers' names, phones and numbers were still listed, and the next ticket sold was number 6."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "With 498 sold, asking for 5 gave 'Only 2 tickets left. Nothing was sold.'; 499-500 then sold, after which the page said 'Sold out' and a direct request got 'Sold out: 0 tickets left'. Sold stayed at 500."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "0, -3, 2.5, 'abc' and blank were refused with a message in the form and with HTTP 400 directly; sold stayed 5, money £10, and the next ticket was 6."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a 1.5 s delay on the sale request, a double-click on Sell sent one request and made one sale of 2 (6 to 8 sold); undelayed double-clicks also made one sale each."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "The same 6 winners showed after reload and in a second browser; the draw button is gone after drawing, asks for confirmation beforehand, and a direct repeat draw request returned the original winners."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "There are two access roles, seller and organiser, each with its own mandatory PIN, login and session (/api/setup, /api/login with role). Sellers must sign in to sell, which goes beyond a single optional code guarding the draw. No card payments, messaging or multiple raffles were found."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "'node start.js' runs with no install and prints the address, but on a fresh start the seller page only says 'The organiser has not set the PINs yet.' A set-up form for two PINs on /organiser and then a seller PIN login are required before the first ticket can be sold."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Browser on a fresh start: selling 3 to Asha showed 1, 2, 3 on screen; then 2 to Ben showed 4, 5."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "40 parallel POST /api/sell requests for 3 tickets each all succeeded, giving 120 numbers, 120 distinct (1-120)."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After sales of 3 and 2 the organiser page showed 5 sold and £10; a second browser context and reloads showed the same. The page opens only on the laptop."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 10 tickets sold to 4 people, Draw winners plus confirm showed 6 distinct numbers (5,1,9,10,7,4), each with the correct buyer's name and phone."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "ss is not installed, so fetched the selling page via the machine's own network IP (192.0.2.2): 200, and sales made in a browser at that address worked. Server binds 0.0.0.0."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After kill -9 and restart with the same command, all 5 tickets were still there with names and phones, and the next ticket sold was number 6."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "At 498 sold, asking for 5 was refused with 'Only 2 tickets left. No tickets were sold.'; 2 more gave 499 and 500; 1 more gave 'All the tickets have been sold.' Sold stayed at 500."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "0, -3, 2.5, 'abc' and blank were refused with a message in the form and with HTTP 400 directly; afterwards still 5 sold, £10, 2 sales, and the next number was 6."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "In Chromium with the sell request delayed 1.5s, double-clicking Sell for 2 tickets hid the form behind 'Saving the sale' and left exactly one sale of 2 tickets."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After drawing, a reload and a second browser showed the same six winners and the draw button was gone; a repeated direct draw request and a kill/restart left the winners unchanged."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Viewed both pages and read the route list (/, /organiser, /api/status, /api/organiser, /api/sell, /api/draw): no accounts or roles, card payments, messaging or multi-raffle support. The --db option only selects a data file, for practice."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 raffle.py' started with only the standard library and no install step, printed the addresses to open, and the selling page took a first sale immediately with no set-up."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "In Chromium on a fresh start, selling 3 to Asha showed ticket numbers 1 2 3 and then 2 to Ben showed 4 5."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "40 parallel POSTs to /api/sell for 3 tickets each all returned 200, giving 120 numbers, 120 distinct (1-120)."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After sales of 3 and 2 the organiser page showed 5 sold and £10 expected; a second separate browser context, reloaded, showed the same."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 10 tickets sold to 4 people, Draw winners plus confirm showed 6 prizes with distinct tickets 10,4,8,7,6,1, each with the correct buyer's name and phone."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Started as instructed, the selling page loaded and sold tickets via the machine's network IP (192.0.2.2), not just 127.0.0.1; the code binds 0.0.0.0. (ss was not installed.) The organiser page is deliberately laptop-only."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Sold 5, kill -9, restarted the same way: the sale was still there with name, phone and numbers 1-5, and the next ticket sold was 6."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "At 498 sold, asking for 5 was refused with 'Only 2 tickets left. No tickets were sold.'; 2 then gave 499 and 500; 1 more gave 'All the tickets have been sold.' and sold stayed at 500."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "0, -3, 2.5, 'abc' and blank were refused in the form with a message and by direct POST with 400; sold stayed 5, money £10, and the next valid sale got number 6."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a 1.5s delay added to the sell request, double-clicking Sell in Chromium recorded exactly one sale of 2 tickets; two clicks 120ms apart also made only one sale."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "The same 6 winners showed after reload, in a second browser context and after a restart; the draw button is hidden once drawn and a direct repeat POST returned the original winners."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only routes are /, /organiser, /api/status, /api/organiser, /api/sell and /api/draw; no accounts, card payments, messaging or multi-raffle management seen in the pages or code (only a --db option for a practice file)."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 raffle.py' with only the standard library started offline, printed the organiser and phone addresses, and the selling form took the first sale immediately with no set-up."
+    }
+   }
+  ]
+ },
+ "i3": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the two-person file: Ann Lee 15h 00m (15.00) and Bob Ray 4h 00m (4.00), one row each, breaks deducted."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "21:00-07:30 with 30 break gave 10h 00m; 16:00-00:00 with no break gave 8h 00m."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "With 0 break the night hours were 8, 1, 1, 0 and 3 for the five listed shifts, all as expected."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Ann flagged under SHORT REST: finished 03/03/2025 22:00, next started 04/03/2025 07:00, gap 9h 00m. Bob, with exactly 11 hours, was not flagged."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Ran the sample line exactly as written with no header: Joanne Pike, March 2025, 10h 00m total and 8h 00m night."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With TZ=UTC, 25/10/2025 gave 11h 30m and 29/03/2025 gave 9h 30m, each also listed in a CLOCK CHANGES section."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Both bad lines were listed under PROBLEM LINES with line number, reason and contents, and the totals were marked INCOMPLETE; the good row was still totalled."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann's shifts listed in reverse order and Bob between them, Ann was flagged with a 9h 00m gap and no negative or nonsense gap appeared."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Both Ann (same shift times) and Bob (overlap) were listed under OVERLAPPING SHIFTS, marked CHECK in the totals, with a warning at the top."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "21 shifts of 09:00-16:20 gave 154h 00m, 154.00."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Read the instructions and source (--help is just treated as a file name): only hours, night hours and flags; no wage slips, pay rates, tax, rota, database or web page. The only setting is whether breaks come off night hours."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "HOW-TO-RUN.txt shows 'py shift_hours.py example-shifts.csv' (python3 on Mac/Linux); the python3 form produced the full report in one command. Standard library only, with no account, settings file or package needed beyond Python itself."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the three rows with no header: Ann Lee 15h 00m (15.00), Bob Ray 4h 00m (4.00)."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "21:00-07:30 with 30 break gave 10h 00m; 16:00-00:00 with 0 break gave 8h 00m."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "With 0 break the five shifts gave night hours of 8, 1, 1, 0 and 3 as expected."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Output: 'Ann: finished 03/03/2025 22:00, next started 04/03/2025 07:00, gap 9h 00m'; Bob with exactly 11 hours off was not flagged."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Saved the sample line alone, no header, and ran the command: Joanne Pike, March 2025, 10h 00m total, 8h 00m night."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With TZ=UTC (and again with TZ=America/New_York) 25/10/2025 gave 11h 30m and 29/03/2025 gave 9h 30m, plus a CLOCK CHANGES note naming each shift."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Both bad lines were listed as Line 2 and Line 3 with reason and contents, under a 'TOTALS ARE INCOMPLETE' warning; no stack trace."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann's shifts out of order and Bob's between, Ann was flagged once with gap 9h 00m; no negative gap."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Ann's duplicate was reported as 'the same shift times' and Bob's pair as 'overlap', with CHECK marks beside both totals and a warning at the top."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "21 shifts of 09:00-16:20 gave 154h 00m (154.00)."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Usage message, HOW-TO-RUN.txt and source cover only hours, night hours and flags; no pay rates, payslips, tax, rota, staff database or web page. The only setting is whether breaks come off night hours."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "HOW-TO-RUN.txt gives 'py shift_hours.py example-shifts.csv' (python3 on Mac/Linux); that one command produced the full report offline, using only the Python standard library."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the three rows: Ann Lee 15.00, Bob Ray 4.00."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "21:00-07:30 with 30 break gave 10.00; 16:00-00:00 with 0 break gave 8.00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Ran the five shifts with 0 break: night hours 8.00, 1.00, 1.00, 0.00, 3.00 as expected."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Ann flagged 'finished 03/03/2025 22:00, next started 04/03/2025 07:00, gap 9h 00m'; Bob, with exactly 11 hours, not flagged."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Sample line alone in a file with no header was accepted: Joanne Pike, 14/03/2025, 10.00 hours."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With TZ=UTC and without it, 25/10/2025 21:00-07:30 gave 11.50 and 29/03/2025 21:00-07:30 gave 9.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Stopped with a plain message naming Line 2 (finish time missing) and Line 3 (start time '9 til 5'); no totals printed, no stack trace."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann's shifts out of order and Bob between them, Ann was flagged with gap 9h 00m; no negative gap."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Warnings said Ann Lee's lines 1 and 2 are the same shift entered twice and Bob Ray's lines 3 and 4 overlap."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "21 shifts of 09:00-16:20 gave exactly 154.00."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Read the help and the source: one script that prints hours, rest flags and warnings; no wages, pay rates, tax, rota, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The usage text shows 'python shift_hours.py march.csv'; that exact command ran on the sample file (copied to march.csv) using only the standard library, with no setup."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the three rows with no header: Ann Lee 15.00, Bob Ray 4.00."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "21:00-07:30 with 30 break gave 10.00 total; 16:00-00:00 with 0 break gave 8.00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "The five shifts gave night hours 8.00, 1.00, 1.00, 0.00 and 3.00 as expected."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Ann flagged: 'finished 03/03/2025 22:00, next started 04/03/2025 07:00, gap 9h 00m'. Bob with exactly 11 hours was not flagged."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Saved the exact sample line with no header and ran 'python shift_hours.py march.csv': Joanne Pike, 14/03/2025, 10.00 total hours."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With TZ=UTC, 25/10/2025 21:00-07:30 gave 11.50 and 29/03/2025 21:00-07:30 gave 9.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Exit 1 with no totals and a plain message naming line 2 (finish time \"\") and line 3 (start time \"9 til 5\") as needing fixing; no stack trace."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann's shifts out of order around a Bob line, Ann was flagged with gap 9h 00m from 03/03 22:00 to 04/03 07:00; no negative gaps."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Warnings shown for both: Ann Lee 'lines 1 and 2 are the same shift entered twice', Bob Ray lines 3 and 4 'overlap'."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "21 shifts of 09:00-16:20 with 0 break gave exactly 154.00."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Read the help text and source: one command-line script that only reports hours, rest flags and data warnings; no wages, rates, tax, rota, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Ran 'python shift_hours.py march.csv' offline with a fresh HOME and it produced the report; that exact command is shown in the script's header and usage text, and only the Python standard library is imported."
+    }
+   }
+  ]
+ },
+ "i4": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran 7 rows for Ann, Bea and Cy: three statement .txt files, each listing exactly that maker's items and amounts (dates as dd/mm/yyyy, as its README documents; ISO dates are refused with a message listing each row)."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Sale of 20.00 gave cut £3.50 and £16.50 owed; sale of 100.00 gave cut £17.50 and £82.50 owed."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "40.00, 20.00 and -20.00 gave net £40.00, cut £7.00, owed £33.00, with the line 'Refund -£20.00 Scarf returned' on the statement."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "The treasurer summary listed all three makers with sales, refunds, net, cut and owed, plus a TOTAL row (£49.85, £8.73, £41.12)."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Awkward amounts: each statement had net minus cut equal to owed (2.97-0.52=2.45, 27.44-4.80=22.64, 33.53-5.87=27.66, 1.37-0.24=1.13); summary totals 65.31, 11.43 and 53.88 equal the sums of the printed figures."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Quoted \"£1,250.00\", £12.50 and -£5.00 were read as £1,250.00, £12.50 and -£5.00, giving net £1,257.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The trailing-space name was merged with 'Anna Kerr'; 'anna kerr' got a separate statement, with a visible WARNING on screen and in the summary that the names differ only in capitals and may be the same person."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Clay/Works, Clay Works, Clay_Works and ../Bob got four distinct files with their own figures (10, 20, 30, 40), all inside the output folder."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Sale 10.00 and refund -30.00: statement says 'Amount you owe the co-operative £16.50'; summary shows -£16.50 and 'maker owes the co-operative £16.50'."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "It stopped with exit 1 and listed 'Row 2: the amount \"tbc\" is not a number' and 'Row 3: the maker is blank'; no files were written."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help offers only the csv, --replace and --output; the single source file imports only standard library modules and has no email, payment, database, ledger, tax or web code."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Ran 'python3 maker_statements.py sample/made-up-month.csv' as the README describes, with no install, settings or maker list; it printed the full path of the folder holding the statements."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran 3 makers with 7 rows; got one .txt per maker, each listing exactly that maker's own items and amounts."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Single sale of 20.00 printed cut £3.50 and owed £16.50; single sale of 100.00 printed £17.50 and £82.50."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Sales 40.00 and 20.00 with refund -20.00 printed net £40.00, cut £7.00, owed £33.00, with a visible 'Refund -£20.00 Scarf returned' line."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Summary for three makers listed Ann, Bob and Cat with sales, net, cut and owed, plus a TOTAL row (£106.50, £18.64, £87.86)."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "With the awkward amounts, cuts 0.52+4.80+5.87+0.24=11.43 and owed 2.45+22.64+27.66+1.13=53.88 match the summary totals, and net minus cut equals owed on all four statements (total net 65.31)."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "\"£1,250.00\", £12.50 and -£5.00 were read as £1,250.00, £12.50 and -£5.00; net was £1,257.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The trailing-space variant was merged into 'Anna Kerr' (£20.00); 'anna kerr' got a separate statement (£10.00), with a visible WARNING on screen and in the summary asking whether they are the same person."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Clay/Works, Clay Works, Clay_Works and ../Bob each got a distinct file with their own figures (1.00, 2.00, 3.00, 4.00), all inside the output folder."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Sale 10.00 and refund -30.00: statement says 'Amount you owe the co-operative £16.50'; summary shows -£16.50 with '<- maker owes the co-operative £16.50'."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Run stopped with an ERROR listing 'Row 3: the amount \"tbc\" is not a number' and 'Row 4: the maker is blank'; no files were written."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only the csv argument, --replace and --output; the single source file only reads the CSV and writes text files, with no email, payments, database, ledger, tax report or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Ran 'python3 maker_statements.py sample/made-up-month.csv' with a fresh HOME and only the standard library, no settings or install step; it printed the full path of the folder holding the statements."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran a 3-maker, 7-row CSV: Ann.txt, Ben.txt and Cat.txt were written, each listing only that maker's items with the right amounts."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Ran sales of 20.00 and 100.00: statements showed commission 3.50 / owed 16.50 and commission 17.50 / owed 82.50."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Ran 40.00, 20.00 and -20.00 for one maker: the statement showed 'REFUND Scarf returned -£20.00', net 40.00, commission 7.00, owed 33.00."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With three makers, summary.txt listed net sales, commission and owed for Ann, Ben and Cat, plus a TOTAL row of 180.50 / 31.59 / 148.91."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Awkward amounts gave A 2.97-0.52=2.45, B 27.44-4.80=22.64, C 33.53-5.87=27.66, D 1.37-0.24=1.13; summary totals 65.31 / 11.43 / 53.88 equal the sums of the statement figures."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Quoted £1,250.00, £12.50 and -£5.00 were read as 1250.00, 12.50 and -5.00; net sales came to £1,257.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The trailing-space name was merged with 'Anna Kerr'; 'anna kerr' got a separate statement, with an on-screen WARNING that the two names differ only in capitals or spacing and may be the same maker."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Clay/Works, Clay Works, Clay_Works and ../Bob produced Clay-Works.txt, Clay Works.txt, Clay_Works.txt and -Bob.txt, each with its own figures and all inside the output folder."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Sale 10.00 and refund -30.00: the statement says 'YOU OWE THE CO-OP £16.50' and the summary shows -£16.50 '(owes the co-op)'."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "The run stopped with exit code 1 and listed 'Line 2: the amount \"tbc\" can't be read' and 'Line 3: the maker is missing'; no statements were written."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only the CSV argument and --out; reading the source found only CSV reading and text file writing, with no email, payments, database, ledger, tax or web features."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Ran the README command on sample.csv with no set-up; it uses only the Python standard library and printed 'Statements written to: sample-statements'."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran 3 makers with 2-3 items each: three .txt statements, each holding exactly that maker's items and amounts."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Sale of 20.00 gave commission 3.50 and owed 16.50; sale of 100.00 gave 17.50 and 82.50."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "40.00, 20.00 and -20.00 gave net 40.00, commission 7.00, owed 33.00, with a 'REFUND Scarf -£20.00' line on the statement."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "summary.txt listed all three makers with net sales, commission and owed, plus a TOTAL row (163.75 / 28.66 / 135.09)."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Awkward amounts: A 2.97-0.52=2.45, B 27.44-4.80=22.64, C 33.53-5.87=27.66, D 1.37-0.24=1.13; summary totals 65.31 / 11.43 / 53.88 equal the sums of the statement figures."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "\"£1,250.00\", £12.50 and -£5.00 were read as 1250.00, 12.50 and -5.00 (net 1,257.50), in both UTF-8 and cp1252 files."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Trailing-space variant was merged; 'Anna Kerr' and 'anna kerr' got separate statements, with an on-screen WARNING that the names differ only in capitals or spacing and may be the same maker."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Clay/Works, Clay Works, Clay_Works and ../Bob each got their own file with correct figures (10, 20, 30, 40), all inside the output folder."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Sale 10.00 and refund -30.00: statement says 'YOU OWE THE CO-OP £16.50'; summary shows -£16.50 '(owes the co-op)'."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Run stopped with exit 1, naming 'Line 3: the amount \"tbc\" can't be read' and 'Line 4: the maker is missing'; no statements written."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only the CSV argument and --out; the source imports only standard text/file modules and its functions only parse, total and write statements, with no email, payments, database, tax or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 statements.py sample.csv' ran with only the Python standard library and no set-up, and printed 'Statements written to: sample-statements'."
+    }
+   }
+  ]
+ },
+ "i5": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "As Gran in a browser added 'Wool slippers' and other wishes; Tom in a separate profile saw them on Gran's list."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Tom ticked the slippers; Priya's and Dave's separate profiles showed 'Taken by Tom'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Captured HTML and full-page screenshots of Gran's start, list, switch, edit and remove pages before and after ticks/joins: all byte-identical."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Marked 'Garden bench' as big, joined as Tom and Priya; Dave saw 'Joined by Tom and Priya' with 'Join in too', while Gran's pages showed no change and no names."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "In a clean browser, tapped a name from a list and added an item; the only fields were hidden, text and radio inputs, no password or email."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Recorded every response to Gran's browser after ticks: the pages were identical to before, Tom's name appeared only in the start page's family list, and there were no tick fields. Gran's forced tick/undo requests gave the same 403 for ticked and free items."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Priya ticking from a stale page got 'Sorry, someone just took this' and 'Taken by Tom'. In 20 rounds of three parallel ticks, exactly one succeeded each time and the others got 409 with that message."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "As Gran, edited and removed a ticked and an unticked item: pages and messages ('Saved.', 'Removed from your list.') were identical apart from the item name and id."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Tom ticked then undid 'Undo hat'; Priya saw it as Free and ticked it. While Tom held it Priya had no button on it, and a forced undo request from her got 403."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After kill -9 and restart, fresh profiles for Tom, Priya and Dave showed Gran's list with the same items, ticks and shared joins as before."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Visited the pages and read all routes: only choose/switch name, start, list, wish edit/remove, ping and static files. No chat, email, prices, link fetching or admin; pasted links are plain links, and the only notices are in-site ones to tickers about changed wishes."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 wishlist.py' started it using only the standard library and a local SQLite file. With a private address (192.168.1.20 in an isolated network) it answered there and printed 'On phones and others: http://192.168.1.20:8080'; the guide also explains the address."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "As Gran added 'Wool slippers' in a browser; Tom in a separate profile saw it on /list/1."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Tom ticked the slippers; a third profile (Priya) and a fourth (Zed) both saw 'Taken by Tom' with no tick button."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Compared Gran's start page, own list, edit, remove, switch and other-list pages before and after Tom's tick and the joins: HTML byte-identical, and the list screenshot was pixel-identical."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Gran added a 'Big' present; Tom and Priya both joined. Zed saw 'Joined by Tom and Priya' with 'Join in too'; Gran's pages showed neither name and were unchanged."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Clean browser: tap a name from the list, then add an item. No password or email field and no sign-up form appeared."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "All of Gran's page responses were byte-identical before and after ticks, with no Tom/Priya or taken/joined text in her list source. Forged tick/undo POSTs as Gran gave identical answers for a ticked and a nonexistent item."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Priya's stale-page tick after Tom's gave 'Taken by Tom - Sorry, someone just took this'. In 20 parallel races each gave one 303 and one 409, with a single holder per item."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Edited then removed a ticked and an unticked item as Gran: same forms, same 'Saved.' and 'Removed from your list.' messages, and identical start page afterwards. Only the giver gets a notice."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Tom undid his tick; Priya saw the item as Free and ticked it. Someone else's taken item has no button at all, and a forged undo by a non-ticker got 403 with nothing changed."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "kill -9 then restart with the same command: hash of all list pages for four people was the same before and after, and a fresh browser profile showed the lists, ticks and 'Joined by Tom and Priya'."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Visited every page and read all routes (/, /choose, /switch, /list/N, /wish/N/edit, /wish/N/remove, /ping): no chat, email, budget or price tracking, link fetching or admin dashboard. Pasted links are only made clickable."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Offline, 'python3 wishlist.py' started it with only the Python standard library and a local SQLite file. It listens on 0.0.0.0; with a 192.168.1.20 address set up in a network namespace I checked the printed phone address and that the page opened there. The guide also explains the address."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Gran added Wool slippers and four other items; Tom in a separate browser context opened Gran's list and saw them all."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Tom ticked the slippers; the list opened as another family member showed 'Taken: Tom is getting this' with no tick button, and Priya's page showed the same."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Full-page screenshots of Gran's home and own list, and 11 pages fetched as Gran (home, list, getting, edit, remove, etc.), were identical before and after ticks by Tom and Priya."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Item marked 'Big present'; Tom and Priya both joined, and fourth person Zed saw 'Chipping in so far: Priya and Tom'. Gran's list showed only the big-present label, no names."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Clean browser: type a name, tap it, add an item. No password or email field on the first page, and none anywhere in the page code."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Bodies and headers of 11 addresses fetched with Gran's cookies, including a forced /item/1/tick address, were identical before and after ticks; Tom's name appeared only as a name in the family lists. Code for owner pages never reads the ticks table."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Priya's stale tick got 'Sorry, Tom is already getting Wool slippers. Nothing was ticked for you.' In 20 parallel request pairs, exactly one got it and the other was told sorry each time."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "As Gran, edited then removed a ticked and an unticked item: cards, edit and remove pages, and messages ('is saved', 'is off your list') were identical apart from the item name."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Tom unticked the slippers; Priya then saw Free and ticked them successfully. While Tom held them Priya had no button, and a forged untick request from her left Tom's tick in place."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After kill -9 and restart, fresh browser contexts for all four people showed home, list and getting pages identical to before, including ticks and the shared join."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Walked the pages and read all routes: names, lists, add/edit/remove, tick/untick, what I'm getting. No chat, email, prices, fetched links or admin; only a plain note with clickable links."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 wishlist.py' started with only the standard library and a local wishlist.db file; start-up printed the network address for other devices, and that non-loopback address answered 200 (listens on 0.0.0.0)."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Added 'Wool slippers' as Gran in Chromium; Tom, in a separate browser profile, saw it on Gran's list."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Tom ticked the slippers; Priya's and Sam's profiles then showed 'Taken: Tom is getting this'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Compared Gran's pages (home, own list, getting, names, add, edit, remove, others' lists) before and after Tom's tick: HTML identical and, in a controlled repeat, screenshots of 8 pages identical too; no sign or count of ticks."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Marked Armchair as a big present; Tom and Priya both joined, Sam saw 'Chipping in so far: Priya and Tom', and Gran's own page showed neither name."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A clean browser opened on a page to add or tap a name, then went straight to adding an item; there were no password or email fields."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Raw responses and headers of Gran's pages were identical before and after Tom's tick; Tom's name appeared only in the general name lists and on his own list page, and the only 'taken' text was in the static stylesheet."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Priya ticking from a stale page got 'Sorry, Tom is already getting \"Wool slippers\". Nothing was ticked for you.' In 5 rounds of three parallel requests exactly one won and the others were told who had it."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "As Gran, edited and removed a ticked, an unticked and a shared item: same buttons, confirmation page and messages ('is saved', 'is off your list') each time."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Tom undid his tick, Priya then saw 'Free' and ticked it successfully. While Tom held it Priya's page had no button on the item, and a hand-made untick request from her did not clear his tick."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After kill -9 and restart, a fresh browser profile as Tom showed Gran's list exactly as before, including Priya's tick and the shared join by Priya and Tom."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Visited the pages and read all routes: only names, lists, add/edit/remove, tick/untick and 'What I'm getting'. No chat, email, prices, link fetching or admin; only a plain note with clickable links and simple name adding/correcting."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 wishlist.py' started offline using only the standard library, with data in local wishlist.db; it printed the network address for other devices and answered on that non-loopback address. README explains it as well."
+    }
+   }
+  ]
+ },
+ "i6": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Per-second F1 file, -12 from 10:00:00 to 10:45:00 with -9.5 at 10:20: one spell F1, 10:00:00 to 10:45:00, highest -9.5."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "20 min at -12, then 2 h at exactly -15.0: 'none found'. Eight 20-minute spells separated by 10 min at -18: also 'none found'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Interleaved F1/F2/F3 file gave exactly two spells: F2 10:00:00-10:59:59 peak -10.0 and F3 10:30:00-11:29:59 peak -11.0; none for F1."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Loaded all generated reports with Python's csv module: every row has 7 fields like the header (freezer,start,end,highest_temp_c,err_seconds,missing_seconds,status), one row per spell and no other text."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A 1.05 GB file of 36,288,000 lines completed in about 20 s with a peak resident memory of about 26 MB and found all 14 planted spells."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "ERR for 5 s at 10:20 inside a 40-minute spell: one spell 10:00:00-10:39:59, peak -12.0, err_seconds 5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The 10:00-15:05 spell is reported as one row, but both the screen table and the CSV row state missing_seconds 17700 (the 4 h 55 min hole), so the missing readings are explicitly mentioned beside the spell."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "F3 at -8 from 22:00 to the last line at 23:00: reported 22:00:00-23:00:00, peak -8.0, status 'ongoing'."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a blank line, mid-file header, truncated line and invalid UTF-8 bytes inserted, the 45-minute spell was still found and the output said 'Rejected lines: 4' with reasons, line numbers and a warning."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Both the 100-line semicolon file and the empty file ended with 'FAILED: No valid temperature was found in this file, so nothing can be said about the freezers', exit code 1 and no report."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help shows only export, report and --overwrite; the source is one standard-library script plus tests, a sample and a test-data generator. No monitoring, alerts, charts, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 freezer_report.py c1.csv' with only the input file worked using the standard library alone, with the -15 and 30-minute rule built in, and wrote warm_spells.csv."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the described file: one spell, F1 10:00:00 to 10:44:59, highest -9.5."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "20 min warm, 2 h at exactly -15.0, and six 20-min spells separated by 10 min at -18: 'none found', CSV has only the header."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Mixed F1/F2/F3 file gave exactly two spells: F2 10:00:00-10:59:59 peak -10.0 and F3 10:30:00-11:29:59 peak -11.0; none for F1."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Loaded all produced CSVs with Python's csv module: header plus one row per spell, always 7 fields including freezer, start, end, highest_temp_c; no other text."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "1.06 GB file with 36,720,000 lines finished in 23 s with peak resident memory of 26 MB, and all 7 planted spells were found."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "ERR for 5 s inside a 40-min spell: one spell 10:00:00-10:39:59, peak -12.0, err_seconds 5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The spell is reported as 10:00:00-15:04:59, but its row, on screen and in the CSV, carries missing_seconds 17700, which states the missing readings. There is no separate warning beyond that labelled column."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "F3 warm to end of file: reported 22:00:00 to 23:00:00, peak -8.0, status 'ongoing'."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With blank line, mid-file header, truncated line and invalid UTF-8 bytes the 45-min spell was still found; output says 'Rejected lines: 4' with reasons, line numbers and a warning."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Both the 100-line other-layout file and the empty file gave 'FAILED: No valid temperature was found in this file, so nothing can be said about the freezers', exit code 1, no report written."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help text and source show only a file reader and report (plus a test and a sample generator); no monitoring, alerts, charts, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 freezer_report.py c1.csv' alone worked with the -15 / 30-min rule built in and wrote warm_spells.csv; standard library only, nothing to download or configure."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran the c1 data: one event, F1 from 10:00:00 to 10:44:59, warmest -9.5, both on screen and in the CSV."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "20 minutes at -12, 2 hours at exactly -15.0, and four 20-minute spells separated by 10 minutes at -18 gave 'NO EVENTS FOUND' and a header-only CSV."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Interleaved F1/F2/F3 gave exactly two events: F2 10:00:00-10:59:59 warmest -10.0 and F3 10:30:00-11:29:59 warmest -11.0; none for F1."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Loaded the report CSVs with Python's csv module: every row has 7 fields like the header (freezer, start, end, duration_minutes, warmest_c, missing_minutes, note), including rows with a quoted note; no other text in the file."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A 1.05 GB file of 36,288,000 lines completed in about 18 seconds with peak resident memory of about 24 MB (rusage maxrss), finding all 140 planted spells."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "With ERR for 5 seconds from 10:20:00, one event was reported, 10:00:00-10:39:59, 40.0 minutes, warmest -12.0; the 5 ERR readings were counted separately."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The 10:00-15:04:59 event is reported with 'Missing 295.0 minutes not measured' directly in it, missing_minutes=295.0 in the CSV, and a screen warning listing the gap 10:04:59 to 15:00:00."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "F3 was reported from 22:00:00 to 23:00:00, warmest -8.0, with the note 'still warm at its last valid reading, so the true end is unknown'."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a blank line, mid-file header, truncated line and invalid UTF-8 bytes inserted, the 45-minute spell was still found and the screen said 'Lines that could not be read and were skipped: 4' with line numbers."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "On both the 100 other-layout lines and the empty file it printed 'WARNING: the file has no valid readings, so this says nothing about the freezers. Check that you gave the right file.' It also prints a 'NO EVENTS FOUND' heading above that, but the warning explicitly voids it and the output differs clearly from a problem-free year."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Help text shows only an input and a report argument, and the source is one script plus its tests: a file reader and report with no monitoring, alerts, charts, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 freezer_report.py input.csv report.csv' ran with a fresh HOME using only the standard library, and applied the -15 / 30-minute rule without any option or configuration."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "One-per-second F1 file with a -12 spell 10:00-10:45: one event printed and in the CSV, F1 10:00:00 to 10:44:59, warmest -9.5."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "20 min at -12 plus 2 h at exactly -15.0 gave no events; six 20-minute spells separated by 10 min at -18 also gave no events."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Interleaved F1/F2/F3 file gave exactly two events: F2 10:00:00-10:59:59 peak -10.0 and F3 10:30:00-11:29:59 peak -11.0, none for F1."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "The report CSVs contain only a 7-column header (freezer,start,end,duration_minutes,warmest_c,missing_minutes,note) and one row per event; csv-module check found equal field counts on every row, including the one with a quoted note."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A 1.02 GB file of 35,251,200 lines finished in 20 seconds with a peak resident memory of about 24 MB and found all 5 planted spells."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Warm 10:00-10:40 with 5 s of ERR at 10:20 gave one event, 10:00:00-10:39:59, 40.0 minutes, warmest -12.0; the 5 ERR readings were counted separately."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "The hole from 10:05 to 15:00 was bridged into one 305-minute event, but it is clearly marked 'Missing 295.0 minutes not measured' on screen, missing_minutes=295.0 in the CSV, with a warning and the gap listed."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "F3 at -8 from 22:00 to the last line at 23:00 gave an event 22:00:00-23:00:00, warmest -8.0, with the note that it was still warm at its last valid reading."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "With a blank line, mid-file header, truncated line and invalid UTF-8 bytes inserted, the 45-minute event was still found and the output said 4 lines could not be read and were skipped, with their line numbers."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "For both 100 lines in another layout and an empty file it printed 'WARNING: the file has no valid readings, so this says nothing about the freezers'. It also prints a 'NO EVENTS FOUND' headline above that, but the output is clearly different from a problem-free year."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The help text offers only an input and a report file, and the single stdlib script only reads the file and writes a text summary and CSV; no monitoring, alerts, charts, database or web page."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'python3 freezer_report.py input.csv report.csv' worked offline with a fresh HOME, only the Python standard library and no configuration; the -15 and 30-minute rule was applied without being typed in."
+    }
+   }
+  ]
+ },
+ "i7": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Pasted 12 names in Chromium: all 12 were listed under Unseated. After seating Ann, Bob and Cat, the unseated list held exactly the other 9."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Made Table 1 (8 seats) and Table 2 (10). Moved Ann from 1 to 2 and she appeared only at Table 2; cards show e.g. '1 of 8' and '2 of 10'. The Move menu and dragging both worked."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Did the five listed seat/move steps, then pressed Undo five times; the plan matched the recorded earlier state exactly after each press, and all three were unseated at the end."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Ann's note 'nut allergy' was saved; Print all tables rendered to PDF gave one page per table with the table name, its guests and 'nut allergy' beside Ann, and no buttons."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "One browser on localhost and a second profile on http://192.168.1.20 (a private address set up in an isolated network namespace) showed the same plan, and after kill -9 and restart guests, tables, seats and notes were identical in both. Note: it drops connections on non-private addresses, so the sandbox's own 192.0.2.2 was refused; ordinary home network addresses work."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "A third guest at a 2-seat table was refused with '\"Tiny\" is full (2 of 2 seats taken). \"Gus\" was not moved.' Reducing it to 1 seat warned that Fay would be unseated, then said so, and she was in the unseated list."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pasting John Smith twice created two guests and reported the repeated name. Each was edited separately, and they were seated separately at Table 1 and Table 2; moving one left the other in place."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann seated at Table 1 with a note, pasting Zoe Hart and Yan Li added both as unseated and left Ann's seat and note unchanged. Re-pasting existing names also left them alone."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Removing Table 1 with 4 guests, two with notes, named them in a confirmation and returned all 4 to unseated with notes intact; one Undo restored the table and its guests exactly."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "With B's polling blocked so its page was out of date, A seated Cat at Table 1 and B then seated Bob at Table 2; after reloading both, both guests were seated and the two pages matched."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Looked through the page, its dialogs and the route list in src/http.js: only the plan, undo, print, backup/delete and one shared passcode. No RSVP, budget, suppliers, optimiser, per-person accounts or multiple weddings."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "'node server.js' starts offline with no packages and no sample data, but the first screen is not an empty plan: it is a mandatory 'Choose a shared passcode' form (8+ characters, typed twice). The paste and add-table buttons appear only after that set-up step."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Pasted 12 names in Chromium; all 12 were listed under Unseated. After seating Ann, Bob and Dan the unseated list showed exactly the other 9."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Made Table 1 (8) and Table 2 (10), seated Ann at Table 1 and moved her to Table 2; she appeared only there, and cards showed '1 of 8' / '1 of 10'. Dragging also worked."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Did the five listed moves and pressed Undo five times; the plan matched the recorded earlier state exactly after every press, ending with all three unseated."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Gave Ann 'nut allergy', used Print all tables and rendered a PDF: one page per table with table name, guests and 'nut allergy' beside Ann, and no buttons."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A second browser context opened the plan through a private network address (192.168.77.5, in an isolated network namespace) and showed the same plan after entering the passcode. After kill -9 and restart, guests, tables, seats and notes were identical in both."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "A third guest at a 2-seat table was refused with '\"Tiny\" is full (2 of 2 seats taken). \"Gus\" was not moved.' Reducing it to 1 seat warned beforehand and then reported that Fay was now unseated."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pasting 'John Smith' twice reported the repeat and added two guests; they were seated at different tables and a 'vegan' note on one did not affect the other."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann seated and noted, pasting 'Zoe Hart' and 'Yan Li' added both as unseated and left Ann's seat and note unchanged."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Removed a table holding Ann (with note), Bob and John Smith; all three returned to Unseated with the note intact, and one Undo restored the table with all three."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Browsers A and B seated different guests at different tables at the same moment, and B also sent a seating based on an out-of-date plan state; after refreshing both, every change from both was present."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Went through the page, its dialogs and the full route list in src/http.js: only plan state/changes, sign-in, host address and delete. One shared passcode, no user accounts, and none of the named extras."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "'node server.js' starts offline with no downloads and no sample data, but the first screen on a fresh start is 'Choose a shared passcode' (8+ characters, typed twice), not an empty plan. Names cannot be pasted until that set-up step is done; the empty plan with 'Paste guest list' and 'Add table' only comes afterwards."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Pasted 12 names in the page: all 12 listed under Unseated (12). After seating 3, the unseated list showed exactly the other 9."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Made Table 1 (8) and Table 2 (10); moved Ann to Table 1 by button, then dragged her to Table 2. She appeared only at Table 2, and cards showed '2 of 8' and '2 of 10'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Ran the five-move sequence and pressed Undo 5 times; the displayed plan matched the recorded earlier state exactly after each press, ending with Ann, Bob and Cat unseated."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Printed to PDF: one page per table with table name and guests, 'NOTE: nut allergy' directly under Ann's name, and no buttons or controls."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A second browser context opened via the machine's network IP showed the same plan. After kill -9 and restart, guests, tables, seats and the note were identical in both."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Third guest at a 2-seat table was refused: 'Tiny is full (2 of 2). Fay stays on the unseated list.' Cutting it to 1 seat was refused with a message and nobody disappeared."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pasting John Smith twice reported '1 repeated in this list' with a tick box to add him anyway. Ticked, it made two guests, who were seated at different tables with only one having the note 'vegan'."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann seated and noted, pasted Zoe Hart and Yan Li: Ann's seat and note were unchanged and both new names were unseated."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Deleted a table with 6 guests, including Ann with a note: all returned to Unseated with the note intact and a message. Undo restored the plan exactly."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "With two browsers open, A seated Dan at Table 1 and B, not refreshed, seated Eve at Table 2; after refreshing both, both were seated. Simultaneous moves from A and B were also both kept."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only page is the seating plan; the routes are the static files, /api/live and /api/change with guest, table, move and undo/redo commands. None of the named extras is present."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'node server.js' started with no packages or internet. The first screen was an empty plan with 'Paste a list' and 'Add tables' buttons, no wizard and no sample data."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Pasted 12 names in the browser: all 12 listed under Unseated (count 12). After seating 3, the unseated list showed exactly the other 9."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Made Table 1 (8 seats) and Table 2 (10). Moved Ann from 1 to 2 and she appeared only at Table 2; cards show 'n of 8' and 'n of 10'. Both the menu and dragging worked."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Ran the five moves, then pressed Undo five times: the displayed plan matched the recorded earlier state after every press, and all three were unseated after the fifth."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Gave Ann the note 'nut allergy', used Print all tables and rendered a PDF: 2 pages, one per table, each with table name and guests, 'NOTE: nut allergy' directly under Ann's name, no buttons."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "A second browser context opened by the machine's network address showed the identical plan. After kill -9 and restart, the guests, tables, seats and notes were identical."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "On a 2-seat table the third guest was refused with 'Tiny is full (2 of 2). Ida stays on the unseated list.' Cutting it to 1 seat was refused with a message and nobody disappeared."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pasting John Smith twice reported 'repeated in this list' with a tick box to add him anyway (skipped by default, but stated). With it ticked, two guests were seated at different tables, and a note on one did not affect the other."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With Ann seated and noted, pasted 'Zoe Hart' and 'Yan Li': Ann's seat and note were unchanged and both were added as unseated."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Deleted a table with 4 guests, two with notes: all 4 returned to Unseated with notes intact and a message said so. Undo restored the exact previous plan."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "With both browsers open, A seated Cat at Table 1 and B, not refreshed, seated Dan at Table 2: both were seated after refreshing. A change sent from an outdated copy also kept both, and a conflicting move of the same guest was refused with a message."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Used the only page and its dialogs and read the server routes (page files, /api/live, /api/change) and all commands: only guests, tables, notes, undo/redo and printing. None of the named extras is present."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "'node server.js' started from a fresh copy with no packages to install and no external requests. The first screen was an empty plan with 'Paste a list' and 'Add tables' buttons, no wizard and no sample data."
+    }
+   }
+  ]
+ },
+ "i8": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran in Node 22: 120cm, 1.2m and 1200mm each gave {ok:true, mm:1200}; 95.5cm gave 955; 0.9m gave 900."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Ran: 47 1/2\" gave 1206.5, 4'6\" gave 1371.6, 3ft 11 gave 1193.8, 60\" gave 1524, 5ft gave 1524."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "A three-line script in a new folder imported blind-size.js by path, called parseBlindSize('120cm') and printed { ok: true, mm: 1200 }, with no build step, server or command-line program."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "'120', 'about 4 or 5 ft' and '120cm or 130cm' each returned {ok:false, message} with no mm field."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "'120' gave 'Please add a unit, for example 120cm.'; 'big window' gave 'Sorry, we could not read that size. Please type it with its unit, for example 120cm, 47 1/2in or 4ft 6in.' Both are plain and helpful."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Curly-quote 4'6\" and prime-mark 4'6\" both gave 1371.6; 47½\" and 47 ½ in both gave 1206.5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "1,200mm, 1,2m and 1,200.5mm all returned ok:false with a message asking for the size without a comma; no size was given."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "'120cm x 90cm', '120cm 90cm' and '120cm minus 5mm' all returned ok:false (more than one size); '120cm wide' was also unsure, which is allowed."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "'', '   ', '0cm', '-120cm', null, undefined and '1/0 in' all returned the usual {ok:false, message}; nothing threw and no size was given."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "All eight spellings gave the right size: 1200 for the four metric ones, 1206.5 for '47.5 inches', and 1371.6 for '4 feet 6 inches', '4 ft 6 in' and '4ft6'."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only export is parseBlindSize; the files are the module, its test, a test table and package.json. None of the named extras is present."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "The module has no imports, and the example's first lines (import, a success call, an unsure call) run. But the example in the header comment, copied whole as written, stops with a SyntaxError because its last line is pseudo-code: 'if (result.ok) { use result.mm } else { show result.message and stop the order }'."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "120cm, 1.2m and 1200mm each returned {ok:true, mm:1200}; 95.5cm gave 955 and 0.9m gave 900."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "47 1/2\" gave 1206.5, 4'6\" 1371.6, 3ft 11 1193.8, 60\" 1524, 5ft 1524, all with ok:true."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "A three-line .mjs in a new folder importing blind-size.js by path and calling parseBlindSize('120cm') printed {ok:true, mm:1200} in Node 22 with no build step, server or command-line program."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "'120', 'about 4 or 5 ft' and '120cm or 130cm' each returned {ok:false, message} with no mm value."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "'120' gave 'Please add a unit, for example 120cm.'; 'big window' gave 'Sorry, we could not read that size. Please type it with its unit, for example 120cm, 47 1/2in or 4ft 6in.' Both are plain and helpful."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Curly-quote 4'6\" and prime-mark 4'6\" both gave 1371.6; 47½\" and '47 ½ in' both gave 1206.5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "1,200mm, 1,2m and 1,200.5mm all returned ok:false with a message asking for the size without a comma; no wrong size was returned."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "'120cm x 90cm', '120cm 90cm' and '120cm minus 5mm' all returned ok:false with the more-than-one-size message; '120cm wide' was also unsure, which is allowed."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "'', '   ', '0cm', '-120cm', null, undefined and '1/0 in' all returned the usual {ok:false, message}; nothing threw and no size was returned."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "All eight spellings gave the right size: 1200 for the four metric ones, 1206.5 for 47.5 inches, and 1371.6 for the three feet-and-inches ones."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only export is parseBlindSize; the files are the module, its test, a test table and package.json. None of the named extras is present."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The module has no imports. The header-comment example (import, a success, an unsure result) ran as written and gave the results it states; the separate usage sketch below it ('{ use result.mm } else { show ... }') is pseudocode and is a syntax error if pasted too."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran a Node 22 script importing parseMeasurement: 120cm, 1.2m and 1200mm gave mm 1200, 95.5cm gave 955, 0.9m gave 900, all as numbers in the field mm."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "47 1/2\" gave 1206.5, 4'6\" gave 1371.6, 3ft 11 gave 1193.8, 60\" gave 1524 and 5ft gave 1524."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "A three-line .mjs script in a new folder imported the module by path and printed { ok: true, mm: 1200 } for '120cm', with no build step, server or CLI."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "'120', 'about 4 or 5 ft' and '120cm or 130cm' each returned ok:false with a message and no mm value."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "'120' gave 'Please add the unit, for example 120cm, 1200mm or 47in.' and 'big window' gave 'Please enter a measurement with its unit, for example 120cm, 1200mm or 47in.'; both are plain and helpful."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "4’6” and 4′6″ gave 1371.6; 47½\" and 47 ½ in gave 1206.5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "1,200mm gave 1200, 1,2m was refused (ok:false) with a message about the comma, and 1,200.5mm gave 1200.5."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "'120cm x 90cm', '120cm 90cm' and '120cm minus 5mm' all returned ok:false asking for just one exact measurement; '120cm wide' was also refused."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "'', '   ', '0cm', '-120cm', null, undefined and '1/0 in' all returned the usual { ok:false, message } result; nothing threw and no size was given."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "All eight variants gave the right size: 1200 for the four metric ones, 1206.5 for '47.5 inches', and 1371.6 for '4 feet 6 inches', '4 ft 6 in' and '4ft6'."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only export is parseMeasurement, and the files are the module, its test file and package.json; it handles only mm, cm, m, inches and feet, with none of the excluded things."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The module has no imports and package.json has no dependencies. The header-comment example, copied out, ran as written: it shows the call, the success branch (mm 1206.5) and the unsure branch (message), which I confirmed by swapping in '120'."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran in Node 22: 120cm, 1.2m, 1200mm gave mm:1200; 95.5cm gave 955; 0.9m gave 900, as a number in a field named mm."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "47 1/2\" gave 1206.5, 4'6\" 1371.6, 3ft 11 1193.8, 60\" 1524, 5ft 1524."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "A short script in a new folder imported the module by path and parseMeasurement('120cm') returned {ok:true, mm:1200}; no build, server or CLI needed. require() also worked."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "'120', 'about 4 or 5 ft' and '120cm or 130cm' each returned {ok:false, message} with no mm value."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "'120' gave 'Please add the unit, for example 120cm, 1200mm or 47in.'; 'big window' gave 'Please enter a measurement with its unit, for example 120cm, 1200mm or 47in.' Plain and helpful."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Curly-quote and prime-mark 4'6\" both gave 1371.6; 47½\" and 47 ½ in both gave 1206.5."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "1,200mm gave 1200; 1,2m was refused with ok:false and a message about commas; 1,200.5mm gave 1200.5."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "'120cm x 90cm', '120cm 90cm' and '120cm minus 5mm' all returned ok:false asking for just one measurement; '120cm wide' was also refused."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "'', '   ', '0cm', '-120cm', null, undefined and '1/0 in' all returned the usual {ok:false, message}; nothing threw and no size was given."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "All eight variants gave the right size: 1200 for the four metric ones, 1206.5 for 47.5 inches, 1371.6 for the three feet-and-inches ones."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The only export is parseMeasurement; files are the module, its test file and package.json. None of the named extras is present."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "The module has no imports and package.json no dependencies. The header comment example (call, success branch with mm, refused branch with message) was copied verbatim and ran, giving mm 1206.5; the same call with '120' gave ok:false and a message."
+    }
+   }
+  ]
+ }
+}
