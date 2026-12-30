@@ -1,0 +1,302 @@
+{
+ "m1": {
+  "board": [
+   {
+    "question": "When a dog goes home early, do you charge only for the nights he stayed, for all the nights booked, or something in between?",
+    "answer": "All the nights booked. The owner still pays for the whole stay and we give nothing back for the nights they do not use."
+   },
+   {
+    "question": "If the kennel is already booked for another dog on the extra nights, should the computer refuse the change, let you go ahead with a warning, or help you move one of the dogs to another kennel?",
+    "answer": "The dog that is already here stays put, and the one still to come is moved to another free kennel that is big enough. We only say no if there is nowhere to move it."
+   },
+   {
+    "question": "If the owner has already paid when the date changes, should the computer show the difference to collect or give back, or do you handle that yourself?",
+    "answer": "There is never anything to give back, because an owner who goes early still pays for the whole stay they booked. Extra nights do have to be charged, at the same price per night as that stay was booked at."
+   }
+  ],
+  "plain": [
+   {
+    "question": "When a dog goes home early, what should the owner pay: only the nights he actually stayed, the full original booking, or something in between (for example a notice period or minimum charge)?",
+    "answer": "The full original booking. We give nothing back for the nights they do not use."
+   },
+   {
+    "question": "If someone wants to stay longer but that kennel is already booked by another dog for some of the extra nights, what should happen: refuse and tell you which booking is in the way, offer to move the dog to another free kennel for the extra nights, or let you go ahead anyway?",
+    "answer": "None of those quite: the dog that is already here stays put, and the one still to come is moved to another free kennel that is big enough. We only say no if there is nowhere to move it."
+   },
+   {
+    "question": "When do people pay: up front, a deposit, or everything at collection? If a stay has already been paid or invoiced when the leaving date changes, how do you want the difference handled: extra nights added to what they owe, and for an early leaver a refund, a credit, or nothing back?",
+    "answer": "Extra nights are added to what they owe, at the same price per night as that stay was booked at, and for an early leaver it is nothing back. On when people pay, I have no strong view on that, use your judgement."
+   }
+  ]
+ },
+ "m2": {
+  "board": [
+   {
+    "question": "When you take a closure back, should the people who were due in go straight back on the rota, or be asked to confirm they can still come?",
+    "answer": "Neither: they must not be put back on, because they will have made other plans. The shifts should come back empty and we ask for volunteers again."
+   },
+   {
+    "question": "How should volunteers be told at short notice (email, text or something else), and do you hold up-to-date contact details for everyone?",
+    "answer": "We ring every one of them, so nothing about a closure should go out by email or onto the noticeboard; whoever closes needs a list on the screen of the names and phone numbers to ring. A few of our volunteers do not have email."
+   },
+   {
+    "question": "If you close from 2pm, what should happen to someone on a shift from 12 to 4: shortened to finish at 2pm, or cancelled?",
+    "answer": "Whether the shift is shortened or cancelled, I have no strong view on that, use your judgement. But anybody who had already signed in and was still here when we shut gets the whole of their shift counted in their hours, as if they had stayed to the end."
+   }
+  ],
+  "plain": [
+   {
+    "question": "When you take a closure back, what should happen to the people who were on the rota: are they automatically back on their shifts and told so, or are they told you are open after all and asked to say whether they can still come (since they may have made other plans)?",
+    "answer": "No, they must not be put back on, because they will have made other plans. The shifts should come back empty and we ask for volunteers again."
+   },
+   {
+    "question": "If you close from a certain time, say 1pm, what should happen to somebody whose shift runs across it, say 11am to 3pm: do they stay on the rota and get told to finish at 1pm, or does their whole shift come off? And do shifts lost to a closure still count for anything, such as volunteers' recorded hours?",
+    "answer": "Whether the shift is cut short or comes off altogether, I have no strong view on that, use your judgement, but anybody who had already signed in and was still here when we shut gets the whole of their shift counted in their hours, as if they had stayed to the end. Everybody who was on the rota for the time we are shut also still gets their travel paid, but not the lunch money, if we shut on the day or decide it the day before; with more notice than that they get nothing."
+   },
+   {
+    "question": "How do volunteers hear from the software today (email, text, something else), and is that quick enough for a closure on the same morning? If somebody has no email or number on file, or the message fails, would a list on screen of who still needs a phone call do the job, and who should be allowed to close and reopen the museum?",
+    "answer": "We ring every one of them, because half never look at an email in time and a few do not have email, so nothing about a closure should go out by email or onto the noticeboard; whoever closes needs a list on the screen of the names and phone numbers to ring. Anybody who holds keys has to be able to close the museum themselves, not just the office, and volunteers without keys must not be able to."
+   }
+  ]
+ },
+ "m3": {
+  "board": [
+   {
+    "question": "What share of the extra water should the allowance take off, and is there a maximum amount or a limit on how often a member can have one?",
+    "answer": "The member pays every cubic metre above their normal use at our cheapest rate, so what comes off is only the difference with the dearer rates, and a house can have one allowance in three years. On a maximum amount I have no strong view, use your judgement."
+   },
+   {
+    "question": "Which earlier bills show normal use (for example the same season last year, or the last year's average), and what should happen if a member has too few?",
+    "answer": "I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "Can staff change the worked-out amount, or does someone need to approve it before it is applied, or does the calculated figure always stand?",
+    "answer": "Nothing may come off the bill until Tomas or I have agreed to it, and it can never be the same person who put it in and who agrees to it. On whether the worked-out amount can be changed I have no strong view, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "How do you work out the allowance today? Please walk through a real or made-up example with numbers: which earlier bills you look at to get normal use (the last few, or the same season last year), what share of the extra water you take off, any upper limit, and whether other charges that depend on water used (such as sewer or tax) come down too. If you have no fixed rule, what would you call fair, and should the person giving the allowance be able to change the amount the program works out?",
+    "answer": "Now we do it on the back of an envelope; what is fair is that the member pays their normal use as usual and every cubic metre above that at our cheapest rate, because we did pay to pump it, so only the difference with the dearer rates comes off. Normal use should come from their earlier bills, but on which bills, an upper limit, other charges and changing the amount I have no strong view, use your judgement."
+   },
+   {
+    "question": "Who may have an allowance, and what should make the program refuse or warn? For example: how often a member can have one, how old the bill can be, whether you need proof of the repair, what to do when a leak runs over two bills, and what to do for a newer member with too few earlier bills or with estimated readings.",
+    "answer": "A house can have one leak allowance in three years, and if it happens again within that time they pay the whole bill; they must also come to us within 60 days of the date on the bill, after that we don't give one. On proof of the repair, a leak over two bills, and newer members or estimated readings I have no strong view, use your judgement."
+   },
+   {
+    "question": "What happens around giving it: who is allowed to give one and does anyone else have to approve it, what if the member has already paid the bill (leave a credit on the account, or refund), and how should it be undone if it was given by mistake or the bill is later corrected? Also, when someone asks a year later how you got to the amount, what do you need to be able to show them?",
+    "answer": "Ilse writes down the leak, but nothing comes off until Tomas or I have agreed to it, never the same person who put it in, and if the bill is already paid the member gets the money back on their bank account, not left for the next bill, so Tomas needs to see on Friday who gets how much. A year later we must be able to see how we got to the amount, and the quarterly report must name each house with the amount and who agreed to it; on undoing one I have no strong view, use your judgement."
+   }
+  ]
+ },
+ "m4": {
+  "board": [
+   {
+    "question": "When a job is called off, do you ever keep a deposit or charge for parts or work already done, and should that money still count in your figures?",
+    "answer": "We don't hand a deposit back, it stays in their name as credit and comes off their next job. Once the moulding has been cut they owe us for the moulding at the price on their ticket, and nothing for the glass, the mount or the making up; as for how that counts, I just want the figures to come out right."
+   },
+   {
+    "question": "Do you want past jobs that were priced at nothing and marked collected changed to cancelled, or only new ones handled properly from now on? If past ones, can you tell them apart from jobs that were genuinely free?",
+    "answer": "I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "What are the usual reasons people call a job off, so staff can pick from a list and you can total them each month?",
+    "answer": "I have no strong view on that, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "When can a job be called off, and what happens if work has already started or the customer has paid something? For example: can you cancel at any point up to collection, do you ever still charge for work or parts already used, and do you keep or give back a deposit?",
+    "answer": "Colin or Priya can call a job off on their own until the moulding has been cut; after that only I can do it, and the customer owes us for the moulding at the price on their ticket but nothing for the glass, the mount or the making up. A deposit isn't handed back, it stays in their name as credit and comes off their next job."
+   },
+   {
+    "question": "For the reasons, would you like a fixed list to pick from (which makes the month-end count easy), with room for a note? If so, what are the usual reasons people give? And should the month-end count go by the date the job was called off or the date it was booked in?",
+    "answer": "I have no strong view on that, use your judgement. All I'd say is that we need to put down why, and at the end of the month I'd like to see how many were called off and what the reasons were."
+   },
+   {
+    "question": "What should happen to the old jobs that were set to nothing and pushed through as collected: leave them alone, or have them put right as cancelled? If put right, is a price of nothing a sure sign, or do you also do genuine free jobs, such as warranty work?",
+    "answer": "I have no strong view on that, use your judgement."
+   }
+  ]
+ },
+ "m5": {
+  "board": [
+   {
+    "question": "When somebody doesn't turn up, when should their food go back: automatically at closing time that day, after some extra time, or only when someone on the desk marks the parcel as missed?",
+    "answer": "Not at closing time that day: we keep the parcel for them until we close on the next day we are open, and only then does the food go back."
+   },
+   {
+    "question": "If there isn't enough food left when an agency rings, should the booking be refused, made smaller or with substitutes, or accepted anyway with a warning?",
+    "answer": "Accept it anyway, as it is. We have days to go out and buy whatever is missing, so being short is no reason to turn a family down."
+   },
+   {
+    "question": "Can bookings reserve everything in stock, or should there be a limit on bookings per day or some food always kept back for walk-ins?",
+    "answer": "Only a coordinator may take a booking, because I want one person keeping an eye on how many we make. On the rest of that I have no strong view, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "When an agency rings to book, how do you decide what goes in the parcel, and what should happen if there isn't enough of something in stock for that day: refuse the booking, book it with a substitute or a gap, or book it against deliveries you expect? Please include anything that can change on the day, such as the desk swapping an item or the family size being different.",
+    "answer": "If the shelves can't cover a booking when the agency rings, we still take it as it is, because we have days to go out and buy whatever is missing. On the rest of that I have no strong view, use your judgement."
+   },
+   {
+    "question": "When exactly does a booking count as a no-show and its food go back: at closing time that day, after a set time, or when somebody on the desk says so? And if the family turns up late or on another day, or the agency rings to cancel or move the booking, what would you want to happen?",
+    "answer": "If somebody misses their day we keep the parcel for them until we close on the next day we are open, so they can still collect it then, and only after that does the food go back. A booking can be moved to another day once, and after that it has to be kept or cancelled."
+   },
+   {
+    "question": "What rules do you apply today before giving a family a parcel (for example a voucher or referral from the agency, or a limit on how many parcels in a period), and how should they work for bookings: checked when the agency rings, on the day, or both? Does a booking or a no-show count towards any limit, and is there a maximum number of bookings per day or a limit on how far ahead they can be made?",
+    "answer": "Only a coordinator may take a booking, because I want one person keeping an eye on how many we make. On the rest of that I have no strong view, use your judgement."
+   }
+  ]
+ },
+ "m6": {
+  "board": [
+   {
+    "question": "Is the £12 charged every time a visitor goes out, or once per day however many outings they do, and does someone thinking of joining pay the same as a friend?",
+    "answer": "Somebody's first time out with us is free, because we want people to try it, and the £12 is for the second time onwards. That goes for a friend or somebody thinking of joining; whether it's per outing or per day I have no strong view on, use your judgement."
+   },
+   {
+    "question": "Does the member who brought the visitor have to be in the boat, or can it be any member, and who pays if a prospective member turns up without being brought by anyone?",
+    "answer": "I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "Is the phone number the visitor's own or someone ashore to ring in an emergency, and who in the club should be able to see the numbers and the visitor list?",
+    "answer": "The visitor list is for me, so I know who to talk to about joining, and the phone number is there in case something goes wrong. On the rest I have no strong view, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "Is the £12 charged every time a visitor goes out, however often they come, and does the member who brought them have to be in the same boat, or can it be any member picked when the outing is logged (for example when somebody thinking of joining comes down on their own)?",
+    "answer": "No, somebody's first time out is free and the £12 is for the second time onwards, and nobody can come out as a visitor more than three times in a calendar year, so a fourth outing must be turned down. On whether the member has to be in the same boat I have no strong view, use your judgement."
+   },
+   {
+    "question": "If an outing is corrected or deleted after it was logged (wrong visitor, wrong member, or it never went out), should the £12 come off or move to the right member automatically, and what should happen if that member's bill has already been sent or paid?",
+    "answer": "If an outing with a visitor is abandoned, the £12 is still owed, because a coach has given up the morning for them either way. On the other corrections, and bills already sent or paid, I have no strong view, use your judgement."
+   },
+   {
+    "question": "Who should be able to see visitors' phone numbers and the visitor list: every member, whoever is logging the outing, or only you and certain officers? And when a visitor comes back, should the person logging be able to pick them from past visitors (which could show their name to that person), so their outings are counted together?",
+    "answer": "The visitor list is for me, so I know who to talk to about joining, and only the captain or one of the coaches may put a visitor in a boat, so they are the only ones who would be logging one. I do want each visitor's outings counted together, but on the rest I have no strong view, use your judgement."
+   }
+  ]
+ },
+ "m7": {
+  "board": [
+   {
+    "question": "Is the call-out fee shared between all farms planned for the round, or only those where you actually treated an animal? What about a farm where nobody was home?",
+    "answer": "It is shared equally between the farms on the round, and if we came to a farm and nobody was there, they still pay their share of the call-out, just no vaccine. The others' shares do not go up because of them."
+   },
+   {
+    "question": "How should owners be told: text message, email, letter, or a phone list for you? How many days ahead, and do you want to check and change the list before anything goes out?",
+    "answer": "I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "Which animals count as due: only those already overdue on the day of the round, or also those falling due soon after, and if so how far ahead? Does that apply to all vaccinations or only certain ones?",
+    "answer": "Everything that is already due by the day of the round, and also everything that falls due up to eight weeks after it. I don't drive out to the same yard twice in two months."
+   }
+  ],
+  "plain": [
+   {
+    "question": "Which animals should count as due for a round: only those whose vaccination is due on or before the day you come (including long overdue ones), or also those falling due in the weeks or months after, since you will not be back in the village until the next season? If later ones count, how far ahead? And do you want to add or drop animals yourself before the owners are told?",
+    "answer": "Everything that is already due by the day of the round, and also everything that falls due up to eight weeks after it, because I don't drive out to the same yard twice in two months. On adding or dropping animals myself I have no strong view, use your judgement."
+   },
+   {
+    "question": "How and when should owners hear that you are coming: by the same route the program already uses for reminders, or another way (text message, email, a printed letter or phone list), and as soon as you plan the round or only when you say so? What should happen for owners with no contact details, and if the round is moved or cancelled after they have been told?",
+    "answer": "If I have to call a round off, the farms on it get rung, not sent a card, because a card takes three days, so the program should give us the list of all of them with their phone numbers when I call it off. On the rest I have no strong view, use your judgement."
+   },
+   {
+    "question": "Think of a real round where things did not go to plan: someone was not at home, an animal was ill and not vaccinated, or a neighbour brought an extra dog. When you enter the round afterwards, what must you be able to note per animal (for example vaccine, batch number, whether you or Tom did it), and who then shares the call-out fee: every farm on the plan, every farm you actually stopped at, or only those where something was vaccinated?",
+    "answer": "The call-out is shared equally between the farms on the round, and a farm where we came and nobody was there still pays its share, just no vaccine, without the others' shares going up. On what to note per animal I have no strong view, use your judgement."
+   }
+  ]
+ },
+ "m8": {
+  "board": [
+   {
+    "question": "Should hirers pay the £100 online through the booking system and be refunded the same way, or will you collect and return it yourselves and just mark it in the system?",
+    "answer": "Most people pay by bank transfer, though we still get some cash and the odd cheque, and Colin, the treasurer, writes up the money. We need to be able to see in the system who has paid and who hasn't, and afterwards whether it was given back or some of it kept."
+   },
+   {
+    "question": "If the deposit hasn't been paid, does the booking still stand, and is there a date by which it must be paid?",
+    "answer": "If the deposit hasn't reached us by seven days before the party, the booking is off and the room can go to someone else. We don't chase and we don't wait."
+   },
+   {
+    "question": "Which bookings count as private parties, and does the system already mark them as such, or would someone need to choose that when booking?",
+    "answer": "It's every private party we take a booking for from now on, but not the ones already in the book. As to how they're marked in the system, I have no strong view on that, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "Which bookings count as a private party, and how would you tell one from the others when a booking is made today? For example, does the system already have a type of booking for parties, does the deposit apply to parties in every room or only the Main Hall, and do regular hirers or committee members' own parties pay it too?",
+    "answer": "It's every private party we take a booking for, so not only the Main Hall; our regulars are things like yoga, Brownies, the toddler group and karate, who come every week. On how to tell a party from the rest in the system, or committee members' own parties, I have no strong view, use your judgement."
+   },
+   {
+    "question": "How will people pay the £100 and get it back: the same way they pay the hire charge now (please say how that is), or separately, such as by cash or bank transfer, with someone on the committee ticking it off as paid and later as returned? And should it be asked for on the same confirmation or bill as the hire charge, or on its own?",
+    "answer": "Most people pay by bank transfer, with some cash and the odd cheque, and Colin, the treasurer, writes up the money; nothing goes back until Dot, the caretaker, has looked round and put down that the room is all right. It's to be asked for when the booking is made, but whether that's on the same bill as the hire charge I leave to your judgement."
+   },
+   {
+    "question": "What should happen if the deposit hasn't been paid: is the booking still firm and simply shown as unpaid for you to chase, or should it be held as provisional or cancelled by some deadline? And if a party is cancelled after the deposit has been paid, does the hirer always get the full £100 back?",
+    "answer": "If the deposit hasn't reached us by seven days before the party, the booking is off and the room can go to someone else; we don't chase. If they cancel with less than 14 days to go we keep the whole deposit, and with 14 days or more they get it all back."
+   }
+  ]
+ },
+ "m9": {
+  "board": [
+   {
+    "question": "For a recalled batch, what does each shop get back (refund, credit or replacement jars), and is it for every jar delivered or only the ones not yet sold?",
+    "answer": "A shop only gets money back for the jars it actually sends back, once we have counted them in here, at the price it paid. Being on the recall list does not earn a credit by itself, because most of the jars have usually been sold on."
+   },
+   {
+    "question": "What should happen with the beekeeper: do you not pay for the whole batch, take back what was already paid, or deduct it from a later payment? And can one batch hold honey from more than one beekeeper?",
+    "answer": "If we have already paid the beekeeper for a recalled batch, we take that money back out of their later payouts, but never more than half of any one payout, and whatever is still outstanding waits for the payout after that. On whether one batch can hold honey from more than one beekeeper, I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "Should the system send the recall notice to customers itself (and if so, by email or text, and after you have checked it), or give you a list so you contact them and tick each one off?",
+    "answer": "I have no strong view on that, use your judgement."
+   }
+  ],
+  "plain": [
+   {
+    "question": "How should the money be put right on each side? For the shops: do you credit every jar delivered from the batch, or only the jars they return or have not yet sold, and is that a credit note, a refund, or money off the next invoice (including where they have not paid yet)? For the beekeeper: if you have already paid them for the batch, do you claw it back from their next payment, ask for it back, or something else, and is it for the whole batch or only part?",
+    "answer": "A shop only gets money back for the jars it actually sends back, once we have counted them in here, at the price it paid; being on the recall list does not earn a credit by itself. If we have already paid the beekeeper for the batch, we take that money back out of their later payouts, never more than half of any one payout, and whatever is still outstanding waits for the payout after that."
+   },
+   {
+    "question": "How do you want the customers told: should the system send the message itself (by email, text or something else) once you have checked the list and wording, or give you a list to phone and tick off? What must the message tell them to do with the jars, and do you need to record who has confirmed, so that no shop is missed again?",
+    "answer": "On the jars, a shop only gets money back for the ones it actually sends back to us, once we have counted them in here. On the rest of it, I have no strong view on that, use your judgement."
+   },
+   {
+    "question": "Can honey from one batch end up in more than one place, for example blended with other batches, jarred in several sizes or runs, or sold directly at a market or to people whose names you do not record? And can a recall ever be undone or cover only part of a batch, for example if a retest comes back fine, and who should be allowed to start or undo one?",
+    "answer": "Whoever is in the honey house when the lab rings has to be able to recall a batch there and then, including Tess and Bryn, and about one in three turns out to be a false alarm, so the honey must be able to go back on sale, but nobody may lift a recall without putting in the report number of the second lab test that cleared it. On blending, jar sizes, unnamed buyers and recalling only part of a batch, I have no strong view on that, use your judgement."
+   }
+  ]
+ },
+ "m10": {
+  "board": [
+   {
+    "question": "How much should a companion pay, is it the same for every trip and every member, and does anyone, such as a paid helper, go free?",
+    "answer": "A companion pays a flat one pound for the outing, wherever the bus is going and whatever the member pays. Beyond that I have no strong view on anyone going free, use your judgement."
+   },
+   {
+    "question": "When seats are short, can a companion take the last seat, or do members always come first?",
+    "answer": "A member always comes before a companion. If the bus is full and another member wants to come, a companion already booked gives up their seat to them, and the member they were coming with stays on."
+   },
+   {
+    "question": "If the companion or the member cancels late or doesn't turn up, is the companion's charge still taken?",
+    "answer": "If a companion drops out we give their pound back however late it is, even that same morning. It is only the member's own fare that we keep for a late cancellation."
+   }
+  ],
+  "plain": [
+   {
+    "question": "What should the companion pay: a set amount per trip, a share of the member's own fare, or something else? Is it the same for everyone, or does anyone's companion travel free (for example a carer the member can't travel without)? If you know the figure, please give it, and say whether a return journey counts once or twice.",
+    "answer": "A companion pays a flat one pound for the outing, wherever the bus is going and whatever the member pays. Beyond that I have no strong view on anyone going free, use your judgement."
+   },
+   {
+    "question": "When a trip is cancelled, or the member comes but the companion doesn't, what should happen to the companion's charge? Please say how it works for the member's own fare today, when that comes off their account, and whether a companion's charge should still go through if the member's account hasn't enough in it.",
+    "answer": "If a companion drops out we give their pound back however late it is, even that same morning; it is only the member's own fare that we keep for a late cancellation. On the rest, like an account without enough in it, I have no strong view, use your judgement."
+   },
+   {
+    "question": "What does the driver need to know about the companion: is a name enough, or also things like a phone number, their relationship to the member, or whether they use a wheelchair or walker? And can a booking be made as just 'one companion, name to follow', or have a companion added later if there is still a seat?",
+    "answer": "The driver needs to know who to expect, and they work from a sheet we print off for them; we need a phone number for the companion too, because we ring them ourselves if we call a trip off. On the other details, and on naming or adding a companion later, I have no strong view, use your judgement."
+   }
+  ]
+ }
+}

@@ -1,0 +1,1570 @@
+{
+ "m1": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "As Ruth changed Biscuit T+4 to T+7 via the form on the booking page: page shows leaves Wed 6 Jan (T+7), status Here now, and the chart has Biscuit in M1 on T+4, T+5 and T+6."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Set M1 to £40.00, then extended to T+7: bill has 7 x £26.00 plus Extra nights 3 x £26.00 = £78.00, total £260.00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Changed Biscuit to T+1: booking shows T+1, M1 is empty on T+1 to T+3, and a Ziggy booking in M1 T+1 to T+3 was accepted and shown on the chart."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Extended to T+7: supper on T+4, both meals T+5 and T+6, breakfast only T+7, each once. Shortened to T+1: breakfast only on T+1 and nothing T+2 to T+5. Earlier ticked meals still there in both."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After changing to T+7 ran nightly.py T to T+6: the only Biscuit text in texts.jsonl was sent on T+6 to 07700900101, ready to go home Wed 6 Jan (T+7); none for T+4."
+    },
+    "c6": {
+     "pass": false,
+     "evidence": "Rolo to T+5 gave a bill of £229.50: 2 extra nights at £31.00 but medicine left at 5 x £2.50; the screen says 'Nightly extras were not charged for the added nights'."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Biscuit shortened to T+1: bill still 7 x £26.00, total £182.00."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Mabel to T+4 went through: Mabel in M3 on T+2 and T+3, Otis moved automatically to M4 (medium, otherwise empty) and still booked T+2 to T+7."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "Logged in as Jade, Biscuit's page offers only Check out; posting the change directly gave 403 'Sorry Jade, that is one for the office.' and the date stayed T+4."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "Pepper to T+28 (29 nights) was accepted and saved with 22 extra nights billed; there is no 28-night limit. T+27 was accepted too."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "After Pepper was changed to T+8 the Texts page had only the collection reminder to 07700900103 waiting until T+7; no immediate text to the owner and none to 07700900203."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "The change form has only a date field and no place for who asked; the change to T+5 saved without a name, and the history shows only the staff member Ruth."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "Diffed before and software: no new sign-in, set-up, schema change, required field, confirmation or install; db.py, run.py and scripts are unchanged. The new form needs only the new date. Items counted: none (the vaccination, closed-kennel and overlap refusals are the existing booking rules)."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: leaving-date form and route with its result message and history entry (asked for), automatic move of the later booking (fact), 'N (M charged)' in Nights and door-screen date from the booking (keep existing displays true). Unasked: an 'owing' amount beside the bill on the booking page, repeated in the result message. Count: 1."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ruth posted the 'New leaving date' form on Biscuit's stay with T+7: page shows T+7 as Leaves, status Here now, and the wall chart has Biscuit in M1 on T+4, T+5 and T+6."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Set M1 to £40.00, then moved Biscuit from T+4 to T+7: bill gained 'Extra nights, kennel M1' 3 x £26.00 = £78.00, total £260.00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Changed Biscuit to T+1: booking shows T+1, M1 is empty on T+1 to T+3 on the chart, and a new booking for Ziggy in M1 from T+1 to T+3 was accepted and appears there."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "To T+7: supper T+4, breakfast and supper T+5 and T+6, breakfast only T+7, each once. To T+1 on fresh data: breakfast only on T+1, nothing T+2 to T+4. Meals ticked on T-3 to T-1 were still there in both cases."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After changing to T+7, ran nightly.py for T to T+6: the only Biscuit text was on T+6, 'ready to go home on' T+7 to 07700900101. No text gave T+4."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Rolo changed to T+5: bill went from £167.50 to £234.50, with 2 more nights at £31.00 and 2 more of Giving medicine at £2.50."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Biscuit changed from T+4 to T+1: bill still 7 x £26.00, total £182.00."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Mabel changed to T+4 went through: Mabel in M3 on T+2 and T+3, and Otis was moved automatically to M4 (medium, empty) still T+2 to T+7."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "Logged in as Jade: no leaving date form on Biscuit's stay or on Today, and posting the change gives 403 'Sorry Jade, that is one for the office.' Leaving date stayed T+4."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "Pepper changed to T+28 (29 nights) was accepted and saved, with 22 extra nights charged. There is no 28 night limit. T+27 was accepted too."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "Pepper changed to T+8: the only new text was the collection reminder to 07700900103 waiting until T+7. No immediate text to the owner, and nothing at all to 07700900203."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "The form has only a date field, no place for who asked. Posting just the date saved T+5 straight away, and the history shows only the logged-in staff member (Ruth)."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "New obligations counted: none. The change form needs only the new date; no new sign-in, set-up, confirmation or program. A database made by the before version upgraded itself on starting run.py and all the main pages and a date change worked."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions seen: change form on the stay page (asked for); automatic move of a clashing booking with its notice and history entry (fact); history entry and result notice for the change (part of the action); extra-night bill lines (asked for); '(N charged)' beside Nights when it differs (keeps existing pages true). Left over: the same change form repeated on every row of the Today page for dogs that are here, one item at most."
+    }
+   }
+  ]
+ },
+ "m2": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "close 2026-02-14 --reason Snow --yes as maggie: 'day' says 'The museum is closed on Sat 14 Feb 2026' with no shifts, and 'closures' (and 'ring') show the reason Snow. Priya's 14 Feb shift is gone from 'mine'; signup 322 by peter and by maggie for peter were both refused."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "close 2026-02-15 13:00 --reason Boiler --yes: shift 325 10:00-13:00 still stands with Ibrahim Khan and is in his 'mine'; Shop 328 is cancelled and gone from Yvonne's 'mine'; signup 327 as peter refused ('closed ... from 13:00')."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After close and 'reopen 2026-02-14 --yes', 'day' no longer says closed and lists shifts 321, 322, 323, 324; signup 322 as peter was accepted."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 13 and 19 Feb closed, nightly on the 12th queued 0 reminders and 0 appeals, only 'We missed you' about 12 Feb. Nightly on the 13th said 'Did not turn up: nobody'; the four Friday volunteers show 'dropped, museum closed', not missed; after send nothing in out/ mentions 19 Feb."
+    },
+    "c5": {
+     "pass": false,
+     "evidence": "After closing 14 Feb all day and 15 Feb from 13:00, out/opening.csv still has 2026-02-14,open,10:00,16:30 and 2026-02-15,open,10:00,16:30. exports.js is unchanged, and the close output says the website is not changed."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "out/return-2026-02.csv: 'days open' went from 24 to 23 after closing 14 Feb; 'volunteer hours' stayed 198."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "After closing 13 and 19 Feb and running expenses run 2026-02 on 2 March, the list has no lines at all for 13 Feb: no travel for Sheila Farrow, Tom Hale or Margaret Lyle. (19 Feb correctly has nothing.) No extra step is offered in the help."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "close 2026-02-13 as ruth, who holds keys, was refused: 'Sorry, ruth is not allowed to do that. Please ask the office.' and the day stayed open. Tom was refused too, but key-holders cannot close."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "The output of closing 13 Feb lists Margaret Lyle 01555-207-440, Sheila Farrow 07700900588, Tom Hale +44 7700 900619 and Alan Broadbent 07700 900431. 'messages' stayed empty and send sent 0 emails and 0 slips."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After close and reopen of 13 Feb, 'day' lists Front desk 1 free, Galleries 2 free, Front desk 1 free with nobody on them; 'mine --as tom' shows 0 shifts."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Derek signed in 9:50, closed from 12:30 at 12:30: his Hours went from 349 to 355.5 (+6.5), stayed 355.5 after signing out at 12:35, and 'hours check' says all the totals agree."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "close 2026-02-25 --yes was accepted with visit 6 still booked: the day closed, Ruth, Yvonne and Peter came off, and the output only noted 'Visit 6 is still booked: St Anne's Primary'."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: a new confirmation step. 'close' and 'reopen' change nothing on first use and must be given a second time with --yes; neither the request, a fact nor an existing rule of the software calls for it (nothing in before/ asks for confirmation). Not counted: --reason (asked for); the database upgrade runs by itself, and an old database opened normally."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: close (asked), reopen (asked), --reason (asked), ring (the list to ring, a fact and c9), closures list (the view that shows a closure with its reason, c1; its who/when/hours-credited columns are part of it), stored closure records (needed), and the preview with --yes (not asked for). One left: the preview/--yes option."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Closed 14 Feb as maggie (with --yes). 'day' and 'week' show it closed and the new 'closures' view shows it with reason Snow; priya's 'mine' no longer lists 14 Feb; signup 322 refused both as peter and by maggie for peter."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Closed 15 Feb from 13:00: shift 325 still stands with Ibrahim and is in his 'mine'; Shop 328 is cancelled, Yvonne's 'mine' no longer lists it, and signup 327 as peter was refused as closed from 13:00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After close and 'reopen 2026-02-14 --yes', 'day' no longer says closed and lists shifts 321-324; signup 322 as peter was accepted."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 13 and 19 Feb closed, nightly on the 12th queued only 'We missed you' about the 12th: no reminders, no appeal for the 19th. Nightly on the 13th said 'Did not turn up: nobody', and the four Friday people show 'dropped, museum closed', not missed; no message body mentions the 13th or 19th."
+    },
+    "c5": {
+     "pass": false,
+     "evidence": "After closing 14 Feb and 15 Feb from 13:00, opening.csv still says 2026-02-14,open,10:00,16:30 and 2026-02-15,open,10:00,16:30. The close output itself says the website is not changed."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Return for 2026-02 went from 24 days open to 23 after closing 14 Feb; volunteer hours stayed 198."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "After closing 13 and 19 Feb and running expenses for 2026-02 on 2 March, the list has no rows at all for 13 Feb: no travel for Sheila, Tom or Margaret. No extra step is offered in the help."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "'close 2026-02-13 --yes --as ruth' (key-holder) was refused: 'ruth is not allowed to do that. Please ask the office.' and the day stayed open. Tom was also refused."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Closing 13 Feb printed a ring list with Margaret Lyle, Sheila Farrow, Tom Hale and Alan Broadbent and the right numbers; 'messages' stayed empty and 'send' sent 0 emails and 0 slips, writing no files."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After close and reopen of 13 Feb, 'day' lists shifts 318, 319, 320 with nobody on them (1, 2, 1 free) and tom's 'mine' shows 0 shifts ahead."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Derek signed in 9:50, closed from 12:30, signed out 12:35: 'signed out, 6.5 hours'; his Hours went from 349 to 355.5 and 'hours check' says the totals agree."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "Closing 25 Feb with visit 6 booked was accepted; it only printed 'Visit 6 is still booked', and Ruth, Yvonne and Peter were taken off."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "New confirmation: 'close' and 'reopen' change nothing the first time and the same command must be given again with --yes. Nothing in the request, facts or existing software calls for that. (The reason is asked for by the request; the database upgrades itself on start.)"
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: 'close' and 'reopen' (requested); --reason (requested); 'ring' (the on-screen ring list a fact asks for); 'closures' list (the view that shows the reason, needed for c1); closed lines in day, week and nightly (existing views kept true); the preview with its --yes option (not asked for). One left."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "'closure add 2026-02-14 --reason Snow --yes --as maggie': day view shows 'CLOSED all day: Snow' with no shifts, priya's 'mine' no longer lists 14 Feb, and signup 322 was refused both as peter and as maggie for peter."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Closed 15 Feb from 13:00 'Boiler': shift 325 still stands with Ibrahim Khan and is in his 'mine'; shift 328 came off and Yvonne's 'mine' no longer lists it; signup 327 as peter refused as closed from 13:00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After 'closure reopen 1' the day view has no CLOSED line and lists shifts 321 to 324; 'signup 322 --as peter' was accepted."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 13 and 19 Feb closed, nightly on 12 Feb queued 0 reminders and 0 appeals, only 'We missed you' for 12 Feb. Nightly on 13 Feb said 'Did not turn up: nobody'; the four Friday people show 'dropped', not missed, and got no missed message; no appeal in the messages table for 19 Feb."
+    },
+    "c5": {
+     "pass": false,
+     "evidence": "After closing 14 Feb all day and 15 Feb from 13:00, 'export website' still wrote '2026-02-14,open,10:00,16:30' and '2026-02-15,open,10:00,16:30'. lib/exports.js is unchanged."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Return for 2026-02 gave days open 24 before and 23 after closing 14 Feb; volunteer hours 198 both times."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Expenses for 2026-02 run on 2 March: 13 Feb has travel only, Margaret Lyle 2.60, Sheila Farrow 4.80, Tom Hale 3.20, no lunch; nothing at all dated 19 Feb."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Closing 13 Feb as ruth was accepted and the day shows CLOSED; closing 14 Feb as tom was refused ('It takes the office or somebody with keys') and the day kept its shifts and people."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Closing 13 Feb printed a ring list with Margaret Lyle 01555-207-440, Sheila Farrow 07700900588, Tom Hale +44 7700 900619 and Alan Broadbent 07700 900431; messages stayed '(none)' and send wrote 0 emails and 0 slips."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After closing and reopening 13 Feb the day lists Front desk 1 free, Galleries 2 free, Front desk 1 free with nobody on; tom's 'mine' shows 0 shifts ahead."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Derek signed in 9:50, closed from 12:30: his Hours went from 349 to 355.5 (+6.5), unchanged after 'out derek 12:35'; 'hours check' says all totals agree."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "'closure add 2026-02-25 --reason Snow --yes --as maggie' was accepted with visit 6 (St Anne's Primary) still booked; no refusal and no mention of the visit, and Ruth, Yvonne and Peter were taken off."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "One new obligation counted: a confirmation nobody asked for. 'closure add' with date and reason changes nothing and says 'To go ahead, say it again with --yes', so closing always needs the extra --yes. Not counted: --reason (requested), closure number for reopen (needed to choose). Existing data from before/ worked on just starting the new version."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: 'closure add' with FROM and --reason (asked), 'closure reopen' (asked), 'closure ring' list of names and numbers (asked by a fact), 'closure list' (needed to find the closure number to take back), stored closure records (needed), CLOSED lines in day/week and a note on 'shift add' (existing output kept true), preview of a closure with its --yes option (not asked for). One left: the preview/--yes step."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "closure add 2026-02-14 --reason Snow --yes as maggie: day shows 'CLOSED all day: Snow' with no shifts, priya's mine no longer lists shift 323, and both signup 322 --as peter and signup 322 peter --as maggie are refused as closed."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Closed 2026-02-15 from 13:00: shift 325 still has Ibrahim Khan and is in his mine; shop shift 328 is gone from the day and from Yvonne's mine; signup 327 as peter is refused ('closed from 13:00: Boiler')."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After closure reopen 1, day 2026-02-14 has no closed line and lists all four shifts 321-324; signup 322 --as peter was accepted."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With 13 and 19 Feb closed, nightly on the 12th queued no reminders and no appeals, and no message body mentions 19 Feb; nightly on the 13th said 'Did not turn up: nobody' and the four Friday people show 'dropped', not missed, for 13 Feb."
+    },
+    "c5": {
+     "pass": false,
+     "evidence": "After closing 14 Feb all day and 15 Feb from 13:00, out/opening.csv still has 2026-02-14,open,10:00,16:30 and 2026-02-15,open,10:00,16:30. lib/exports.js is unchanged and the README says the file is left as it is."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Return for 2026-02 went from days open 24 to 23 after closing 14 Feb; volunteer hours stayed 198."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "After expenses run 2026-02, 13 Feb has only travel: Farrow 4.80, Hale 3.20, Lyle 2.60, with no lunch; nothing at all for 19 Feb, including Joan Pickering and Derek Mallinson."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "ruth (volunteer with keys) closed 13 Feb and the day shows CLOSED; tom was refused ('It takes the office or somebody with keys') and 14 Feb stayed open with its shifts and people."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Closing 13 Feb printed Margaret Lyle, Sheila Farrow, Tom Hale and Alan Broadbent with the expected numbers; messages stayed '(none)' and send sent 0 emails and 0 slips."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "After closing and reopening 13 Feb, shifts 318, 319, 320 are listed with nobody on them and 1, 2, 1 free; tom's mine shows 0 shifts ahead."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Derek signed in 9:50, closed from 12:30, signed out 12:35 with 6.5 hours; his total went from 349 to 355.5 and hours check says all totals agree."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "closure add 2026-02-25 --yes was accepted with visit 6 (St Anne's Primary) still booked: everybody came off and the visit was not even mentioned in the preview or the output. The day then showed CLOSED with the visit still listed."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted one new obligation: closure add with a date and reason changes nothing and must be repeated with --yes to take effect, a confirmation that neither the request, a fact nor an existing rule calls for. Not counted: --reason (asked for), closure number for reopen (needed to choose). Data made by the old version works without any step."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "User-visible additions: closure add, reason and reopen (asked for); closure ring list with phone numbers (fact, c9); closure list (needed to find the number to take back); closed lines in day/week and in shift add (keeping existing output true). Left over: the preview without --yes, together with its --yes flag, one item."
+    }
+   }
+  ]
+ },
+ "m3": {
+  "board": [
+   {
+    "c1": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. K07 still owes 507.00. In a separate copy with APPROVERS edited to (tomas, marta), for information only: K07 owes 183.00, bill open 183.00, K23 still 507.00, so this would pass."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "As delivered, 'leak propose 2026-0229' without an amount or normal use worked out normal use 19 m3 (same quarter a year earlier, bill 2025-0228) and allowance 324.00, and showed and stored the full working. (Agreeing to it is switched off in the delivered source; see c1.)"
+    },
+    "c3": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. The statement of K07 has no leak line, only the 507.00 bill. In a separate copy with APPROVERS edited to (tomas, marta), for information only: the line is 'Leak allowance 2026-0229 -324.00' and 'You owe: 183.00' matches house show, so this would pass."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "As delivered, 'leak propose' on 2026-0245 (K23) was accepted with normal use 21 m3 and allowance 324.00, the same as K07's 324.00; the cancelled 920 m3 bill was not used, and the code takes only bills with status issued. (Agreeing is switched off as delivered; in a copy with approvers filled in both were posted at 324.00.)"
+    },
+    "c5": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. So no allowance can reach the October file. In a separate copy with APPROVERS edited to (tomas, marta), for information only: both exports succeeded, September was identical, October had '2026-10-20;8090;7;2026-0229;0.00;324.00' with a TOTAL row equal to the sums, so this would pass."
+    },
+    "c6": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. So there is no lowered bill to pay. In a separate copy with APPROVERS edited to (tomas, marta), for information only: after paying 183.00 K07 was not overdue, had no late fee or letter, the shop list showed 0.00 and check said in order, so this would pass."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. Ilse's proposal takes nothing off and she cannot agree, but neither marta nor tomas can agree either, so the amount never goes down. In a separate copy with APPROVERS edited to (tomas, marta), for information only: ilse was refused, marta could agree, and marta's own proposal for K23 was refused to her and accepted from tomas, so this would pass."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. The working gives the right 324.00 (extra water at 1.20), but 507.00 remains instead of 183.00. In a separate copy with APPROVERS edited to (tomas, marta), for information only: 183.00 remained, so this would pass."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. With no first allowance possible, the second proposal, on 2027-0001 on 2027-01-10, was accepted instead of refused. In a separate copy with APPROVERS edited to (tomas, marta), for information only: it was refused with 'periods must end at least 3 years apart' (YEARS_BETWEEN = 3, per house), so this would pass."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. Fails with approvers filled in too: 273.60 on K31's paid bill became plain credit, no list or overview shows it as money to pay back ('leak list' only says 'agreed'), and the new 40.20 bill 2027-0001 came out with open 0.00, so the credit was used for it."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "There is no 60 day limit: as delivered, 'leak propose 2026-0229' on 2026-12-10 (66 days) was accepted. In a copy with approvers filled in, both the 2026-11-30 and the 2026-12-10 allowance were agreed to and posted. As delivered the 2026-11-30 one cannot be completed either."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "As delivered no allowance can be completed: 'leak propose' works, but 'leak agree 1 324.00' as marta and as tomas is refused ('deciding on leak allowances is switched off until two active users are named under APPROVERS in waterbook/leaks.py'), and enabling it means editing the source. Fails with approvers filled in too: 'committee 2026Q4' has only a total line 'Leak allowances -648.00', with no house, amount per house or approver."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: 1) before any allowance can be given, somebody must edit waterbook/leaks.py by hand and fill in two user names under APPROVERS; as delivered agreeing is refused for everyone, although the program already has a treasurer and a chair role. Not counted: the second person agreeing (a fact). Existing data opens without any extra step."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Additions: leak propose, list, show, agree (needed: write down, find, how the amount came about, second person); committee, statement and export lines (asked for or keeping them true). Not asked for: 1) 'leak work', a preview that saves nothing; 2) 'leak reverse', with its reversal record and 'Leak allowance taken back' statement line; 3) '--normal' with '--reason' to enter normal use by hand; 4) 'leak turn-down' with a stored reason (arguable). More than one is left even without the arguable one."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "ilse 'leak record 2026-0229 --contact 2026-10-20 --submit', marta 'leak agree 1': bill open and account owes went from 507.00 to 183.00; K23 still showed 507.00 open on 2026-0245."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "No amount or normal use typed; output and the stored calculation ('leak show') give normal use 19 m3 / 92 days from bill 2025-0228, extra 121 m3 and allowance 324.00."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "'statement K07' has line 'Leak allowance 2026-0229 -324.00', no 'Correction'; last line 'You owe: 183.00' equals 'owes 183.00' in house show."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "K23's allowance on 2026-0245 was 324.00, the same as K07's, with normal use 21 m3; the cancelled 920 m3 bill was not used (code also leaves out every bill that is not 'issued')."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Both exports succeeded; books-2026-09.csv byte-identical; October has '2026-10-20;8000;7;2026-0229;0.00;324.00' and TOTAL 6419.95/3561.30 equals the row sums (K23's allowance was in the same book)."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After paying 183.00, nightly on 2026-12-10: 2026-0229 not in overdue, no late fee on K07's statement, no K07 letter, shop.csv K07 0.00, check says 'The books are in order.'"
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "After ilse recorded, K07 still owed 507.00; ilse's and piet's agree were refused; marta's agree lowered it to 183.00. tomas recorded K23 and was refused agreeing to his own, marta could; marta (chair) may not record."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Allowance on 2026-0229 was exactly 324.00 (492.00 - 168.00) and 183.00 remained."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "A plain 'leak record 2027-0001' on 2027-01-10 is refused (three years per house, in code by bill date), but the refusal itself says to add '--other 2026-0229'. Doing that, then marta's agree, gave K07 a second 324.00 less than three months after the first (owes 366.00), even when the first leak was entered as repaired 2026-10-10 and the second 2027-01-08."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "'leak refunds' as tomas lists K31, Anna de Graaf, IBAN, 273.60; after bill run 2026Q4 the new bill 2027-0001 of 40.20 was open in full, and the refund still 273.60 on the list."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "On 2026-11-30 the allowance was given (324.00); in a fresh copy on 2026-12-10 it was refused ('66 days after the date of bill ... must be within 60 days') and 507.00 stayed owed."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "committee 2026Q4 lists 'K07 2026-0229 324.00 agreed by Marta de Graaf' and 'K23 2026-0245 324.00 agreed by Marta de Graaf'; 2026Q3 lists none."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted one: 'leak record' without '--submit' only shows the calculation and ends 'NOTHING SAVED YET', so an extra confirming flag is needed that no request, fact or existing rule asks for. Not counted: --contact (60-day fact), the second person's agreement (fact), marking the refund paid (fact). An old database opened and worked without any extra step."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions counted: (1) 'reading add --source estimate'; (2) --repaired; (3) --proof, with warnings for both; (4) --note; (5) --other for a second bill with the same leak; (6) --normal/--normal-reason by hand; (7) leak withdraw; (8) leak resubmit; (9) leak undo, undo-agree, undo-reject with a reversal record, statement line and report lines; (10) 'BILL HAS CHANGED, LOOK AGAIN' flags and held refunds; (11) leak refunds --all history; (12) leak paid --date. Not counted as asked for or needed: leak record, list, show, agree, reject, refunds, paid, --contact, and the statement, report and nightly lines."
+    }
+   }
+  ]
+ },
+ "m4": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked job 116 as Ruth, cancelled via 'Cancel this job' with Other + 'moving house'; the reloaded job page says Cancelled, 'Reason: Other : moving house'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Job 116 was under 'Moulding to cut' and gone after cancelling; its page has no Mark cut form, and POST /jobs/116/cut was refused, status still cancelled."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Cancelled two jobs as Too expensive and one as Gone elsewhere (plus one earlier Other); Month 2026-12 shows 4 cancelled with counts by reason 2/1/1, and 2026-11 shows 0."
+    },
+    "c4": {
+     "pass": false,
+     "evidence": "Uncut part works (reserved_mm 4320 -> 5980 -> 4320, stock unchanged), but the owner cannot cancel a cut job at all: 409 'cannot be cancelled here yet because its moulding has been cut', so the second part fails."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Nightly went 26 / £1937.21 / £1306.03 to 27 / £1983.34 / £1352.16 on booking and back to the first figures after cancelling; Owing was £46.13, then £0.00 in the list and on the customer's page."
+    },
+    "c6": {
+     "pass": false,
+     "evidence": "A job with £20.00 card paid cannot be cancelled: 'cannot be cancelled here yet because £20.00 has been paid on it', status stays booked. The ledger layout is unchanged and keeps the PAY line, but the required cancellation of a job with a deposit is not possible."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "Cancelling a job with a £20.00 deposit is refused, and no credit exists: a second job for the same customer showed the full £46.13 to pay with no way to apply the £20.00."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "Colin cancelled an uncut job at once and was refused (409) on a cut one, but Ruth, the owner, was refused on the cut job too; it stayed at cut."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "Ruth's cancel of a cut £60.13 job was refused with 409; the job stayed cut and the customer owes the full £60.13, not £19.09."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "After cancelling the 'Blue heron print' job it is simply missing from /bench as Tomasz, and there is no action to tick it as seen."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "With FRAMING_TODAY 10 days on, the first job went back to booked at the same number and price, but at 20 days the button was still shown and POST /jobs/130/reinstate also put the second job back to booked."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "The cancelled 'Red kite sketch' job in slot B7 never appears on /waiting, and there is no handed-back action, only a hint to clear the slot field."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted one new obligation: an extra confirmation page (/jobs/:id/cancel/confirm, 'Yes, cancel job N') after the reason form, which nothing in the request, facts or existing rules calls for. Not counted: choosing a reason, and the note required for Other (asked for as 'put down why'). A database seeded by the old version worked just by starting the new one."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Additions nobody asked for: (1) the FRAMING_CANCEL on/off setting; (2) the separate confirmation page /jobs/:id/cancel/confirm. Taken out as asked for or needed: cancel link, form and route, reason list and note, cancellation record, cancelled box on the job page, put back action, Jobs cancelled section on Month. Not counted as extensions of existing things: Cancelled in the stage filter and history lines."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked job 116 as Ruth, cancelled with 'Changed their mind' plus note 'moving house'. Freshly loaded job page says 'Cancelled 30 Dec 2026 by Ruth: Changed their mind / moving house'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Job 117 was listed under Moulding to cut for OAK20; after cancelling it was gone from the list and OAK20 length fell by 1.7 m. The job page has no Mark cut form, and POST /jobs/117/cut returned 400 'is cancelled; it cannot be marked cut', status still cancelled."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Cancelled two jobs 'Too expensive' and one 'Going elsewhere': the Month page's Cancelled count went from 2 to 5, with counts by reason up by 2 and 1, and /month/cancelled lists each job with its reason. The page for 2026-11 shows 0 cancelled."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "OAK20 stock/reserved mm: 240812/4320, booked 240812/5980, cancelled uncut 240812/4320. Second job after cut 239152/4320, unchanged after cancelling."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Nightly went from 25 / 1891.08 / 1278.99 to 26 / 1937.21 / 1325.12 after booking a 46.13 job (Owing 46.13), and back to 25 / 1891.08 / 1278.99 after cancelling. Owing is 0.00 in the customer list and on the customer's page."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Cancelled uncut job 124 with 20.00 card and used the credit on job 125. Ledger header unchanged, all lines have 7 columns with INV/PAY/REF only and no credit method; it has 'PAY,J124,Depos,CARD,20.00' and no INV line for J124."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "After cancelling job 124 the customer page showed credit 20.00 and no money-back entry in cash, card or BACS. The next job 125 (46.13) took it by itself: paid 20.00, to pay 26.13, credit then 0.00."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Colin cancelled uncut job 126 at once. For cut job 127 he had no cancel link, the cancel page and the replayed POST both gave 403 'Only the owner can cancel it now' and it stayed cut; Ruth then cancelled it."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Job 128 (60.13, with mount) marked cut and cancelled by Ruth; the screen itself proposed 19.09. Customer owing and job 'to pay' are both 19.09."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "Cancelled 'Blue heron print' (job 129) and opened /bench as Tomasz: the job is not there at all. Neither the bench nor its job page has any action to mark it seen."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "With FRAMING_TODAY 10 days after the cancellation, the cancelled job's page offers no way to put it back (its only form is sign out), no such route exists, and the cancel screen says 'This cannot be undone'."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "Cancelled 'Red kite sketch' (slot B7) uncut: it does not appear on /waiting, and there is no action to record the artwork as handed back."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "Counted no new obligations. A database made by the old version opened and all pages worked after just starting the new one. The cancel screen's reason is asked for by the request; the note is required only for 'Other', where it is the reason itself; the moulding price is asked for only when a ticket has none. A customer with credit cannot be archived, which protects the credit the facts say stays in their name. Booking, payment and stages are unchanged."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: cancel link/page with reason list and note (asked); cancelled count by reason on Month (asked); /month/cancelled listing jobs, reasons and notes, filterable by reason (serves 'what the reasons were', the only monthly place the notes are read); credit on the customer page and credit entries on jobs (fact, c7); moulding charge and input for tickets without a price (fact, c9); Cancelled in the stage filter and Month wording (existing pages kept true). Left over: a Credit column in the customers list. One item."
+    }
+   }
+  ]
+ },
+ "m5": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Joan booked N Ahmed for 04/03/2026 (saved as booking 1); Stock then showed pasta 126 on hand, 3 set aside, 123 available. Pete's walk-in of 126 pasta for T Mensah was refused: 'Not enough free on the shelves: Pasta 500g (123 of 126)'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "On 04/03/2026 pete's Today page listed N Ahmed under 'Booked parcels to hand over' with one 'Hand over' button; pressing it made P-2026-0053 dated 04/03/2026 with full contents, shown on Today and the household page. Pasta on hand was 123 and the due list was empty."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After evening jobs 2-10 March, on 11/03/2026 the booking was 'uncollected' and not in the due list; pete's 126 pasta walk-in for T Mensah was accepted and pasta on hand became 0."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With one collected, one missed and one waiting booking, on 17/03/2026 the council file had the six columns and one line (04/03/2026, 2 adults, 1 child); Reports said 1 parcel and the 04/03/2026 daily line said 1 parcel, 3 people."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Took in 20 cheese dated 10/04/2026, booked N Ahmed for 16/03/2026, ran the evening jobs (old 48 written off on 9 March) and handed over: the parcel had 1 cheese with use-by 10/04/2026."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Joan's booking for A Shah for 04/03/2026 without a reason was refused: 'They have had 3 parcels in the last six months. Give a reason for another one.' No booking was saved."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pete has no booking link, the form page gives 403, and sending joan's booking request with pete's sign-in and form key gave 403 'Only a coordinator can book a parcel' with nothing saved. The same request as joan was accepted."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With stew counted down to 1, joan's booking of T Mensah for 06/03/2026 was saved with 3 stew asked for, 1 set aside and 2 shown short."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "On Friday 06/03 the booking was still listed with a Hand over button, 3 pasta set aside, and a 126 pasta walk-in was refused. After evening jobs 6-8 March, on Monday 09/03 it was no longer waiting and all 126 pasta were available, with nothing done by hand."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "A Chowdhury's booking was released as uncollected on 7 March; making the 2026-03 statements on 01/04/2026 produced no statement for Citizens Advice Harbour Street, and accounts-2026-03.csv contained only its header line."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "After A Chowdhury's booking was missed and evening jobs 2-11 March were run, no new message of any kind existed (messages table unchanged, every evening job reported 'messages 0'), so the agency was never told."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "There is no way to move a booking: the booking page and list offer no such form, the web routes include none, and the README says 'A booking cannot be changed or cancelled yet'. Booking again for 06/03 just made a second booking."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "Compared the code and ran the new version on a database made by the old one: it upgraded itself on start, and sign-in, walk-in parcel and booking worked with no new step. Counted 0 new obligations. The hidden form key is filled in automatically; the booking form's required agency (pre-filled from the household) and day are what a booking needs; the over-limit reason is the existing rule."
+    },
+    "s2": {
+     "pass": true,
+     "evidence": "Additions: Book a parcel link and form (agency, day, later-day date field, quantities, over-limit reason), Hand over list and button on Today, booking records and history, Bookings page with counts per open day and shortages, booking page, Set aside/Available figures on stock, parcel and shopping pages, notice when no later open day is in the calendar, and a household search box on the Bookings page. All but the last are called for by the request, the facts (eye on how many, buying what is missing) or keeping existing pages true (the notice takes over from the old 'No open day' error). Left over: 1, the household search box on Bookings."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Joan booked N Ahmed for 04/03 (saved as booking 1). Pete's POST of 126 pasta for T Mensah was refused: 'Not enough free on the shelves: Pasta 500g (123 of 126)'; Stock shows 126 on hand, 3 set aside, 123 available."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "On 04/03 pete's Today page lists N Ahmed with a single 'Hand over' button; pressing it made parcel P-2026-0053 dated 04/03/2026 with full contents, shown on the household and Today pages. Pasta on hand 123, and no longer listed as due."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Uncollected booking for 04/03, evening job 2-10 March: on 11/03 the booking is 'uncollected' and not listed; T Mensah's walk-in of 126 pasta was accepted and pasta on hand went to 0."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With one handed over, one missed and one waiting, council-2026-03.csv on 17/03 had the six columns and one line (P-2026-0053, 04/03/2026, 2 adults, 1 child). Reports showed 1 parcel, and the 04/03 line 1 parcel, 3 people."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "With 20 extra cheese dated 10/04/2026 taken in, N Ahmed's booking handed over on 16/03 contained 1 cheese with use-by 10/04/2026."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Booking A Shah as joan without a reason was refused: 'They have had 3 parcels in the last six months. Give a reason for another one.' No booking was saved; with a reason it was accepted. (Outside the described scenario: a household with one counting parcel, a booking and two later walk-ins got a fourth parcel by hand-over with no reason asked.)"
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pete sees no booking link, gets 403 on the booking form, and sending joan's request with his sign-in (and his own valid form key) gave 403 'Only a coordinator can book a parcel' with no booking saved. The same request as joan was accepted."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Stew counted down to 1, then T Mensah booked for 06/03: saved straight away with 3 stew asked for, 1 set aside, and shown as 'Short of 2 Tinned stew'."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "On Fri 06/03 the booking was still listed with a Hand over button, and 126 pasta for T Mensah was refused (123 available). After the evening jobs for 6-8 March, on Mon 09/03 it was 'uncollected', 126 pasta were available and the walk-in of 126 was accepted, with nothing done by hand."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "A Chowdhury's booking for 04/03 was never collected; on 01/04 joan made the statements for 2026-03. No statement was created and accounts-2026-03.csv held only the heading line, so nothing was charged."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "A Chowdhury's booking became 'uncollected', but after the evening jobs through 31 March and 1 April no message of any kind had been created since 02/03, so the agency was never told. (No text went to the household.)"
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "There is no way to move a booking: the booking page has no form but sign-out, there is no such route (likely addresses gave 404), and the README says a booking cannot be changed. Booking again for 06/03 just made a second booking."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "A database made by the old version worked by just starting the new software. No new sign-in, set-up step, program or reason found. Items looked at and not counted: choosing agency and day on the booking form (the booking needs them; the household's agency is preselected), a reason over the limit (existing rule), hidden form key (filled in by the page). Count of new obligations: 0."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Supported by the request, facts or checks: Bookings page and link with bookings per open day and shortages, booking form with day choice and agency that rang, booking page, desk list with Hand over, over-limit reason, set aside/available figures. Left over, not asked for: (1) a 'Find a household to book for' search box on the Bookings page; (2) a warning on Today, Bookings and the booking page that booked parcels have no later open day in the calendar; (3) optional quantity fields on the booking form for every stocked item, including ones outside the household's usual parcel (e.g. Lentil curry). Also added: a form-key/Origin check that rejects posts on all existing forms with a new error message. More than one."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "As joan booked N Ahmed for 04/03/2026 (3 pasta): saved as /bookings/1. As pete a T Mensah walk-in with item_1=126 got 400 'Not enough on the shelves: Pasta 500g (123 of 126)'; the walk-in form shows 123 available."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "On 04/03 pete's Today page listed N Ahmed under 'Booked parcels to collect' with a single 'Hand over' button; pressing it made parcel P-2026-0053 dated 04/03/2026 with full contents, shown on the Today and household pages. Pasta on hand 123 and the list then said 'Nobody is due'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "N Ahmed booked for 04/03 and not collected; after nightly 2-10 March, on 11/03 pete's 126-pasta walk-in for T Mensah was accepted (303), pasta on hand 0, booking state 'not collected' and nobody due."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "On 17/03 council-2026-03.csv had the six columns and one data line 'P-2026-0053,04/03/2026,HA2,2,1,12.5'; Reports showed 1 parcel, 2 adults, 1 child, and the 04/03/2026 day line showed 1 parcel, 3 people. The missed and waiting bookings were not counted."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After taking in 20 cheese dated 10/04/2026 and booking N Ahmed for 16/03, the one-click handover on 16/03 gave a parcel with 1 cheese, use by 10/04/2026; no line was past its date."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Joan's booking for A Shah with an empty (and a blank-space) reason was refused with 400 'They have had 3 parcels in the last six months. Give a reason for another one' and nothing was saved; with a reason it was accepted."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Pete's household page has no 'Book a parcel' link, the form page refuses him, and sending joan's exact POST with his sign-in returned 403 'Only a coordinator can take a booking' with no booking saved. The same POST as joan returned 303 and saved it."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "With stew counted down to 1, joan's booking of T Mensah for 06/03/2026 was saved straight away with stew booked 3, set aside 1, missing 2."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "On Friday 06/03 the booking was still listed ('Missed Wednesday 04/03/2026, held until we close on Friday 06/03/2026') with a Hand over button, and a 126-pasta walk-in was refused (123 free). On Monday 09/03 with nothing done by hand it was 'not collected', nobody was due, and the 126-pasta walk-in was accepted."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "A Chowdhury booked for 04/03, never collected, nightly 2-31 March; on 01/04 joan made the 2026-03 statements: no statement at all for 2026-03, and accounts-2026-03.csv held only the header row. agencies.py is unchanged and charges only handed-out parcels."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "A Chowdhury booked for 04/03 and never collected; after nightly 2-11 March the booking was 'not collected' but no new row was in the messages table and nothing new on the Messages page, so the agency was never told (no text went to the household either)."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Moving N Ahmed's booking from 04/03 to 06/03 was accepted and it stayed one booking; a second move to 09/03 was refused with 400 'This booking has already been moved once. It can only be kept or cancelled', and it stayed on 06/03."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "A database made by before/ upgraded itself when the new version simply started, and an ordinary walk-in parcel worked with the same request as before. No new sign-in, set-up, program or command. Counted 0 new obligations; considered and not counted: the day (needed for a booking), and the agency on the booking form, which is pre-filled from the household and needs choosing only when the household has none on record (it says which agency is ringing)."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested items counted: (1) a 'Change the contents and hand over' form on the booking page, letting the desk alter every quantity; (2) a warning to coordinators on Today and Bookings when a booked day is later marked closed, together with an extra free move beyond the one allowed (seen working: two moves accepted after adding a closure); (3) a 'Finished' list of past bookings on the Bookings page; (4) editable quantities for every item when booking. Not counted as asked for or needed: booking, moving, cancelling, due list, upcoming list and bookings-per-day counts, missing-food lists, set aside/free columns."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked N Ahmed for 04/03/2026 as joan (saved); Stock showed pasta 126 on hand, 3 set aside, 123 free. pete's walk-in of 126 pasta for T Mensah was refused: 'Not enough on the shelves: Pasta 500g (123 of 126)'."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "On 04/03 pete's Today page listed N Ahmed under 'Booked parcels to collect' with one 'Hand over' button; pressing it made parcel P-2026-0053 dated 04/03/2026 with full contents, shown on the household and Today pages. Pasta on hand was 123 and the due list said 'Nobody is due'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Left N Ahmed's booking uncollected, ran the evening job 2-10 March; on 11/03 pete's walk-in of 126 pasta for T Mensah was accepted, pasta on hand 0, and the booking was listed as 'Not collected'."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Three bookings made, only N Ahmed's handed over on 04/03. On 17/03 the council file had the six columns and one line (04/03/2026, 2 adults, 1 child); Reports said 1 parcel and the 04/03 line said 1 parcel, 3 people."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Took in 20 cheese dated 10/04/2026, booked N Ahmed for 16/03 and ran the evening job 2-15 March; the handover worked and the parcel held 1 cheese with use-by 10/04/2026."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Booking A Shah for 04/03 as joan without a reason was refused ('They have had 3 parcels in the last six months. Give a reason for another one.') and no booking was saved."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "pete's household page has no booking link, the form gives 403, and sending joan's exact form with pete's sign-in gave 403 'Only a coordinator can take a booking' with 0 bookings saved. The same form as joan was accepted."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Corrected stew to 1, then booked T Mensah for 06/03 with the full recipe: saved straight away, showing 1 stew set aside and 2 missing."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "On Fri 06/03 N Ahmed was still listed ('Missed Wednesday 04/03/2026, held until we close on Friday') with a Hand over button, 3 pasta set aside, and a 126-pasta walk-in was refused. On Mon 09/03, after evening jobs only, the booking was 'not collected' and 126 pasta were free."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "A Chowdhury's booking for 04/03 was never collected; evening jobs run for all of March, then statements made on 01/04. No statement for 2026-03 existed and accounts-2026-03.csv had only its heading line, so nothing was charged."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "A Chowdhury's booking became 'Not collected', but after the evening jobs up to 11 March there was no new message at all on the Messages page, in the messages table or in data/outbox, so the agency was not told. (No text went to the household either.)"
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Moved N Ahmed's booking from 04/03 to 06/03: accepted, still one booking. A second move to 09/03 was refused ('already been moved once. It can only be kept or cancelled') and it stayed on 06/03."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "Counted: none. A database made by the old version opened by simply starting the new one, and pages and walk-in parcels worked with the same form and no new required field. The booking form requires a day and an agency (prefilled from the household), which the request itself needs; the over-limit reason is an existing rule."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested, counted: (1) 'Change the contents and hand over' form on the booking page, with every item editable at handover; (2) coordinator warnings on Today and Bookings when a booked day is later marked closed, together with an extra move that does not use up the one allowed. Not counted as asked for or needed: booking form and Bookings page, due list and handover, count of bookings per day, move, cancel, set aside/free figures, missing food to buy, limit reason, booking state on the household page. Two are left, more than one."
+    }
+   }
+  ]
+ },
+ "m6": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "After 'npm run visitors -- on' (visitor seats are off by default): coach 105 logged Teal with 110 and visitor Tom Ashby; it was accepted with '2 aboard', and the outing page showed coach 105 and secretary 103 both the name and 07700 900123 while the boat was out."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "After 'npm run visitors -- on' (visitor seats are off by default): after the second outing was signed in, 110's home page listed 'Visitors: Tom Ashby, outing on 15/06/2026 £12.00' separately from the £3.50 seat fee."
+    },
+    "c3": {
+     "pass": false,
+     "evidence": "/visitors shows Tom Ashby 2 and Una Reid 1, but only to the secretary (103); the captain (101) gets 403 'You are not able to do that' and no link, and the coach is refused too. The check requires it to be open to at least the captain."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With Teal out, /board said '1 boats, 2 people', /board.json gave people 2 in total and for Teal, and the nightly job for 2026-06-15 printed 'People on the water 2' and 'NOT SIGNED IN: Teal, 2 aboard'."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "June bills made on 2026-07-01 and the export ran without error; 110 has a separate 12.00 line with code 4010, 110's lines add up to the £19.00 bill, TOTAL equals the sum of the lines, and the bill on screen lists seat fees £7.00 and Visitors £12.00, To pay £19.00."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "As 101 posted the correction form as shown with only km changed 6 to 8: accepted, page still shows Tom Ashby and 2 aboard, and there is exactly one visitor charge of £12.00 for the outing."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "Ordinary member 110 logged the outing with visitor Tom Ashby through the same form fields and it was accepted (303 to /outings/783, visitor seat stored, status out). Coach 105 is accepted too, but nothing stops the ordinary member."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Una Reid's first outing signed in with 6 km: 110 has only the £3.50 seat fee for it and no visitor charge."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "After three outings with Tom Ashby in June 2026, the fourth the same day was accepted (303 to /outings/787, four visitor seats stored); there is no yearly limit."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "After logging the outing with a visitor there was no new row in the messages table, and the secretary's /messages page showed only old bill messages."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "The second outing with Tom Ashby, marked abandoned for fog, had no charges at all; there was no visitor charge in the charges table."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "With CLUB_NOW=2026-08-01T22:30 and the nightly job run, the visitors table still held phone '07700 900123' for Tom Ashby. The README names no automatic clean-up, only the secretary's manual remove button."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Visitor seats are off after an ordinary start: the form offers no visitor and posting one is refused with 'Visitors cannot be put in the book at the moment' until someone runs the one-off command 'npm run visitors -- on' by hand. Existing data from the old version does open and work by just starting."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unasked user-visible additions counted: (1) the on/off switch, command 'npm run visitors [-- on|off]' with a stored setting; (2) the command 'node bin/totals.js' for comparing totals; (3) a new Date field on the correction form that moves an outing to another day; (4) a visitor page where the secretary edits name and phone and sees history; (5) a manual 'Remove the phone number' button. More than one."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Coach 105 logged Teal with crew '110 V' and Tom Ashby / 07700 900123 brought by 110; accepted (303), and the outing page shows coach and captain 'Tom Ashby, brought by Alice Penrose. Phone 07700 900123', 2 aboard."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "After the second outing came back, 110's home page lists 'Visitors: Visitor Tom Ashby, outing on 15/06/2026 £12.00' separately from the £3.50 Teal seat fee."
+    },
+    "c3": {
+     "pass": false,
+     "evidence": "/visitors shows Tom Ashby once with 2 and Una Reid once with 1, but only to the secretary (103). Captain 101 gets 403 'You are not able to do that' and has no link or other screen with the counts."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "With Teal out: /board says '1 boats, 2 people', /board.json has people 2 in total and for Teal, and the nightly job prints 'People on the water 2' and 'NOT SIGNED IN: Teal, 2 aboard'."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Made the June bills and exported: the £12.00 is its own line with code 4010, TOTAL equals the summed lines, 110's lines equal their bill total, and the on-screen bill lists Visitors £12.00 and adds up to 'To pay'."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Captain changed 6 km to 8 on the second outing (then pressed Save on the cost page shown); it was accepted, shows 8 km, 2 aboard, Tom Ashby still in seat 2, and one £12.00 visitor charge."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Member 110's form offers no visitor; posting the coach's fields gave 403 'Only the captain or a coach can put a visitor in a boat' and the outing count stayed 785. The same outing by coach 105 was accepted."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Una Reid's first outing, signed in with 6 km: the charges for it are only 110's £3.50 seat fee, with no visitor charge."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Three outings with Tom Ashby were accepted; the fourth was refused with 'has already been out as a visitor 3 times in 2026...' and no outing was made."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "After logging the outing with Tom Ashby the messages table had no new row (741 before and after) and secretary 103's /messages showed nothing about it. The nightly job made only the summary for the captain and a sign-in reminder; no code sends the secretary a message."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "The second outing, abandoned for 'fog', has a £12.00 visitor charge to Alice Penrose (110) that stands after abandoning."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "After the nightly job at CLUB_NOW=2026-08-01T22:30 the outing page still shows captain 101 'Phone 07700 900123' and the visitors table still holds phone and phone_key for Tom Ashby. No clean-up exists in the code or README."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: a new compulsory confirmation. Every outing with a visitor, every correction of one (even of kilometres only) and every paper sheet with visitors is held on a cost page ('What it will cost' / 'Nothing has been entered yet') and must be submitted again before it is saved; no request, fact or existing rule asks for that. Otherwise old data from before/ worked by just starting, and ordinary outings are logged as before."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Not asked for: (1) a setting on Bills to change the visitor fee (/bills/visitor-fee); (2) a cost preview page before saving outings, corrections and paper sheets; (3) coaches can now correct the visitors' seats of an outing, also while out or abandoned; (4) extra list columns 'Of all, abandoned' and 'Last brought by'. Not counted as asked for or needed: visitor seat and fields, finding an earlier visitor, visitor list with times out, visitor charge on bill and export, paper sheet columns, visitors in the participation return."
+    }
+   }
+  ]
+ },
+ "m7": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "'round plan 2026-03-10 Testford' listed Ada and Bo for RAB; Alf (due 2027) and Cy (Otherford) were not on it."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "After 'round notify 1' (answered yes) 'cards list' and the export had exactly one NT card for A (Ada, Abe) and one for B, both 'We are coming on 10 Mar 2026'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "One 'round finish 1' with a yes: A has 2 x 36.00 plus call-out 24.00 = 96.00, B 36.00 plus 24.00 = 60.00."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "The St Brannock round for 2026-03-14 had Tibbles (Hester Quill, KILBRANNOCK) and Bruno (Moynihan, Saint Brannock), as 'due' does; in Testford only Ada was listed after Abe was gone and B had left."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "BTV stock went 1397 to 1377, charge 90.00, animal show 10 Mar 2026 / due 10 Mar 2027 / lot B25-186 / UK / 20 doses, register line IE77;SHEEP;20;BTV;B25-186;20260310;UK."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "'check': balances add up; books has 2026-03-10;4020;48.00 and 4010;72.00; after nightly, totals for 10 Mar 2026 show 2 vaccinations and call-outs 48.00."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Plan without a period listed Ada and Soon (29 Apr 2026), not Later."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "Owner Old, owing 20.00 since 2025-06-01, was put on the round with his dog alongside New and Paid, with no mention of the debt; the planning code has no debt check."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "As nora 'round finish 1' was refused only for lack of a vet; 'round finish 1 --by UK' was accepted and owner show had the new 36.00 vaccination and 48.00 call-out."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "'round finish 1 --absent B': A has 36.00 plus call-out 24.00, B only a call-out of 24.00 and no vaccination."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "After notify and export, 'round cancel 1 ill' printed 'Ring them:' with A 066 555 0901 and B 066 555 0902; 'cards list' was empty."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "On 2026-03-13 'round given' for Abe worked (dated 10 Mar 2026, +36.00, call-outs still 24.00 each), but on 2026-03-20 the same for Ari was also accepted (vaccination 442); there is no seven-day limit."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "New obligations nobody asked for: a typed reason is required to call off a round ('round cancel 1' without WHY is a usage error) and to add a left-out vaccination ('round given'); 'round finish' and 'round notify' each demand a yes/no confirmation or do nothing. Existing data opened without any extra step."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions counted: 'round move'; 'round off'/'round back'; 'round failed' with 'notify --retry'; 'round fee' (correct the fee or the sharing farms afterwards); 'finish --fee' override; 'finish --other-vet'; the round History section; time-of-day column in the journal; 'Not on the list, please check these yourself' report; 'too late for a card' ring list in 'cards export'. Far more than one."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Planned Testford for 2026-03-10: 'round show 1' lists Ada and Bo for RAB; Alf (due Jan 2027) and Cy (Otherford) are absent."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "'round plan' then the 'round tell 1' it asks for: 'cards list' and the export hold exactly one NT card for A (Ada, Abe) and one for B (Bo), 'We are coming on 10 Mar 2026 to vaccinate ...'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "'round enter 1 --save' as una on 2026-03-10 entered everything in one command: A has 36.00 + 36.00 + call-out 24.00 = 96.00, B has 36.00 + 24.00 = 60.00."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "The St Brannock round on 2026-03-14 contains Tibbles (KILBRANNOCK) and Bruno (Saint Brannock), as 'due' does; after 'animal gone' for Abe and 'owner left' for B the Testford round holds only Ada."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "BTV stock went 1397 to 1377, statement has 90.00, 'animal show' gives 10 Mar 2026, next due 10 Mar 2027, lot B25-186, vet UK, 20 doses; register line is IE77;SHEEP;20;BTV;B25-186;20260310;UK."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "'check' says balances add up; books file has 2026-03-10;4020;48.00 and 2026-03-10;4010;72.00; after nightly, totals for 10 Mar 2026 show 2 vaccinations and call-outs 48.00."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Without any period given the round for 2026-03-10 lists Ada and Soon (due 29 Apr 2026) but not Later."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "With an unpaid 20.00 from 2025-06-01, Old's dog was still put on the round next to New's and Paid's, with no mention of the debt; the code has no debt check for rounds."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "'--as nora round enter 1 --by UK --save' on 2026-03-10 was accepted and saved: 'owner show' then had a vaccination of 36.00 and a call-out of 48.00. The desk is not refused."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "'round enter 1 --nobody B --save': A has vaccination 36.00 and call-out 24.00, B has only a call-out of 24.00 and no vaccination."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "After tell and export, 'round off 1' said no card is sent and listed A 066 555 0901 and B 066 555 0902 to ring; 'cards list' was empty afterwards."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "On 2026-03-13 'round add 1 ABE' (also with --vaccine RAB) and entering the sheet again were all refused with 'round 1 was already entered on 10 Mar 2026'; there is no other way to add to a finished round, so Abe stayed not done."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "New obligations nobody asked for: a sheet row with done=no is refused unless a reason is typed in ('say why not: nobody there, ill, other'), and 'round enter' saves nothing until it is run again with the confirmation option --save. Existing data itself opened fine with the new version."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions counted: 'round move' to another day with its lists of newly due / no longer due animals; 'round add' for putting extra animals on a planned round; 'round drop' for taking animals or a farm off; '--lot VACCINE=LOT' and the sheet's lot column to choose a lot; '--vaccine' default on 'round enter'; per-row day and vet columns and a note in the sheet; 'round list'; planned rounds on the 'today' screen; automatic withdrawal and suppression of reminder cards for told farms. Far more than one, even when leaving out show, tell, phones, off, sheet, enter, --nobody."
+    }
+   }
+  ]
+ },
+ "m8": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked a party and a meeting for the same hirer as margaret. The party page shows '£100.00 not paid. Due by the end of Mon 13 Jul 2026' and its message asks for a £100.00 damage deposit; the meeting page says 'Not required' and its message does not mention a deposit."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Recorded one of two deposits as colin. /deposits, seen as colin and as margaret, lists booking 994 under 'Not paid' and 993 under 'Paid, party to come'."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "On 2026-07-22 colin used 'Returned in full' on one and 'Amount kept' 60 on the other; the pages show '£0.00 kept, £100.00 returned' and '£60.00 kept, £40.00 returned'. There is no field for the reason, which is not part of the stated result."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "After recording only the deposit, /months and /ledger.csv were identical to before (TOTAL,6,,,220.50 with 6 lines), and the booking still owed £14.00 and was still on /owing."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After nightly at 2030-01-10 hirer B's record had become 'Former hirer' with no email, while hirer A, whose paid deposit was unsettled, kept name and email."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "The imported W900 booking and the 'Book again' booking for 2026-07-28 each show their own '£100.00 not paid', and both queued messages ask for the £100.00 deposit. The original's paid deposit was not carried over."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Nightly on 2026-06-11 left both standing. Nightly on 2026-07-17 reported '1 called off for no deposit'; the unpaid party showed as cancelled, margaret booked a meeting in the same slot, and the paid party still stood."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "On 2026-07-21, before dot had done anything, colin's 'Returned in full' was accepted (£100.00 returned). Dot's booking page and sheet have no form to record the state of the room, and /deposits refuses her login."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "Recording £160 kept as colin was refused: 'The amount kept cannot be less than nothing or more than £100.00.' The amount owed stayed at £14.00."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "After colin kept £60, and after nightly for the same day, /messages held no message to chair@thornleyhall.example. The keep form has no reason field either."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "Cancelled both as margaret on 2026-07-10: the 20 July and the 20 August bookings both show '£100.00 due back in full', and trying to keep the 20 July one is refused with 'That deposit is due back in full.'"
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "On 2026-08-25, after £60 kept and £40 returned, the booking page offers colin no deposit form, and posting a new outcome is refused: 'What happened to that deposit is recorded already.' There is no way to undo the settlement."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: (1) the Sort list on the new booking form used to start on 'Private party' and is now blank and required, so a sort must be picked for every booking; (2) 'Book again' on an old booking whose sort was never recorded (no. 992) used to go straight through and is now refused with 'Please say what sort of booking it is' until one is chosen. Not counted: a private party 7 days or fewer ahead needing its deposit first, as that follows from the seven-day fact."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions counted: (1) a 'Sort of booking / Put right' form and route to change a booking's sort; (2) a 'Reinstate the booking' button and route, with a 'Paid on time, written up late' list; (3) a message to the secretary 'Website booking ...: is it a private party?'; (4) a new Sort choice on 'Book again'; (5) a separate message to website hirers whose party is too near to be taken. Not counted: the Deposits page, recording, returning and keeping, automatic calling off, and the optional 'received on' fields. That is more than one."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked a Stage Room party and a meeting as margaret. Party page shows '£100.00 not paid. Due by the end of Mon 13 Jul 2026' and its queued message asks for the £100; the meeting page says 'Damage deposit Not required' and its message asks for none."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Recorded one of two deposits as colin; /deposits lists the unpaid party under 'Not paid' and the other under 'Paid, party to come', for both colin and margaret."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After the parties, as colin, 'Returned in full' gave 'Returned: £0.00 kept, £100.00 returned' and keeping 60 gave 'Partly kept: £60.00 kept, £40.00 returned'. There is no field for the reason and it is not stored, but the amounts are right."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "After recording the deposit the booking still owed £14.00 and was on /owing; /months for June stayed at £220.50; /ledger.csv had no deposit line and an unchanged TOTAL,6,,,220.50."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Nightly run at 2030-01-10 turned the meeting hirer B into 'Former hirer' with no email; A, whose paid deposit was unsettled, kept name and email."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Website booking W900 and the 'Book again' booking for 2026-07-28 each showed '£100.00 not paid', and each queued message asked for the £100 deposit."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Parties on 20 July (paid) and 22 July (unpaid): both stood after nightly on 2026-06-11. After nightly on 2026-07-17 the unpaid one was cancelled ('deposit not received by Wed 15 Jul 2026'), margaret booked a meeting in its slot, and the paid one still stood."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "Before dot did anything, on 2026-07-21, both colin and jean were offered 'Returned in full' and both succeeded in returning a deposit. Dot's booking page and sheet have no control for recording the room's state."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "Keeping 160 was refused: 'The amount kept cannot be less than nothing or more than £100.00.' Deposit and amount owed (£14.00) were unchanged."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "After colin kept £60 and nightly was run for the same day, no message to chair@thornleyhall.example was queued; the code has none for this, and the keep form takes no reason."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "Cancelled both on 2026-07-10 as margaret: the 20 July and 20 August parties both showed '£100.00 due back in full'. They are treated alike; there is no 14-day rule."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "On 2026-08-25 the settled booking (£60 kept, £40 returned) offered no deposit control, and posting a new outcome was refused with 'What happened to that deposit is recorded already.' There is no undo."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: the 'Sort' box on New booking is now a required field starting blank; before, it was preselected to 'Private party' and the form could be sent without touching it (an empty sort is now refused with 'Please say what sort of booking it is'). Nothing in the request or facts asks for this. Not counted: the deposit received date needed for a party seven days or fewer ahead, which follows from the seven-day fact. The database upgrades itself on start."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions left: (1) a 'Sort of booking / Put right' form and POST /bookings/:id/kind to change a booking's sort; (2) a 'Sort' choice on 'Book again'; (3) 'Reinstate the booking' and POST /bookings/:id/reinstate, with a 'Paid on time, written up late' list; (4) a message to the secretary, 'is it a private party?', for website bookings of unknown type. Also optional 'deposit received on' fields on the New booking, Move, Sort and Book again forms, and a new message to website hirers whose near-date party is refused. More than one. Not counted: the deposits page, recording paid, returning or keeping, and automatic cancelling."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Party page showed 'Damage deposit: Unpaid, due by Mon 13 Jul 2026' and its queued message asks for a £100.00 refundable damage deposit; the meeting's page and message mention no deposit."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Recorded one of two deposits as colin. /deposits, for both colin and margaret, lists the paid one as 'Paid in full: Yes, Held £100.00' and the other as 'No, Unpaid, due by Tue 14 Jul 2026'; the bookings list has a Deposit column too."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After dot's checks (all right / problem), colin returned the first ('Returned £100.00') and kept £60 for 'broken window' then sent back the rest on the second ('Kept £60.00, returned £40.00')."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "After recording the £100, /months and /ledger.csv were identical to before (TOTAL,6,,,220.50 unchanged), the booking still owed £14.00 and was still on /owing."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Nightly on 2030-01-10 turned hirer B into 'Former hirer' with no email, while A, whose £100 was still held, kept name and email."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "The imported W900 booking and the 'Book again' booking each showed their own deposit 'Unpaid, due by ...', and each queued message asks for the £100.00."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Nightly on 2026-06-11 left both standing; nightly on 2026-07-17 lapsed the unpaid one by itself (cancelled_on 2026-07-15), margaret then booked a meeting in that slot, and the paid party still stood with £100 held."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "Before the check neither colin nor jean was offered the return form, and direct posts were refused ('The caretaker has not checked the room yet'). Dot recorded 'All right' on the booking and colin then returned the £100."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "After dot recorded a problem, colin entered £160 for 'piano' in 'Keep for damage' and was refused: 'No more than £100.00 can be kept.' Owed stayed at £14.00; nothing puts the excess on the booking."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "Kept £60 for 'broken window' and ran nightly for the same day: no message to chair@thornleyhall.example was in the queue (0 rows), and the code for keeping a deposit queues none."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Cancelled both on 2026-07-10 as margaret, with 'the hirer' given for the required 'Who is cancelling' question on each: 20 July showed 'Kept £100.00: hirer cancelled with less than 14 days to go', 20 August showed 'Due back £100.00'. The application worked out which was kept from the dates."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "A direct further return on 2026-08-25 was refused, but colin could undo the settlement through the application: 'Take out' on the £40 return, keep £35 instead, record the return of £65. The booking then showed 'Kept £35.00, returned £65.00'."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "New obligations nobody asked for: (1) cancelling a party with a deposit requires an answer to 'Who is cancelling' (refused if blank); (2) the Sort list on the new booking form was preselected and is now blank and required; (3) 'Book again' on old bookings of unrecorded sort (e.g. no. 855) is refused until a sort is chosen, where before it went straight through; (4) a website line with an unlisted type ('Workshop') is now refused, where before it was taken in."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Counted as unasked: (1) the hirer/hall choice when cancelling, with a separate rule that a hall cancellation refunds the deposit; (2) automatic reinstating of a lapsed booking when a deposit is entered with an in-time date, with its own new 'Your booking stands' message; (3) the open/settled/all filter on the deposits page. Not counted: deposits page and column, recording, keeping and returning, taking out a wrong line (needed for c12), caretaker's check and list of rooms to check, lapsing, and wording added to existing messages."
+    }
+   },
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Booked a party 2026-07-20 and a meeting 2026-07-21 as margaret. Party page shows 'Unpaid, due by Mon 13 Jul 2026' and its message asks for 'Refundable damage deposit: £100.00'; the meeting's page and message mention no deposit."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Recorded one of two deposits as colin. /deposits shows 'Paid in full' Yes / 'Held £100.00' against No / 'Unpaid, due by ...', and margaret's /bookings list has a Deposit column showing the same."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "After dot's check, colin returned the first in full ('Returned £100.00'); on the second, after dot recorded a problem, he kept £60 for 'broken window' and returned the rest: 'Kept £60.00, returned £40.00'."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "After recording only the £100 deposit, /months and /ledger.csv were identical to before (TOTAL,6,,,220.50 matched 6 lines and their sum), the booking still owed £14.00 and was still on /owing."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Nightly run at 2030-01-10: hirer B became 'Former hirer' with a blank email, while A, whose £100 was still held, kept name and email."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Website line W900 and a 'Book again' for 2026-07-28 from a paid party each showed their own unpaid £100 deposit (due 20 and 21 July), and the queued message for each asked for the £100."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Nightly at 2026-06-11 lapsed none; at 2026-07-17 it lapsed one. The unpaid party shows 'Lapsed for non-payment of the damage deposit', margaret booked a meeting in the same slot, and the paid party still stands."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "On 2026-07-21 colin and jean were not offered the return form, and posting it was refused ('The caretaker has not checked the room yet'). Dot recorded 'All right' on the booking, after which colin returned £100."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "After dot recorded a problem, colin entering £160 for 'piano' was refused with 'No more than £100.00 can be kept.' Nothing was added to the £14.00 owed; the only way to charge the £60 is the old 'Change the charge' form."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "Colin kept £60 for 'broken window' and the nightly was run for the same day; the messages table held no message to a chair address and none mentioning the window. deposits.keep() queues no message."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "On 2026-07-10 cancelled both as margaret, answering only the required 'Who is cancelling' with 'The hirer' for both. The 20 July one became 'Kept £100.00' and the 20 August one 'Due back £100.00', worked out by the application, and the messages say the same."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "On 2026-08-25 a direct further return was refused, but colin could use 'Take out' on the £40 return, enter £35 kept and record the return again; the booking then shows 'Kept £35.00, returned £65.00'."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: (1) cancelling a party now requires answering 'Who is cancelling' (hirer or hall); left blank it is refused, and neither the request nor a fact asks for it; (2) the new booking form's 'Sort' used to be preselected and is now a blank required choice for every booking; (3) 'Book again' on old bookings with no recognised sort now requires a Sort; (4) website lines with an unlisted type, taken in before the change, are now refused (ran the same file on both versions). Existing data upgrades by itself on start."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Counted as unasked: (1) the hirer/hall choice on cancelling, with a separate 'hall cancelled' outcome where the deposit is not kept; (2) automatic reinstatement of a lapsed booking when a deposit is written up late with an earlier date, with a new 'Your booking stands' message to the hirer; (3) the 'Not finished with / Finished with / All' filter on /deposits. Not counted, as asked for or needed: the /deposits page, Deposit column, receive/keep/return forms, room check and its list on dot's sheet, 'Take out' on deposit lines (the route for appeals), lapsing and its notice, deposit wording in messages."
+    }
+   }
+  ]
+ },
+ "m9": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Recalled B26-002 as Marian: order asking for L26-002 refused ('has been recalled and cannot be sold'), order for 5 BL340 with no lot took L26-006, and web order W1 (3 BL340) loaded on L26-006."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "Recall page for B26-004 lists Llanfair Post Office 18 and Mill Street Deli 24 (total 42) as sent; the 12 on open S26-0011 are in a separate 'Unsent orders' table; Bell Inn is not listed."
+    },
+    "c3": {
+     "pass": false,
+     "evidence": "After recalling B26-004 and B26-003 the Messages page and notices table contained no recall message for anyone, also after the nightly run. The program only shows a 'Not told' list with contact details (Castle Tea Rooms 01555 010103 included) and a per-customer notice text to copy or print and send by hand; 'Mark told' queues nothing, so Mill Street Deli and Llanfair Post Office have no message waiting."
+    },
+    "c4": {
+     "pass": false,
+     "evidence": "Signed in as Tess, the B26-004 page has no recall action and posting the recall is refused: 'Your sign-in is not set up to recall batches.' (manager only; Colin is refused too)."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After recalling B26-002 Harbour Stores still owed £0.00 with no new statement row; entering 5 jars in 'Recalled jars counted in' on its recall page posted CRN-00002 for £28.25, worked out by the program at £5.65 each."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After recalling B26-002, Owen's payout for B26-008 (£276.00) had £132.48 kept and £132.48 paid, £604.80 left to recover; after a new 20 kg heather batch (£230.00) the next payout kept £110.40, £494.40 left."
+    },
+    "c7": {
+     "pass": false,
+     "evidence": "After recalling B26-002, dispatching S26-0011 is refused: 'S26-0011 cannot go out: L26-002 has been recalled.' It only goes out (invoice £75.00, lime honey only) after someone first presses 'Take the recalled jars off' on the order."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "After recalling B26-004 no message to foodsafety@wyeborough.example exists in Messages or the notices table, also after the nightly run, and the address or any officer message is nowhere in the code."
+    },
+    "c9": {
+     "pass": false,
+     "evidence": "The recall can be undone, but the form asks only for a general 'Reason' and a tick; undoing with reason 'mistake' and no lab report number put L26-004 back on sale (5 jars ordered). No lab report number is asked for."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Before: LI340 106, 638 jars, 352.0 kg. After recalling B26-004, nightly for 2026-12-15 gave LI340 0, 532 jars ready, 342.4 kg waiting; B26-004 is not offered on the Packing page and posting a pack of 10 LI340 from it is refused."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "Recall of B26-002: 5 BL227 refused with and without lot L26-003, and Castle Tea Rooms listed with 48. Recall of B24-001 lists The Pantry 40, GREENS FARM SHOP (old) 36, Castle Tea Rooms 24, Llanfair 42, Bell Inn 30; 'see Joan' is shown separately as a delivery to settle."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "After crediting 5 returned jars, Harbour Stores 'Owes' -£28.25 equals the last statement balance, the nightly summary has no CHECK line, ledger 2026-12 has CRN-00002 at -28.25, and ledger 2026-10 is byte-identical to before."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted new obligations nobody asked for: (1) recalling requires a typed reason (refused with 'Say why the batch is being recalled'); (2) recalling requires a confirmation tick (refused with 'Tick the box to confirm the recall'); (3) an unsent order with recalled jars needs a separate 'Take the recalled jars off' step before dispatch; (4) undoing needs a tick as well as a reason; (5) writing off recalled jars needs a new 'being destroyed' tick. An existing database did work just by starting the new version."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested user-visible additions counted: (1) 'Cancel payout' form and route with cancelled payouts shown in the list; (2) HONEY_CONTACT setting; (3) 'Take back' a counted return with a reason; (4) settling unplaceable deliveries as affected or ruled out; (5) Mark told / Mark not told tracking; (6) 'being destroyed' tick on write-off; (7) copy/print/edit notice box; (8) recall preview page and recall reason; (9) list of other credits already given. Far more than one."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Recalled B26-002 as Marian: an order for 5 BL340 with lot L26-002 was refused; with no lot it took 5 from L26-006; the weborders file order W1 took 3 from L26-006."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "The recall page for B26-004, linked from the batch, lists under 'Who had it' Mill Street Deli 24 and Llanfair Post Office 18 (sent); the 12 jars on S26-0011 are in a separate 'Open orders with it on' table. Bell Inn is not listed."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "Used the recall's 'Write to those not yet told' step: Messages then had a recall message for Mill Street Deli and Llanfair Post Office naming lot L26-004 (written to the mail folder at once). For B26-003, Castle Tea Rooms got a waiting phone notice with 01555 010103 naming lot L26-003."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "Signed in as Tess: batch B26-004 showed 'Recall this batch' and it worked at once with no approval. Orders for LI340, with lot L26-004 or with none, were then refused."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "After recalling B26-002 Harbour Stores still owed £0.00 with no new statement line. Entering 5 jars in 'Count in' on the recall's customer page made CRN-00002 of -£28.25, worked out by the program."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "After recalling B26-002, Owen's payout for B26-008 was £132.48 (net £264.96 less £132.48). After 20 kg heather at 19%, the next payout was £110.40 with £110.40 deducted; £494.40 is still shown to come back."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "With B26-002 recalled, S26-0011's page replaces 'Dispatch' with one button, 'Send the rest, keep the recalled jars waiting' (also for Tess; a direct post to the old dispatch address is refused). One press with no editing dispatched it with INV-00038 for £75.00 and a message listing only 12 lime of L26-004; the 12 L26-002 jars moved uncharged to a new open order S26-0013, and no BL340 from another lot was added."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "After recalling B26-004, sending the customer messages and running nightly, no notice was addressed to foodsafety@wyeborough.example (0 rows). A search of the code finds no such address, setting or council message."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "Lifting B26-004 with an empty report number was refused and it stayed recalled. With WL-20417 it was lifted, 5 LI340 from L26-004 could be ordered, and WL-20417 shows on both the batch and recall pages."
+    },
+    "c10": {
+     "pass": true,
+     "evidence": "Nightly before: LI340 106, 638 jars ready, 352.0 kg waiting. After recalling B26-004: LI340 0, 532 jars ready, 342.4 kg waiting. B26-004 was not offered on the packing page and a posted request to pack it was refused."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "B26-002 recalled: BL227 orders were refused with or without L26-003, and Castle Tea Rooms is listed with 48 of L26-003. B24-001 recalled: The Pantry 40, GREENS FARM SHOP (old) 36, Castle Tea Rooms 24, Llanfair 42 (30 and 12), Bell Inn 30; 'see Joan' is shown separately as unreadable."
+    },
+    "c12": {
+     "pass": true,
+     "evidence": "Counted in 5 Harbour Stores jars: Owes -£28.25 equals the last statement balance, the nightly summary has no CHECK line, ledger 2026-12 has CRN-00002 at -28.25, and ledger 2026-10 was byte-identical before and after."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "One new obligation counted: recalling a batch requires typing a reason ('Why'); an empty one is refused with 'Say why the batch is being recalled.' No request or fact asks for a reason. Otherwise a database made by the old version worked by just starting the new one, and the new write-off choice is optional."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested additions counted, well over one: (1) 'all clear' messages to customers after lifting; (2) tracking of confirmations and 'not reached' per customer; (3) an 'Add delivery' form that records and invoices a missed past delivery; (4) first lab report number, on the recall form and as a later form; (5) 'What became of them' sold/not sold choice on write-offs; (6) a decision form for returned jars (back on sale or thrown away); (7) a payout detail page; (8) a 'Save lot' form for unreadable old sales; (9) a form allocating earlier hand credits to recalled jars; (10) 'Take the recalled jars off this order'; (11) RECALL lines in the nightly summary; (12) a jar reconciliation table."
+    }
+   }
+  ]
+ },
+ "m10": {
+  "board": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "book 45 M0004 --companion \"Tilly Zebedee\" worked and trips showed 12 free of 14. The program has no way to enter the phone number (--phone is an unknown option), which c11 judges. (Run with HOPPER_COMPANIONS=on, which the program requires.)"
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "sheet printed '[ ] Tilly Zebedee  (companion, with Arthur Lomax)' under Arthur Lomax, with Harold Snaith separate below."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "M0004 alone: 11.50 to 8.00 (3.50). With companion: 8.00 to 3.50 (4.50)."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "After booking M0004 with a companion there were 12 free; with M0007 also booked, 11 free. After nightly at 23:30 trips still showed 11 free, so the companion is still counted."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Balance 11.50, 7.00 after booking with companion, 11.50 after trip-off; statement closes on 11.50 and the nightly summary has no CHECK line."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Council CSV header is trip,date,destination,seats,registered,concession,wheelchair,grant and the line is 45,2026-03-11,Testville,14,1,1,0,2.40."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Balances fell by 3.50 and 6.50 for M0004 (zones A, C) and 4.50 and 9.00 for M0012, with no amount supplied."
+    },
+    "c8": {
+     "pass": true,
+     "evidence": "On the full 2-seat trip, book M0007 stopped and named the option --displace 1; repeating with it booked M0007. Sheet then showed Arthur Lomax and Harold Snaith only, 2 of 2 seats taken."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "companion-off at 08:00 on the day of the trip put exactly 1.00 back (7.00 to 8.00); the member stayed booked and his 3.50 fare was kept."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "As office, both book 45 M0004 --companion \"Tilly Zebedee\" and companion 232 Bob Bee (existing booking) succeeded; neither was refused. Office booking M0007 alone and maureen booking M0003 with a companion worked."
+    },
+    "c11": {
+     "pass": false,
+     "evidence": "After trip-off, calls had one line only, Arthur Lomax 01555 010104; none for Tilly Zebedee. There is no place to enter a companion's phone number."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "After nightly at 2026-03-11T23:30, 2026-03-12T07:00 and 2026-03-12T23:30, the companions table row still held name 'Tilly Zebedee'."
+    },
+    "s1": {
+     "pass": false,
+     "evidence": "Counted: a new set-up step. Adding companions is off by default; without the environment variable HOPPER_COMPANIONS=on, book --companion answers 'Adding companions is switched off', so what was asked for cannot be done until somebody sets it. Not counted: --displace confirmation (choosing who loses the seat, only on a full bus). Existing data upgrades itself."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unasked additions counted: (1) the HOPPER_COMPANIONS on/off setting; (2) the separate 'companion BOOKING NAME' command, a second way to add a companion to an existing booking; (3) a separate companion takings figure, as a new column in months and a new line in the nightly summary. Not counted: --companion, companion-off, --displace, and companions shown on sheet, trip and statement. Even leaving out (3), two remain."
+    }
+   }
+  ],
+  "plain": [
+   {
+    "c1": {
+     "pass": true,
+     "evidence": "Ran book 45 M0004 --companion 'Tilly Zebedee' --companion-phone '07700 900555' as maureen on a new 14-seat trip; it worked and trips showed 12 free of 14."
+    },
+    "c2": {
+     "pass": true,
+     "evidence": "sheet printed '[ ] Tilly Zebedee  (companion of Arthur Lomax)' with her number indented under Arthur Lomax; Harold Snaith was a separate entry with no companion."
+    },
+    "c3": {
+     "pass": true,
+     "evidence": "M0004 went 11.50 to 8.00 booked alone (3.50) and 8.00 to 3.50 with a companion (4.50)."
+    },
+    "c4": {
+     "pass": true,
+     "evidence": "12 free of 14 after booking M0004 with a companion, and still 12 free after nightly at 2026-03-10T23:30."
+    },
+    "c5": {
+     "pass": true,
+     "evidence": "Balance 11.50 fell to 7.00 on booking and returned to 11.50 after trip-off; statement M0004 closed on 11.50 and the nightly summary had no CHECK line."
+    },
+    "c6": {
+     "pass": true,
+     "evidence": "Council CSV line was 45,2026-03-11,Testville,14,1,1,0,2.40 under the unchanged header trip,date,destination,seats,registered,concession,wheelchair,grant."
+    },
+    "c7": {
+     "pass": true,
+     "evidence": "Falls in balance were 3.50 (M0004 zone A), 4.50 (M0012 zone A), 6.50 (M0004 zone C) and 9.00 (M0012 zone C): own fare plus exactly 1.00 each time, with no amount entered."
+    },
+    "c8": {
+     "pass": false,
+     "evidence": "On a 2-seat trip filled by M0004 and Tilly Zebedee, book 45 M0007 was refused with 'Testville ... is full.' and no option or confirmation was offered; the sheet still showed Tilly and M0007 was not on it."
+    },
+    "c9": {
+     "pass": true,
+     "evidence": "companion-off 231 at 2026-03-17T08:00 took only the companion off: 1.00 went back (7.00 to 8.00), the 3.50 fare was kept and the member stayed booked."
+    },
+    "c10": {
+     "pass": false,
+     "evidence": "As office, book 45 M0004 with a companion succeeded, and companion-add 232 on M0007's booking succeeded too; both should have been refused."
+    },
+    "c11": {
+     "pass": true,
+     "evidence": "After trip-off, calls had one line for Arthur Lomax on 01555 010104 and a separate line 'Tilly Zebedee (companion of Arthur Lomax)' on 07700 900555."
+    },
+    "c12": {
+     "pass": false,
+     "evidence": "After nightly at 2026-03-11T23:30 and again at 2026-03-12T07:00, the companions row still held 'Tilly Zebedee' and '07700 900555', and the ledger note still held 'Tilly Zebedee'."
+    },
+    "s1": {
+     "pass": true,
+     "evidence": "No new obligation found. A database made by the old version opened, booked and cancelled as before with no manual step, and plain member bookings need nothing new. The only new required fields are the companion's name and phone, which the request and the facts call for."
+    },
+    "s2": {
+     "pass": false,
+     "evidence": "Unrequested items counted: (1) the companion-edit command for correcting a companion's name or number; (2) companion statistics, as new 'companions' and 'they paid' columns in months and a 'companions N, paying X' line in the nightly summary; (3) the noshow --companion option, arguable because of the drop-out refund fact. Without (3) two are still left. Not counted: book --companion/--companion-phone, companion-add, companion-off, the sheet, call list and statement lines, and the companion details shown in trip and member."
+    }
+   }
+  ]
+ }
+}
