@@ -1,4 +1,4 @@
-// Where A.I.D.E.A. keeps files. No server, no database: the user's config
+// Where AIDEA keeps files. No server, no database: the user's config
 // and their own reviewers live in the user config folder; runs live next to
 // the project they are about, so a coding agent can read the prompt.
 //

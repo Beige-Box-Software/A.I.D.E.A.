@@ -6,7 +6,7 @@ import { cmdContinueHarness, cmdRegenerateHarness } from "./commands-harness.ts"
 import { dispatch, report } from "./main.ts";
 import { VERSION } from "./version.ts";
 
-const SKILL_HELP = `A.I.D.E.A. (skill build) ${VERSION}
+const SKILL_HELP = `AIDEA (skill build) ${VERSION}
 
 Runs the review board inside a coding agent. This build calls no model and
 reads no key: the agent answers each task file with its own model.

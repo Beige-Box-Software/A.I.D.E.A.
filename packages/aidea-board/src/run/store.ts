@@ -208,7 +208,7 @@ export function refuseLinksBelow(base: string, target: string): void {
   }
 }
 
-const IGNORE_ALL = "# A.I.D.E.A.: a run holds the idea, every review and the prompt. Delete this file to commit it.\n*\n";
+const IGNORE_ALL = "# AIDEA: a run holds the idea, every review and the prompt. Delete this file to commit it.\n*\n";
 
 /** Creates a .gitignore only when nothing is there. "wx" never writes through a link, not even one that points nowhere. */
 function writeIgnoreFile(file: string): void {
@@ -327,10 +327,10 @@ export class RunStore {
    */
   meta(): RunMeta {
     const raw = this.readJson<Record<string, unknown>>("run.json");
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new RunError(`${this.dir} is not an A.I.D.E.A. run (no run.json)`);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new RunError(`${this.dir} is not an AIDEA run (no run.json)`);
     if (raw.version !== RUN_FORMAT_VERSION) {
       const theirs = typeof raw.version === "number" && Number.isFinite(raw.version) ? String(raw.version) : "unknown";
-      throw new RunError(`${this.dir} was made by a different version of A.I.D.E.A. (format ${theirs}, this build reads ${RUN_FORMAT_VERSION})`);
+      throw new RunError(`${this.dir} was made by a different version of AIDEA (format ${theirs}, this build reads ${RUN_FORMAT_VERSION})`);
     }
     const notOurs = (): never => {
       throw new RunError(`${this.dir} holds a run.json this tool did not write. Start a new run.`);

@@ -12,7 +12,7 @@ import { cmdAgents, cmdBoard, cmdDoctor, cmdRuns, type KeyCheck, type SubCommand
 import { err, EXIT, out, printJson, UsageError } from "./util.ts";
 import { VERSION } from "./version.ts";
 
-export const FULL_HELP = `A.I.D.E.A. (aidea-board) ${VERSION}
+export const FULL_HELP = `AIDEA (aidea-board) ${VERSION}
 
 A board of expert reviewers reads your idea, spec or change, and the result is
 one prompt a coding agent can execute: requirements, guardrails, a plan,
