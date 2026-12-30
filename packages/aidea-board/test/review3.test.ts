@@ -665,6 +665,10 @@ test("the skill build's guard refuses code that loads modules, evaluates text or
     ['Function("return 1")();', "Function"],
     ['(0, eval)("1");', "eval"],
     ['process["binding"]("fs");', "process[...]"],
+    ['(process)["binding"]("fs");', "process[...]"],
+    ['process?.["binding"]("fs");', "process[...]"],
+    ["f\\u0065tch(u);", "fetch"],
+    ["class A { static { fetch; } }", "fetch"],
     ['process.execve("/bin/true", [], {});', "execve"],
     ['import("node:" + "http");', "import()"],
     ['require("node:http");', "require"],
@@ -675,6 +679,8 @@ test("the skill build's guard refuses code that loads modules, evaluates text or
     const leaks = guard.skillBuildLeaks({ ...clean, code });
     assert.ok(leaks.some((l) => l.includes(names)), `${code} -> ${leaks.join("; ") || "nothing"}`);
   }
+  // Code the guard cannot parse is refused, not passed as clean.
+  assert.throws(() => guard.skillBuildLeaks({ ...clean, code: "const = ;" }), SyntaxError);
   // The same words as text are fine: reviewer prompts and messages may use them.
   assert.deepEqual(guard.skillBuildLeaks({ ...clean, code: 'const help = "Reviewers may say fetch, eval, require or globalThis."; const o = { process: 1 }; o["process"];' }), []);
   assert.ok(guard.skillBuildLeaks({ ...clean, external: ["node:fs", "node:http2"], code: "" }).includes("module node:http2"));
