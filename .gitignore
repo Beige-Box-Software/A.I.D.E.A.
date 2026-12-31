@@ -26,3 +26,7 @@ dist-ssr
 .claude/*
 !.claude/settings.json
 docs
+
+# Output of design skills
+/.impeccable/
+/design-system/

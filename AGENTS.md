@@ -46,7 +46,10 @@ The comments in the files named here explain them, and most have tests.
 
 - A workflow plugin such as Superpowers says how to work. This file wins where the two disagree, and a skill's request for approval adds no stop for work that can be undone.
 - Fit the process to the job: a change you can show whole in one message needs no design doc or plan.
-- A skill's design docs and plans stay out of git. `docs/` is ignored for that reason.
+- Keep chat replies short, and write code, comments, commits, pull requests, docs and warnings in full, plain sentences, also when a plugin such as Caveman asks for less.
+- Make the smallest change that fully does the job, the way Ponytail asks, but never cut validation, error handling, security, accessibility or tests.
+- A change to how the board looks, moves or is used goes through the design skills you have, such as Impeccable and UI/UX Pro Max together. Pick the command yourself, name it in the pull request, and keep the board's own colours, type and components. Agree on a new or replacement look with the maintainer before you build it. Don't share usage data.
+- A skill's design docs, plans, `design-system/` and `.impeccable/` stay out of git. `docs/` is ignored for the same reason.
 
 ## Do not add without discussion
 
