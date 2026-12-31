@@ -45,6 +45,7 @@ The comments in the files named here explain them, and most have tests.
 ## Workflow plugins
 
 - A workflow plugin such as Superpowers says how to work. This file wins where the two disagree, and a skill's request for approval adds no stop for work that can be undone.
+- **Matt Pocock's engineering skills, where they are installed:** when the maintainer types one of their commands, follow that skill. When you choose, Superpowers wins for a job that both do: its brainstorming, test-driven development, debugging and code review come before `grilling`, `tdd`, `diagnosing-bugs` and `code-review`. Use the rest, such as `domain-modeling`, `codebase-design` and `prototype`, for what Superpowers lacks. `implement` commits to the branch you are on, so make a branch first. A pull request template, where this repository has one, wins over the `pr` skill.
 - Fit the process to the job: a change you can show whole in one message needs no design doc or plan.
 - Keep chat replies short, and write code, comments, commits, pull requests, docs and warnings in full, plain sentences, also when a plugin such as Caveman asks for less.
 - Make the smallest change that fully does the job, the way Ponytail asks, but never cut validation, error handling, security, accessibility or tests.
@@ -56,3 +57,19 @@ The comments in the files named here explain them, and most have tests.
 - A hosted service, web app, database, account system or Supabase. The hosted version was removed on purpose.
 - A provider other than Anthropic in API mode.
 - A test framework beyond `node:test`, or a root `package.json`.
+
+## Agent skills
+
+Settings for the engineering skills, which read these three pages by path. This file wins over all three.
+
+### Issue tracker
+
+Bugs and work items are GitHub issues. Specs and plans are not: issues here are public. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five defaults: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+`GLOSSARY.md` holds the terms and `design/` the reasons for decisions. Neither sets a rule. See `docs/agents/domain.md`.
