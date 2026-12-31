@@ -56,3 +56,17 @@ The comments in the files named here explain them, and most have tests.
 - A hosted service, web app, database, account system or Supabase. The hosted version was removed on purpose.
 - A provider other than Anthropic in API mode.
 - A test framework beyond `node:test`, or a root `package.json`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in this repo's GitHub Issues, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
