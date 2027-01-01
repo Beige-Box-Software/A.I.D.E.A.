@@ -69,5 +69,6 @@ On `status: "done"` with `outcome: "ideation"`, read `output_file` (`ideation.md
 
 - Write the run's ending again from the same reviews: `regenerate <run>`, then continue as in step 3. `regenerate <run> --outcome ideation` (or `--outcome prompt`) writes the other ending from the same reviews, as one task; the run folder keeps both files.
 - Past runs: `runs list`, `runs show <run>` (`<run>` is a run folder, its id, or `last`).
+- Save an ideation idea for this workspace and start it later, on demand: `schedule "<idea>"` (or `--file idea.md`), `schedule list`, then `schedule start <id>`. Saving and listing call no model. `schedule start` prints the same JSON as `start`, with the saved idea already written, and the run ends in an ideation report. A stored schedule cannot skip the safety screen or load this project's reviewers: pass `--no-enhance` or `--project-agents` on `schedule start` only when the person asked for that on this command.
 - The person's own reviewers, and a project's: see [references/reviewers.md](references/reviewers.md).
 - With an API key instead of a coding agent, the same board runs from the terminal (`aidea-board run "<idea>"`; see the project README).

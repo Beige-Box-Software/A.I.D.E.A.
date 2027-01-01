@@ -8,7 +8,7 @@ import { resolveModelTable } from "../core/models.ts";
 import type { Effort, ModelRole, ModelRoleConfig } from "../providers/types.ts";
 import { loadCustomAgents, type CustomReviewer } from "../storage/agents-store.ts";
 import type { LoadedConfig, RoleOverride } from "../storage/config.ts";
-import { defaultRunsDir, envSetting } from "../storage/paths.ts";
+import { defaultRunsDir, defaultSchedulesDir, envSetting } from "../storage/paths.ts";
 import { refuseLinksBelow } from "../run/store.ts";
 import { UsageError } from "./util.ts";
 
@@ -79,6 +79,15 @@ export function runsDirFrom(flag: string | undefined): string {
   }
   // The default sits inside the project, and a cloned project can carry links: never follow one there.
   const dir = defaultRunsDir();
+  refuseLinksBelow(process.cwd(), dir);
+  return dir;
+}
+
+export function schedulesDirFrom(runsDirFlag: string | undefined): string {
+  const runs = runsDirFrom(runsDirFlag);
+  // A moved runs folder keeps its schedules beside it. The default sits in the project, behind the same link check as runs.
+  if (runsDirFlag ?? envSetting("RUNS_DIR")) return path.join(path.dirname(path.resolve(runs)), "schedules");
+  const dir = defaultSchedulesDir();
   refuseLinksBelow(process.cwd(), dir);
   return dir;
 }

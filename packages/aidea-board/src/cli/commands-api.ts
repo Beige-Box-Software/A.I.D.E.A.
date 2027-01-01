@@ -238,14 +238,19 @@ async function executeApi(store: RunStore, flags: ApiFlags): Promise<number> {
 export async function cmdRun(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { ...RUN_OPTIONS, ...API_OPTIONS } });
   const idea = readIdea(positionals, values.file);
+  return startApiIdea(idea, values);
+}
+
+/** Starts a paid run from an idea already in hand, such as one read from a schedule folder. */
+export async function startApiIdea(idea: string, values: Record<string, unknown>): Promise<number> {
   const loaded = loadUserConfig();
   const options = runOptions(values, interactive(), loaded.config.projectAgents === true);
-  const flags = apiFlags(values, options.projectAgents);
-  parseConcurrency(values.concurrency, 1);
+  const flags = apiFlags(values as { out?: string; json?: boolean; quiet?: boolean; concurrency?: string; "synthesis-effort"?: string; "no-enhance"?: boolean }, options.projectAgents);
+  parseConcurrency(typeof values.concurrency === "string" ? values.concurrency : undefined, 1);
   checkBoardFlags(options, loadRunAgents(options));
   // Resolve the key before the run exists: a missing key command or a malformed key leaves nothing behind.
   const clientInfo = makeClient(loaded);
-  const store = RunStore.create(runsDirFrom(values["runs-dir"]), idea, { mode: "api", options, toolVersion: VERSION, title: values.title });
+  const store = RunStore.create(runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined), idea, { mode: "api", options, toolVersion: VERSION, title: typeof values.title === "string" ? values.title : undefined });
   return executeApi(store, { ...flags, clientInfo });
 }
 

@@ -133,6 +133,8 @@ A tier applies to a run with either ending: it sets the refine step, the board a
 
 Each run is a folder under `.aidea-board/runs/` in the project (each run folder ignores itself in git) holding every step's input and output, so you can read why the prompt says what it says.
 
+You can save an ideation idea for this workspace and start that run later, on demand: `schedule "<idea>"`, `schedule list`, then `schedule start <id>`. Saving and listing call no model. The later run is a normal ideation run, with the same safety screen. A stored schedule cannot skip that screen.
+
 ## Your own reviewers
 
 Add a reviewer as a small Markdown file (an id, a name, tags and its instructions). See [skills/aidea/references/reviewers.md](skills/aidea/references/reviewers.md).

@@ -66,3 +66,8 @@ export function projectAgentsDir(cwd: string = process.cwd()): string {
 export function defaultRunsDir(cwd: string = process.cwd()): string {
   return inProject(cwd, "runs");
 }
+
+/** Saved ideation requests, next to the runs folder this project already uses. */
+export function defaultSchedulesDir(cwd: string = process.cwd()): string {
+  return path.join(path.dirname(defaultRunsDir(cwd)), "schedules");
+}

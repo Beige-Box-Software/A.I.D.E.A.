@@ -91,6 +91,7 @@ Other commands:
 | `continue <run> [--direction N] [--note "..."]` | Another round: a new run from a finished one (see below) |
 | `answer <run> --file answers.json` | Answer a waiting run's questions (a JSON array of strings), then `resume` |
 | `runs list`, `runs show <run>` | Past runs, with per-phase tokens and cost |
+| `schedule "<idea>"`, `schedule list`, `schedule start <id>` | Save an ideation idea for this workspace and start that run later, on demand. Saving and listing call no model. Start is a normal ideation run: the safety screen stays on unless this start command itself has `--no-enhance` |
 | `agents list`, `agents show <id>` | The built-in reviewers and yours |
 | `agents add <file.md>`, `agents remove <id>` | Manage your own reviewers |
 | `agents generate "<profession>" --why "..." --save` | Have a model write a reviewer for you (one small paid call) |
@@ -133,6 +134,7 @@ The ideation report is written by Sonnet 5.5 at effort low with a 6,000-token ca
 | Config | `$AIDEA_BOARD_HOME/config.json`, else `$XDG_CONFIG_HOME/aidea-board/`, else `%APPDATA%\aidea-board\` on Windows, else `~/.config/aidea-board/` |
 | Your reviewers | `agents/` next to the config |
 | A project's reviewers | `.aidea-board/agents/` in the project (used only with `--project-agents`, or `projectAgents: true` in your config) |
+| Schedules | `.aidea-board/schedules/<id>/` next to the runs folder. Each holds the idea and the tier and reviewer flags saved with it. A stored schedule cannot skip the safety screen or load a project's reviewers |
 | Runs | `.aidea-board/runs/<id>/` in the folder you run from (`--runs-dir` or `AIDEA_BOARD_RUNS_DIR` to move them). The id is the date and a short title, such as `2026-12-01-task-manager-teams`: at most four words and 24 characters, taken from `--title` or from the idea, with `-2`, `-3` added when the name is taken that day. Every run folder gets its own `.gitignore` of `*` (and `runs/` gets one when it has none), so runs stay out of git unless you delete those files |
 
 A run folder holds the idea, every task and answer, the board, the reviews, the verdict, and its ending: the brief and `prompt.md`, or the report and `ideation.md`, or both. Delete a run folder to delete everything about that run.

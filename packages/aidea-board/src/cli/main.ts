@@ -9,6 +9,7 @@ import { redact, shield } from "../core/redact.ts";
 import { envSetting, userConfigDir } from "../storage/paths.ts";
 import { cmdAnswer, cmdNext, cmdRetry, cmdStart } from "./commands-harness.ts";
 import { cmdAgents, cmdBoard, cmdDoctor, cmdRuns, type KeyCheck, type SubCommand } from "./commands-free.ts";
+import { cmdSchedule, type ScheduleStarter } from "./commands-schedule.ts";
 import { err, EXIT, out, printJson, UsageError } from "./util.ts";
 import { VERSION } from "./version.ts";
 
@@ -20,6 +21,9 @@ acceptance criteria and the open questions. Everything stays on your machine:
 your key is read locally and sent only to the model provider.
 
 Your own key (Anthropic):
+  schedule "<idea>" | --file idea.md     Save an ideation idea for this workspace; calls no model
+  schedule list                          Saved ideation schedules
+  schedule start <id> [run flags]        Start that saved idea as an ideation run, on demand
   run "<idea>" | --file idea.md | -      Review an idea and write the prompt (prints it)
       --title "a few words"              Name the run folder (default: from the idea's own words)
       --outcome prompt|ideation          What the run ends in: a coding-agent prompt (default), or an
@@ -56,6 +60,7 @@ Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
+  schedule "<idea>" | list | start <id>
   config init | show | path
   doctor [--offline]                     Check Node, config, key and API access
 
@@ -66,7 +71,7 @@ Paid, one small call:
 ./.aidea-board/runs/. Continue only runs you created: a run's files go into
 the prompt.
 Exit codes: 0 done, 1 failed, 2 bad usage, 3 waiting for answers (run, resume),
-4 blocked. start, next and retry (and continue on a run a coding agent made) print JSON and exit 0 whenever it names a
+4 blocked. start, next, retry and schedule start (and continue on a run a coding agent made) print JSON and exit 0 whenever it names a
 next step, 1 when the run failed, 4 when it is blocked. answer does the same
 for a run started with start; for a run started with run it records the
 answers and tells you to resume.
@@ -82,6 +87,8 @@ export interface Edition {
   generate?: SubCommand;
   config?: SubCommand;
   checkKey?: KeyCheck;
+  /** Starts a saved ideation schedule: a paid run in the full CLI, a harness run in the skill. */
+  scheduleStart: ScheduleStarter;
 }
 
 export async function dispatch(argv: string[], ed: Edition): Promise<number> {
@@ -144,6 +151,8 @@ export async function dispatch(argv: string[], ed: Edition): Promise<number> {
       return cmdAgents(rest, ed.generate);
     case "runs":
       return cmdRuns(rest);
+    case "schedule":
+      return cmdSchedule(rest, ed.scheduleStart);
     case "config":
       if (!ed.config) throw new UsageError("The skill build does not use a config file. The full CLI (npm package aidea-board) does.");
       return ed.config(rest);
