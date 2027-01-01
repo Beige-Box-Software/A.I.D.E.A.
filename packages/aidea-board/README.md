@@ -14,8 +14,8 @@ Nothing is hosted. There is no account, no server and no database: configuration
 Node.js 20 or newer. Until the package is published, install from a clone:
 
 ```bash
-git clone https://github.com/Beige-Box-Software/AIDEA.git
-cd AIDEA/packages/aidea-board
+git clone https://github.com/Beige-Box-Software/A.Idea.git
+cd A.Idea/packages/aidea-board
 npm install        # also builds dist/aidea-board.mjs
 npm link           # puts aidea-board on your PATH
 aidea-board doctor
@@ -29,7 +29,7 @@ The command was `agent-review-board` until December 2026. In your existing check
 
 ```bash
 npm rm -g agent-review-board       # the old command would keep running the old build
-git pull                           # to use the new address: git remote set-url origin https://github.com/Beige-Box-Software/AIDEA.git
+git pull                           # to use the new address: git remote set-url origin https://github.com/Beige-Box-Software/A.Idea.git
 cd packages/aidea-board            # from the top of the checkout; packages/agent-review was renamed
 npm install && npm link
 aidea-board doctor                 # shows the settings and runs folders in use
