@@ -4166,6 +4166,7 @@ var RunStore = class _RunStore {
     if (raw.mode !== "api" && raw.mode !== "harness") notOurs();
     if (raw.status !== "in_progress" && raw.status !== "needs_answers" && raw.status !== "done" && raw.status !== "failed") notOurs();
     const e = raw.error && typeof raw.error === "object" ? raw.error : null;
+    if (o.enhance !== true && o.enhance !== false) notOurs();
     const options = {
       enhance: o.enhance === true,
       ask: o.ask === true,
@@ -4303,7 +4304,23 @@ function pendingFor(store, task, attempt2, previousError) {
 }
 function resolve(store, ctx, task, artifact, ingest, onGiveUp) {
   const done = store.readJson(artifact);
-  if (done) return done.source === "placeholder" ? { value: done.value, note: oneLine(done.note, 300) || "a placeholder" } : { value: done.value };
+  if (done) {
+    if (done.source === "placeholder") return { value: done.value, note: oneLine(done.note, 300) || "a placeholder" };
+    const rawDone = store.readText(outputPath(task.id));
+    if (rawDone !== null) {
+      const metaDone = store.readJson(`outputs/${task.id}.meta.json`);
+      const again = ingest(rawDone, metaDone?.stopReason ?? "");
+      if ("ok" in again) {
+        store.writeJson(artifact, { value: again.ok, source: "model" });
+        return { value: again.ok };
+      }
+      store.remove(artifact);
+    } else if (task.id.endsWith("prompt_security")) {
+      store.remove(artifact);
+    } else {
+      return { value: done.value };
+    }
+  }
   const tries = attempts(store);
   const record = tries[task.id] ?? { count: 0, lastError: "" };
   const giveUp = () => {
@@ -4432,7 +4449,9 @@ function resolveEnhancePass(store, ctx, stage, idea, specialistInput2, clarifica
     return { step: { kind: "tasks", phase: "enhance", title: stage === "initial" ? "Refine the idea" : "Refine the idea with your answers", tasks: [orch.pending] } };
   }
   if ("fail" in orch) return { step: failedRetry(orch.fail) };
-  return { result: orch.value };
+  const rebuilt = ingestEnhanceOrchestrator(JSON.stringify(orch.value), "", specialists);
+  if ("retry" in rebuilt) return { step: failedRetry(`The stored refinement could not be read (${rebuilt.retry}). Start a new run.`) };
+  return { result: rebuilt.ok };
 }
 function validClarifications(a) {
   if (!a || !Array.isArray(a.answers)) return [];
@@ -4477,6 +4496,11 @@ function advanceRun(store, ctx) {
   if (!idea) return failedFinal("The run has no idea text (idea.md is empty).");
   let board = readBoard(store);
   if (board === "unreadable") return failedFinal("This run's board.json is not a board this tool wrote. Start a new run.");
+  if (opts.enhance !== true && ctx.noEnhance === false) {
+    return failedFinal(
+      "This run says the refine step was skipped (--no-enhance), and this command did not pass --no-enhance. If you started it that way, run the same command again with --no-enhance added; otherwise start a new run."
+    );
+  }
   if (!board && opts.projectAgents === true) {
     if (!ctx.projectAgents) {
       return failedFinal(
@@ -5281,6 +5305,9 @@ function regenerateOutcome(store, flag) {
   if (chosen && chosen !== meta.options.outcome) store.updateMeta({ options: { ...meta.options, outcome: chosen } });
   return chosen ?? meta.options.outcome ?? "prompt";
 }
+function flagSuffix(flags) {
+  return `${flags.projectAgents ? " --project-agents" : ""}${flags.noEnhance ? " --no-enhance" : ""}`;
+}
 function answersInputFile(store) {
   return store.path("answers-input.json");
 }
@@ -5290,10 +5317,10 @@ function freshTries(store) {
     if (name.endsWith(".error.json")) store.remove(`outputs/${name}`);
   }
 }
-function stepJson(store, step, flags = { projectAgents: false }) {
+function stepJson(store, step, flags = { projectAgents: false, noEnhance: false }) {
   const cli = selfCommand();
   const run = store.dir;
-  const pa = flags.projectAgents ? " --project-agents" : "";
+  const pa = flagSuffix(flags);
   const next = `${cli} next ${shellQuote(run)}${pa}`;
   switch (step.kind) {
     case "tasks":
@@ -5345,7 +5372,8 @@ function stepJson(store, step, flags = { projectAgents: false }) {
           review_tier: runTier(store).tier,
           output_file: step.reportFile,
           warnings: step.warnings,
-          continue_command: `${cli} continue ${shellQuote(run)}${pa}`,
+          // continue has no --no-enhance: the next round always goes through the safety screen.
+          continue_command: `${cli} continue ${shellQuote(run)}${flags.projectAgents ? " --project-agents" : ""}`,
           continue_usage: `Only when the person asks for another round. As printed, it starts from the report's own 'Run this next' request; add --direction <number> for one of the report's directions, --note "<their words>" for what they want changed, and --outcome ideation to end in another report instead of a coding prompt.`
         };
       }
@@ -5355,7 +5383,7 @@ function stepJson(store, step, flags = { projectAgents: false }) {
 function harnessContext(flags) {
   const agents = customAgents(flags.projectAgents);
   for (const w of agents.warnings) warnOnce(w);
-  return { customAgents: agents.agents, maxAttempts: HARNESS_ATTEMPTS, projectAgents: flags.projectAgents };
+  return { customAgents: agents.agents, maxAttempts: HARNESS_ATTEMPTS, projectAgents: flags.projectAgents, noEnhance: flags.noEnhance === true };
 }
 function printStep(store, flags, extra = {}) {
   const idea = (store.readText("idea.md") ?? "").trim();
@@ -5365,7 +5393,7 @@ function printStep(store, flags, extra = {}) {
       run: store.dir,
       idea_file: store.path("idea.md"),
       instructions: "Write the person's idea, exactly as they gave it, to idea_file. Then run next_command.",
-      next_command: `${selfCommand()} next ${shellQuote(store.dir)}${flags.projectAgents ? " --project-agents" : ""}`
+      next_command: `${selfCommand()} next ${shellQuote(store.dir)}${flagSuffix(flags)}`
     });
     return EXIT.ok;
   }
@@ -5382,7 +5410,10 @@ function printStep(store, flags, extra = {}) {
   printJson({ ...stepJson(store, step, flags), ...extra });
   return step.kind === "failed" ? EXIT.failed : step.kind === "blocked" ? EXIT.blocked : EXIT.ok;
 }
-var CONTINUE_OPTIONS = { "runs-dir": { type: "string" }, "project-agents": { type: "boolean" } };
+var CONTINUE_OPTIONS = { "runs-dir": { type: "string" }, "project-agents": { type: "boolean" }, "no-enhance": { type: "boolean" } };
+function harnessFlags(values) {
+  return { projectAgents: projectAgentsFor(values), noEnhance: values["no-enhance"] === true };
+}
 async function cmdStart(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: RUN_OPTIONS });
   const idea = readIdea(positionals, values.file, false);
@@ -5391,12 +5422,12 @@ async function cmdStart(argv) {
   const agents = loadRunAgents(options);
   checkBoardFlags(options, agents);
   const store = createRun(idea, "harness", options, runsDirFrom(values["runs-dir"]), values.title);
-  return printStep(store, { projectAgents: options.projectAgents });
+  return printStep(store, { projectAgents: options.projectAgents, noEnhance: options.enhance === false });
 }
 async function cmdNext(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: CONTINUE_OPTIONS });
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 function parseAnswers(text, questions) {
   let raw;
@@ -5427,12 +5458,13 @@ function readAnswersFile(store, file) {
 }
 async function cmdAnswer(argv, hasResume = true) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { file: { type: "string", short: "f" }, skip: { type: "boolean" }, ...CONTINUE_OPTIONS } });
-  const flags = { projectAgents: projectAgentsFor(values) };
+  const flags = harnessFlags(values);
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   const meta = store.meta();
   if (store.exists(ANSWERS_FILE)) throw new UsageError("Answers are already recorded for this run. Start a new run to answer differently.");
   const first = store.readJson("enhance/initial/orchestrator.json");
-  const questions = first?.value.follow_up_questions ?? [];
+  const rawQuestions = first?.value && typeof first.value === "object" ? first.value.follow_up_questions : void 0;
+  const questions = Array.isArray(rawQuestions) ? rawQuestions.filter((q) => typeof q === "string" && q.trim() !== "").map((q) => q.trim()).slice(0, 3) : [];
   if (!questions.length) throw new UsageError("This run has no questions waiting for answers.");
   if (values.skip && values.file) throw new UsageError("Use --file or --skip, not both.");
   if (values.skip) {
@@ -5445,7 +5477,7 @@ async function cmdAnswer(argv, hasResume = true) {
   store.updateMeta({ status: "in_progress" });
   if (meta.mode === "harness" || !hasResume) return printStep(store, flags);
   err(`Recorded. Continue with:
-  ${selfCommand()} resume ${shellQuote(store.dir)}${flags.projectAgents ? " --project-agents" : ""}`);
+  ${selfCommand()} resume ${shellQuote(store.dir)}${flagSuffix(flags)}`);
   return EXIT.ok;
 }
 async function cmdRegenerateHarness(argv) {
@@ -5455,14 +5487,14 @@ async function cmdRegenerateHarness(argv) {
   if (!store.exists("review/verdict.json")) throw new UsageError("This run has not finished its review yet; use next instead.");
   resetSynthesis(store, regenerateOutcome(store, values.outcome));
   store.updateMeta({ status: "in_progress", error: null });
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 async function cmdRetry(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: CONTINUE_OPTIONS });
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   freshTries(store);
   store.updateMeta({ status: "in_progress", error: null });
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 var NEXT_ROUND_OPTIONS = {
   direction: { type: "string" },
@@ -5513,7 +5545,7 @@ function nextRoundInfo(round) {
 async function cmdContinueHarness(argv) {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: NEXT_ROUND_OPTIONS });
   const round = createNextRound(values, positionals[0], "harness", true);
-  return printStep(round.store, { projectAgents: round.options.projectAgents }, nextRoundInfo(round));
+  return printStep(round.store, { projectAgents: round.options.projectAgents, noEnhance: false }, nextRoundInfo(round));
 }
 
 // src/cli/commands-free.ts
@@ -5788,7 +5820,8 @@ Your own key (Anthropic):
       --project-agents                   Also load reviewers from ./.aidea-board/agents/
       --synthesis-effort low|medium|high|xhigh|max   Default medium (coding prompt only)
       --out FILE  --json  --quiet  --concurrency N  --runs-dir DIR
-  resume <run>                           Continue a stopped or failed run
+  resume <run> [--no-enhance]            Continue a stopped or failed run. Pass --no-enhance again
+                                         if the run was started that way
   regenerate <run> [--outcome ...]       Write the run's ending again from the same reviews, or its
                                          other ending: one call, the reviews are not paid for twice
   continue <run> [--direction N] [--note "..."] [run flags]
@@ -5803,7 +5836,8 @@ Inside a coding agent (Claude Code, Codex, Cursor, ...), no key needed:
   retry <run>                            Give the unfinished steps of a failed run fresh tries
 
 Commands that continue a run take --project-agents again if the run uses the
-project's reviewers; the run folder alone never turns them on.
+project's reviewers, and --no-enhance again if the run was started that way.
+The run folder alone never turns either flag on.
 
 Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit
@@ -5918,9 +5952,9 @@ reads no key: the agent answers each task file with its own model.
                                                 --outcome ideation ends in a report for the
                                                 person (directions, what to decide first)
                                                 instead of a coding prompt
-  next <run> [--project-agents]                 Read written answers; prints the next step
+  next <run> [--project-agents] [--no-enhance]  Read written answers; prints the next step
   answer <run> --file answers.json | --skip     Record the person's answers to the questions
-  retry <run>                                   Give the unfinished steps of a failed run fresh tries
+  retry <run> [--project-agents] [--no-enhance] Give the unfinished steps of a failed run fresh tries
   regenerate <run> [--outcome prompt|ideation]  Write the run's ending again from the same reviews,
                                                 or its other ending (one task, no new reviews)
   continue <run> [--direction N] [--note "..."] [--outcome ...] [--tier ...] [--title "..."]

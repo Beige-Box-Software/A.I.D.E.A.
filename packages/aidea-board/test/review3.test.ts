@@ -247,10 +247,10 @@ test("the finished prompt is masked before it is handed back, whatever a file in
     const client = new MockClient();
     assert.equal((await runToCompletion(store, ctx, { client, models, concurrency: 3 })).kind, "done");
     // A run folder is not trusted: a brief written into it by hand never went through the store's masking.
-    const file = store.path("synthesis/brief.json");
-    const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { value: { goal: string } };
+    const file = store.path("outputs/synthesis.txt");
+    const stored = JSON.parse(fs.readFileSync(file, "utf8")) as { goal: string };
     // (A short proxy key with hyphens: the brief's own filter drops the provider shapes before this point, and does not know this one.)
-    stored.value.goal = `Ship it. The proxy key is:\n${LITE}`;
+    stored.goal = `Ship it. The proxy key is:\n${LITE}`;
     fs.writeFileSync(file, JSON.stringify(stored));
     const again = advance(store, ctx);
     assert.equal(again.kind, "done");
@@ -306,7 +306,7 @@ test("a run named by its folder never depends on the default runs folder, linked
     assert.ok(run.startsWith(elsewhere));
     // The commands this tool prints name the run by its folder and carry no --runs-dir: they must work as printed.
     assert.ok(!String(start.json().next_command).includes("--runs-dir"));
-    for (const args of [["next", run], ["retry", run], ["runs", "show", run]]) {
+    for (const args of [["next", run, "--no-enhance"], ["retry", run, "--no-enhance"], ["runs", "show", run]]) {
       const r = cli("bin-skill", args, { cwd: proj, env });
       assert.equal(r.status, 0, `${args.join(" ")}: ${r.stderr}`);
       assert.ok(!/symbolic link/.test(r.stderr), args.join(" "));
@@ -369,7 +369,7 @@ test("a run started without the project's reviewers never prints a command that 
     fs.writeFileSync(String(start.json().idea_file), "A todo lists app with a checklist per list.");
     fs.renameSync(path.join(mine, "my-rev.md"), path.join(mine, "my-rev.md.bak"));
 
-    const failed = cli("bin-skill", ["next", run], { cwd: t.dir, env });
+    const failed = cli("bin-skill", ["next", run, "--no-enhance"], { cwd: t.dir, env });
     assert.equal(failed.status, 1);
     const f = failed.json();
     assert.equal(f.status, "failed");
@@ -380,7 +380,7 @@ test("a run started without the project's reviewers never prints a command that 
     assert.ok(!("retry_command" in f));
 
     fs.renameSync(path.join(mine, "my-rev.md.bak"), path.join(mine, "my-rev.md"));
-    const next = cli("bin-skill", ["next", run], { cwd: t.dir, env });
+    const next = cli("bin-skill", ["next", run, "--no-enhance"], { cwd: t.dir, env });
     assert.equal(next.status, 0, next.stderr);
     const ids = (next.json().tasks as Array<{ id: string }>).map((x) => x.id);
     assert.ok(ids.includes("reviewer-my-rev"));
@@ -426,13 +426,13 @@ test("a run started with the project's reviewers refuses to pick its board when 
     fs.writeFileSync(String(start.json().idea_file), "A todo lists app with a checklist per list.");
 
     // The printed command, run from another folder: the flag is there, the reviewers are not.
-    const elsewhere = cli("bin-skill", ["next", run, "--project-agents"], { cwd: path.join(proj, "src"), env });
+    const elsewhere = cli("bin-skill", ["next", run, "--project-agents", "--no-enhance"], { cwd: path.join(proj, "src"), env });
     assert.equal(elsewhere.status, 1);
     assert.match(String(elsewhere.json().reason), /proj-rev is not loaded from .aidea-board\/agents in the current folder now.*not the folder the run was started in/);
     assert.equal(elsewhere.json().retryable, false);
     assert.ok(!fs.existsSync(path.join(run, "board.json")), "no board was picked without it");
 
-    const home = cli("bin-skill", ["next", run, "--project-agents"], { cwd: proj, env });
+    const home = cli("bin-skill", ["next", run, "--project-agents", "--no-enhance"], { cwd: proj, env });
     assert.equal(home.status, 0, home.stderr);
     assert.ok((home.json().tasks as Array<{ id: string }>).some((x) => x.id === "reviewer-proj-rev"));
   } finally {

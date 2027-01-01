@@ -28,7 +28,8 @@ function drive(entry: "bin" | "bin-skill", first: Record<string, unknown>, opts:
     for (const task of step.tasks as Array<{ task_file: string; answer_file: string }>) {
       fs.writeFileSync(task.answer_file, mockAnswer(taskFromFile(fs.readFileSync(task.task_file, "utf8"))));
     }
-    step = cli(entry, ["next", step.run as string], opts).json();
+    const skip = JSON.parse(fs.readFileSync(path.join(step.run as string, "run.json"), "utf8")).options?.enhance === false;
+    step = cli(entry, ["next", step.run as string, ...(skip ? ["--no-enhance"] : [])], opts).json();
   }
   return step;
 }
@@ -179,6 +180,24 @@ test("the skill build: an ideation run ends without a prompt, and continue start
   }
 });
 
+test("an ideation run started with --no-enhance prints a continue command that continue accepts", () => {
+  const t = tempHome();
+  try {
+    const opts = { cwd: t.dir, env: t.env };
+    const start = cli("bin-skill", ["start", "--no-ask", "--no-enhance", "--outcome", "ideation", "--title", "todo app"], opts).json();
+    fs.writeFileSync(start.idea_file as string, IDEA);
+    const done = drive("bin-skill", cli("bin-skill", ["next", start.run as string, "--no-enhance"], opts).json(), opts);
+    assert.equal(done.status, "done");
+    assert.equal(done.outcome, "ideation");
+    assert.ok(!(done.continue_command as string).includes("--no-enhance"), String(done.continue_command));
+    const round = cli("bin-skill", ["continue", start.run as string], opts);
+    assert.equal(round.status, 0, round.stderr + round.stdout);
+    assert.equal(round.json().status, "tasks");
+  } finally {
+    t.cleanup();
+  }
+});
+
 test("continue refuses what it cannot start from, and leaves no run behind", () => {
   const t = tempHome();
   try {
@@ -192,7 +211,7 @@ test("continue refuses what it cannot start from, and leaves no run behind", () 
     assert.equal(early.status, 2);
     assert.match(early.stderr, /not finished/);
 
-    const done = drive("bin-skill", cli("bin-skill", ["next", start.run as string], opts).json(), opts);
+    const done = drive("bin-skill", cli("bin-skill", ["next", start.run as string, "--no-enhance"], opts).json(), opts);
     assert.equal(done.outcome, "prompt");
     // A run that ended in a coding prompt has no directions: it continues on the person's note only.
     assert.match(cli("bin-skill", ["continue", start.run as string], opts).stderr, /--note/);
@@ -218,7 +237,7 @@ test("continue reads a planted report only in its checked shape, and a direction
     const opts = { cwd: t.dir, env: t.env };
     const start = cli("bin-skill", ["start", "--no-ask", "--no-enhance", "--outcome", "ideation", "--title", "todo app"], opts).json();
     fs.writeFileSync(start.idea_file as string, IDEA);
-    drive("bin-skill", cli("bin-skill", ["next", start.run as string], opts).json(), opts);
+    drive("bin-skill", cli("bin-skill", ["next", start.run as string, "--no-enhance"], opts).json(), opts);
     assert.match(cli("bin-skill", ["continue", start.run as string, "--direction", "4"], opts).stderr, /no direction 4/);
 
     const file = path.join(start.run as string, "synthesis/ideation-result.json");
@@ -270,7 +289,7 @@ test("an unknown outcome is a usage error everywhere, and a run folder that name
     // Any other word is not an ending this build can write: refused, never guessed.
     meta.options.outcome = "memo";
     fs.writeFileSync(file, JSON.stringify(meta));
-    const refused = cli("bin-skill", ["next", start.run as string], opts);
+    const refused = cli("bin-skill", ["next", start.run as string, "--no-enhance"], opts);
     assert.equal(refused.status, 1);
     assert.equal(refused.json().status, "failed");
     assert.match(refused.json().reason as string, /run\.json this tool did not write/);

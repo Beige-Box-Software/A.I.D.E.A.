@@ -97,11 +97,13 @@ interface ApiFlags {
   concurrency?: string;
   /** From this command's flag or the user config, never from the run folder. */
   projectAgents: boolean;
+  /** This command's own --no-enhance. Never taken from the run folder. */
+  noEnhance: boolean;
   /** Already resolved (run resolves the key before it creates a run). */
   clientInfo?: ClientInfo;
 }
 
-function apiFlags(values: { out?: string; json?: boolean; quiet?: boolean; concurrency?: string; "synthesis-effort"?: string }, projectAgents: boolean): ApiFlags {
+function apiFlags(values: { out?: string; json?: boolean; quiet?: boolean; concurrency?: string; "synthesis-effort"?: string; "no-enhance"?: boolean }, projectAgents: boolean): ApiFlags {
   const effort = parseEffort(values["synthesis-effort"]);
   return {
     ...(values.out ? { out: values.out } : {}),
@@ -110,6 +112,7 @@ function apiFlags(values: { out?: string; json?: boolean; quiet?: boolean; concu
     ...(effort ? { effort } : {}),
     ...(values.concurrency ? { concurrency: values.concurrency } : {}),
     projectAgents,
+    noEnhance: values["no-enhance"] === true,
   };
 }
 
@@ -124,7 +127,7 @@ async function executeApi(store: RunStore, flags: ApiFlags): Promise<number> {
   const agents = customAgents(flags.projectAgents);
   for (const w of agents.warnings) warnOnce(w);
   const cli = selfCommand();
-  const runRef = shellQuote(store.dir) + (flags.projectAgents ? " --project-agents" : "");
+  const runRef = shellQuote(store.dir) + (flags.projectAgents ? " --project-agents" : "") + (flags.noEnhance ? " --no-enhance" : "");
 
   if (!flags.quiet) {
     err(`Run folder: ${store.dir}`);
@@ -133,7 +136,7 @@ async function executeApi(store: RunStore, flags: ApiFlags): Promise<number> {
     const last = ideation ? models.ideation : models.synthesis;
     err(`Calling the API with ${describe}. ${ideation ? "Ideation report" : "Coding prompt"}: ${last.model}, effort ${last.effort ?? "default"}.`);
   }
-  const ctx: PipelineContext = { customAgents: agents.agents, maxAttempts: API_ATTEMPTS, projectAgents: flags.projectAgents };
+  const ctx: PipelineContext = { customAgents: agents.agents, maxAttempts: API_ATTEMPTS, projectAgents: flags.projectAgents, noEnhance: flags.noEnhance };
   const ac = new AbortController();
   const onSigint = () => {
     err("\nStopping after the calls in flight are cancelled...");
@@ -273,7 +276,7 @@ export async function cmdRegenerate(argv: string[]): Promise<number> {
   if (!store.exists("review/verdict.json")) throw new UsageError("This run has not finished its review yet; use resume (or next) instead.");
   resetSynthesis(store, regenerateOutcome(store, values.outcome));
   store.updateMeta({ status: "in_progress", error: null });
-  if (meta.mode === "harness") return printStep(store, { projectAgents: flags.projectAgents });
+  if (meta.mode === "harness") return printStep(store, { projectAgents: flags.projectAgents, noEnhance: flags.noEnhance });
   return executeApi(store, flags);
 }
 
@@ -288,7 +291,7 @@ export async function cmdContinue(argv: string[]): Promise<number> {
   const parentMode = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"])).meta().mode;
   if (parentMode === "harness") {
     const round = createNextRound(values, positionals[0], "harness", true);
-    return printStep(round.store, { projectAgents: round.options.projectAgents }, nextRoundInfo(round));
+    return printStep(round.store, { projectAgents: round.options.projectAgents, noEnhance: false }, nextRoundInfo(round));
   }
   // Resolve the key before the run exists, as run does.
   const clientInfo = makeClient(loaded);

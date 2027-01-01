@@ -22,9 +22,9 @@ reads no key: the agent answers each task file with its own model.
                                                 --outcome ideation ends in a report for the
                                                 person (directions, what to decide first)
                                                 instead of a coding prompt
-  next <run> [--project-agents]                 Read written answers; prints the next step
+  next <run> [--project-agents] [--no-enhance]  Read written answers; prints the next step
   answer <run> --file answers.json | --skip     Record the person's answers to the questions
-  retry <run>                                   Give the unfinished steps of a failed run fresh tries
+  retry <run> [--project-agents] [--no-enhance] Give the unfinished steps of a failed run fresh tries
   regenerate <run> [--outcome prompt|ideation]  Write the run's ending again from the same reviews,
                                                 or its other ending (one task, no new reviews)
   continue <run> [--direction N] [--note "..."] [--outcome ...] [--tier ...] [--title "..."]

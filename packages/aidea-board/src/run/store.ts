@@ -341,6 +341,7 @@ export class RunStore {
     if (raw.mode !== "api" && raw.mode !== "harness") notOurs();
     if (raw.status !== "in_progress" && raw.status !== "needs_answers" && raw.status !== "done" && raw.status !== "failed") notOurs();
     const e = raw.error && typeof raw.error === "object" ? (raw.error as Record<string, unknown>) : null;
+    if (o.enhance !== true && o.enhance !== false) notOurs();
     const options: RunOptions = {
       enhance: o.enhance === true,
       ask: o.ask === true,

@@ -398,16 +398,16 @@ test("the skill carries --project-agents in the commands it prints, and refuses 
     const start = cli("bin-skill", ["start", "--no-ask", "--no-enhance", "--include", "data-engineer", "--project-agents"], { cwd: t.dir, env });
     assert.equal(start.status, 0, start.stderr);
     const s = start.json();
-    assert.match(String(s.next_command), /--project-agents$/);
+    assert.match(String(s.next_command), /--project-agents --no-enhance$/);
     fs.writeFileSync(String(s.idea_file), IDEA);
 
-    const without = cli("bin-skill", ["next", String(s.run)], { cwd: t.dir, env });
+    const without = cli("bin-skill", ["next", String(s.run), "--no-enhance"], { cwd: t.dir, env });
     assert.equal(without.status, 1);
     assert.equal(without.json().status, "failed");
     assert.match(String(without.json().reason), /--project-agents/);
     assert.ok(!("retry_command" in without.json()), "the flag is the person's to add: no command with it is printed because the run folder asks");
 
-    const withFlag = cli("bin-skill", ["next", String(s.run), "--project-agents"], { cwd: t.dir, env });
+    const withFlag = cli("bin-skill", ["next", String(s.run), "--project-agents", "--no-enhance"], { cwd: t.dir, env });
     assert.equal(withFlag.status, 0, withFlag.stderr);
     const tasks = withFlag.json().tasks as Array<{ id: string }>;
     assert.ok(tasks.some((x) => x.id === "reviewer-data-engineer"));
