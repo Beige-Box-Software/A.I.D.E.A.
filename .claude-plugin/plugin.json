@@ -1,12 +1,12 @@
 {
   "name": "aidea",
-  "displayName": "AIDEA",
+  "displayName": "A.Idea",
   "description": "A board of expert reviewers turns an idea, spec or change into one prompt a coding agent can execute. Runs inside your coding agent with no API key. Formerly agent-review.",
   "license": "MIT",
   "author": {
     "name": "papamills86-moon",
     "url": "https://github.com/papamills86-moon"
   },
-  "repository": "https://github.com/Beige-Box-Software/AIDEA",
-  "homepage": "https://github.com/Beige-Box-Software/AIDEA"
+  "repository": "https://github.com/Beige-Box-Software/A.Idea",
+  "homepage": "https://github.com/Beige-Box-Software/A.Idea"
 }

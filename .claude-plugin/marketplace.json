@@ -4,7 +4,7 @@
     "name": "papamills86-moon"
   },
   "metadata": {
-    "description": "AIDEA: a board of expert reviewers that turns an idea into one prompt a coding agent can execute."
+    "description": "A.Idea: a board of expert reviewers that turns an idea into one prompt a coding agent can execute."
   },
   "plugins": [
     {
