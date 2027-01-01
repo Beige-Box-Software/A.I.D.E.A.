@@ -91,7 +91,7 @@ test("a run in a folder and with an idea that contain 'sk-' is printed, found an
     for (const task of s.tasks as Array<{ task_file: string }>) assert.ok(fs.existsSync(task.task_file), task.task_file);
     assert.ok(String(s.next_command).includes(run), String(s.next_command));
 
-    const last = cli("bin-skill", ["next", "last"], { cwd: proj, env });
+    const last = cli("bin-skill", ["next", "last", "--no-enhance"], { cwd: proj, env });
     assert.equal(last.status, 0, last.stderr);
     assert.equal(last.json().run, run);
     assert.ok(cli("bin-skill", ["runs", "list"], { cwd: proj, env }).stdout.includes(path.basename(run)));
@@ -160,7 +160,7 @@ test("a failed step offers a retry only when a retry can help, with the flags th
     assert.ok(!("retry_command" in final));
     const plain = stepJson(store, { kind: "failed", reason: "x", retryable: true });
     assert.match(String(plain.retry_command), / retry \S+$/);
-    const flagged = stepJson(store, { kind: "failed", reason: "x", retryable: true }, { projectAgents: true });
+    const flagged = stepJson(store, { kind: "failed", reason: "x", retryable: true }, { projectAgents: true, noEnhance: false });
     assert.match(String(flagged.retry_command), / retry \S+ --project-agents$/);
 
     // Every reviewer declining is final: the stored reviews would be read again, so no retry is offered.

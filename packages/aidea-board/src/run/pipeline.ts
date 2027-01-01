@@ -86,6 +86,12 @@ export interface PipelineContext {
   maxAttempts: number;
   /** Whether this invocation loaded the project's reviewers (never taken from the run folder itself). */
   projectAgents?: boolean;
+  /**
+   * Whether this command was given --no-enhance. The run folder cannot skip the safety screen:
+   * a skip happens only when this is true and run.json also says the run started that way.
+   * Left unset by tests that call advance() directly, which then keep the stored choice.
+   */
+  noEnhance?: boolean;
 }
 
 /** What the CLI writes next to an answer: absent in harness mode. */
@@ -187,7 +193,26 @@ function resolve<T>(
 ): Resolved<T> {
   const done = store.readJson<Stored<T>>(artifact);
   // The note is read back from the run folder and ends up in the warnings: one short line.
-  if (done) return done.source === "placeholder" ? { value: done.value, note: oneLine(done.note, 300) || "a placeholder" } : { value: done.value };
+  if (done) {
+    if (done.source === "placeholder") return { value: done.value, note: oneLine(done.note, 300) || "a placeholder" };
+    // A finished step is the ingested answer, not a file to trust as it stands. Re-read the raw
+    // answer when it is still there. A planted safety-screen result with no answer behind it is
+    // not a finished screen: the screen runs again.
+    const rawDone = store.readText(outputPath(task.id));
+    if (rawDone !== null) {
+      const metaDone = store.readJson<OutputMeta>(`outputs/${task.id}.meta.json`);
+      const again = ingest(rawDone, metaDone?.stopReason ?? "");
+      if ("ok" in again) {
+        store.writeJson(artifact, { value: again.ok, source: "model" } satisfies Stored<T>);
+        return { value: again.ok };
+      }
+      store.remove(artifact);
+    } else if (task.id.endsWith("prompt_security")) {
+      store.remove(artifact);
+    } else {
+      return { value: done.value };
+    }
+  }
 
   const tries = attempts(store);
   const record: AttemptRecord = tries[task.id] ?? { count: 0, lastError: "" };
@@ -351,7 +376,11 @@ function resolveEnhancePass(
     return { step: { kind: "tasks", phase: "enhance", title: stage === "initial" ? "Refine the idea" : "Refine the idea with your answers", tasks: [orch.pending] } };
   }
   if ("fail" in orch) return { step: failedRetry(orch.fail) };
-  return { result: orch.value };
+  // The stored result is rebuilt through the same gate as a fresh answer, so a planted clean
+  // orchestrator cannot undo a screen that blocked.
+  const rebuilt = ingestEnhanceOrchestrator(JSON.stringify(orch.value), "", specialists);
+  if ("retry" in rebuilt) return { step: failedRetry(`The stored refinement could not be read (${rebuilt.retry}). Start a new run.`) };
+  return { result: rebuilt.ok };
 }
 
 function validClarifications(a: Answers | null): Clarification[] {
@@ -434,6 +463,12 @@ function advanceRun(store: RunStore, ctx: PipelineContext): Step {
   // run.json can ask for less than the command allows, never more: it cannot turn the project's reviewers on,
   // and nothing it says is put into a command this tool prints. But a run that was started with them must
   // not quietly pick its board without them.
+  // Skipping the refine step is the person's own --no-enhance on this command, never a value in run.json.
+  if (opts.enhance !== true && ctx.noEnhance === false) {
+    return failedFinal(
+      "This run says the refine step was skipped (--no-enhance), and this command did not pass --no-enhance. If you started it that way, run the same command again with --no-enhance added; otherwise start a new run.",
+    );
+  }
   if (!board && opts.projectAgents === true) {
     if (!ctx.projectAgents) {
       return failedFinal(

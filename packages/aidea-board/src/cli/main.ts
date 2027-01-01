@@ -33,7 +33,8 @@ Your own key (Anthropic):
       --project-agents                   Also load reviewers from ./.aidea-board/agents/
       --synthesis-effort low|medium|high|xhigh|max   Default medium (coding prompt only)
       --out FILE  --json  --quiet  --concurrency N  --runs-dir DIR
-  resume <run>                           Continue a stopped or failed run
+  resume <run> [--no-enhance]            Continue a stopped or failed run. Pass --no-enhance again
+                                         if the run was started that way
   regenerate <run> [--outcome ...]       Write the run's ending again from the same reviews, or its
                                          other ending: one call, the reviews are not paid for twice
   continue <run> [--direction N] [--note "..."] [run flags]
@@ -48,7 +49,8 @@ Inside a coding agent (Claude Code, Codex, Cursor, ...), no key needed:
   retry <run>                            Give the unfinished steps of a failed run fresh tries
 
 Commands that continue a run take --project-agents again if the run uses the
-project's reviewers; the run folder alone never turns them on.
+project's reviewers, and --no-enhance again if the run was started that way.
+The run folder alone never turns either flag on.
 
 Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit

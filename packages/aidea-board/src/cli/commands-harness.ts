@@ -153,6 +153,12 @@ export function regenerateOutcome(store: RunStore, flag: unknown): Outcome {
 export interface HarnessFlags {
   /** Carried into every printed command, so the run keeps the reviewers it started with. */
   projectAgents: boolean;
+  /** This command's own --no-enhance. Never taken from the run folder. */
+  noEnhance?: boolean;
+}
+
+function flagSuffix(flags: HarnessFlags): string {
+  return `${flags.projectAgents ? " --project-agents" : ""}${flags.noEnhance ? " --no-enhance" : ""}`;
 }
 
 /** Where the harness writes the person's answers. Inside the run, so it gets the run's link check. */
@@ -172,10 +178,10 @@ export function freshTries(store: RunStore): void {
   }
 }
 
-export function stepJson(store: RunStore, step: Step, flags: HarnessFlags = { projectAgents: false }): Record<string, unknown> {
+export function stepJson(store: RunStore, step: Step, flags: HarnessFlags = { projectAgents: false, noEnhance: false }): Record<string, unknown> {
   const cli = selfCommand();
   const run = store.dir;
-  const pa = flags.projectAgents ? " --project-agents" : "";
+  const pa = flagSuffix(flags);
   const next = `${cli} next ${shellQuote(run)}${pa}`;
   switch (step.kind) {
     case "tasks":
@@ -241,7 +247,7 @@ export function stepJson(store: RunStore, step: Step, flags: HarnessFlags = { pr
 function harnessContext(flags: HarnessFlags): PipelineContext {
   const agents = customAgents(flags.projectAgents);
   for (const w of agents.warnings) warnOnce(w);
-  return { customAgents: agents.agents, maxAttempts: HARNESS_ATTEMPTS, projectAgents: flags.projectAgents };
+  return { customAgents: agents.agents, maxAttempts: HARNESS_ATTEMPTS, projectAgents: flags.projectAgents, noEnhance: flags.noEnhance === true };
 }
 
 /**
@@ -257,7 +263,7 @@ export function printStep(store: RunStore, flags: HarnessFlags, extra: Record<st
       run: store.dir,
       idea_file: store.path("idea.md"),
       instructions: "Write the person's idea, exactly as they gave it, to idea_file. Then run next_command.",
-      next_command: `${selfCommand()} next ${shellQuote(store.dir)}${flags.projectAgents ? " --project-agents" : ""}`,
+      next_command: `${selfCommand()} next ${shellQuote(store.dir)}${flagSuffix(flags)}`,
     });
     return EXIT.ok;
   }
@@ -276,7 +282,11 @@ export function printStep(store: RunStore, flags: HarnessFlags, extra: Record<st
 }
 
 /** Options for commands that continue an existing run. */
-export const CONTINUE_OPTIONS = { "runs-dir": { type: "string" }, "project-agents": { type: "boolean" } } as const;
+export const CONTINUE_OPTIONS = { "runs-dir": { type: "string" }, "project-agents": { type: "boolean" }, "no-enhance": { type: "boolean" } } as const;
+
+function harnessFlags(values: Record<string, unknown>): HarnessFlags {
+  return { projectAgents: projectAgentsFor(values), noEnhance: values["no-enhance"] === true };
+}
 
 export async function cmdStart(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: RUN_OPTIONS });
@@ -286,13 +296,13 @@ export async function cmdStart(argv: string[]): Promise<number> {
   const agents = loadRunAgents(options);
   checkBoardFlags(options, agents);
   const store = createRun(idea, "harness", options, runsDirFrom(values["runs-dir"]), values.title);
-  return printStep(store, { projectAgents: options.projectAgents });
+  return printStep(store, { projectAgents: options.projectAgents, noEnhance: options.enhance === false });
 }
 
 export async function cmdNext(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: CONTINUE_OPTIONS });
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 
 function parseAnswers(text: string, questions: string[]): Clarification[] {
@@ -329,12 +339,13 @@ function readAnswersFile(store: RunStore, file: string): string {
 
 export async function cmdAnswer(argv: string[], hasResume = true): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { file: { type: "string", short: "f" }, skip: { type: "boolean" }, ...CONTINUE_OPTIONS } });
-  const flags: HarnessFlags = { projectAgents: projectAgentsFor(values) };
+  const flags: HarnessFlags = harnessFlags(values);
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   const meta = store.meta();
   if (store.exists(ANSWERS_FILE)) throw new UsageError("Answers are already recorded for this run. Start a new run to answer differently.");
-  const first = store.readJson<{ value: EnhanceResult }>("enhance/initial/orchestrator.json");
-  const questions = first?.value.follow_up_questions ?? [];
+  const first = store.readJson<{ value?: { follow_up_questions?: unknown } }>("enhance/initial/orchestrator.json");
+  const rawQuestions = first?.value && typeof first.value === "object" ? first.value.follow_up_questions : undefined;
+  const questions = Array.isArray(rawQuestions) ? rawQuestions.filter((q): q is string => typeof q === "string" && q.trim() !== "").map((q) => q.trim()).slice(0, 3) : [];
   if (!questions.length) throw new UsageError("This run has no questions waiting for answers.");
   if (values.skip && values.file) throw new UsageError("Use --file or --skip, not both.");
   if (values.skip) {
@@ -347,7 +358,7 @@ export async function cmdAnswer(argv: string[], hasResume = true): Promise<numbe
   store.updateMeta({ status: "in_progress" });
   // A build without "resume" (the skill) must not print it: it prints the next step instead.
   if (meta.mode === "harness" || !hasResume) return printStep(store, flags);
-  err(`Recorded. Continue with:\n  ${selfCommand()} resume ${shellQuote(store.dir)}${flags.projectAgents ? " --project-agents" : ""}`);
+  err(`Recorded. Continue with:\n  ${selfCommand()} resume ${shellQuote(store.dir)}${flagSuffix(flags)}`);
   return EXIT.ok;
 }
 
@@ -359,7 +370,7 @@ export async function cmdRegenerateHarness(argv: string[]): Promise<number> {
   if (!store.exists("review/verdict.json")) throw new UsageError("This run has not finished its review yet; use next instead.");
   resetSynthesis(store, regenerateOutcome(store, values.outcome));
   store.updateMeta({ status: "in_progress", error: null });
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 
 /** Gives every unfinished step a fresh set of tries and prints the next step. */
@@ -368,7 +379,7 @@ export async function cmdRetry(argv: string[]): Promise<number> {
   const store = resolveRun(positionals[0], () => runsDirFrom(values["runs-dir"]));
   freshTries(store);
   store.updateMeta({ status: "in_progress", error: null });
-  return printStep(store, { projectAgents: projectAgentsFor(values) });
+  return printStep(store, harnessFlags(values));
 }
 
 // ─── Another round ──────────────────────────────────────────────────────
@@ -448,5 +459,5 @@ export function nextRoundInfo(round: { store: RunStore; parent: RunStore }): Rec
 export async function cmdContinueHarness(argv: string[]): Promise<number> {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: NEXT_ROUND_OPTIONS });
   const round = createNextRound(values, positionals[0], "harness", true);
-  return printStep(round.store, { projectAgents: round.options.projectAgents }, nextRoundInfo(round));
+  return printStep(round.store, { projectAgents: round.options.projectAgents, noEnhance: false }, nextRoundInfo(round));
 }
