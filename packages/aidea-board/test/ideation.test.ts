@@ -180,6 +180,24 @@ test("the skill build: an ideation run ends without a prompt, and continue start
   }
 });
 
+test("an ideation run started with --no-enhance prints a continue command that continue accepts", () => {
+  const t = tempHome();
+  try {
+    const opts = { cwd: t.dir, env: t.env };
+    const start = cli("bin-skill", ["start", "--no-ask", "--no-enhance", "--outcome", "ideation", "--title", "todo app"], opts).json();
+    fs.writeFileSync(start.idea_file as string, IDEA);
+    const done = drive("bin-skill", cli("bin-skill", ["next", start.run as string, "--no-enhance"], opts).json(), opts);
+    assert.equal(done.status, "done");
+    assert.equal(done.outcome, "ideation");
+    assert.ok(!(done.continue_command as string).includes("--no-enhance"), String(done.continue_command));
+    const round = cli("bin-skill", ["continue", start.run as string], opts);
+    assert.equal(round.status, 0, round.stderr + round.stdout);
+    assert.equal(round.json().status, "tasks");
+  } finally {
+    t.cleanup();
+  }
+});
+
 test("continue refuses what it cannot start from, and leaves no run behind", () => {
   const t = tempHome();
   try {

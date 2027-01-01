@@ -544,7 +544,7 @@ test("a planted run.json cannot skip the safety screen", () => {
     assert.equal(j.retryable, false);
     assert.match(String(j.reason), /--no-enhance/);
     assert.ok(!("retry_command" in j), "the flag is the person's to add: no command with it is printed because the run folder asks");
-    assert.ok(!JSON.stringify(j.tasks ?? []).includes("reviewer-"), "the board is not picked from a skipped screen");
+    assert.ok(!JSON.stringify(j).includes("reviewer-"), "the board is not picked from a skipped screen");
   } finally {
     t.cleanup();
   }

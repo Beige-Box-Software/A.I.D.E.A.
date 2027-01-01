@@ -5372,7 +5372,8 @@ function stepJson(store, step, flags = { projectAgents: false, noEnhance: false 
           review_tier: runTier(store).tier,
           output_file: step.reportFile,
           warnings: step.warnings,
-          continue_command: `${cli} continue ${shellQuote(run)}${pa}`,
+          // continue has no --no-enhance: the next round always goes through the safety screen.
+          continue_command: `${cli} continue ${shellQuote(run)}${flags.projectAgents ? " --project-agents" : ""}`,
           continue_usage: `Only when the person asks for another round. As printed, it starts from the report's own 'Run this next' request; add --direction <number> for one of the report's directions, --note "<their words>" for what they want changed, and --outcome ideation to end in another report instead of a coding prompt.`
         };
       }
