@@ -2,7 +2,7 @@
 // client and no reader for the user's config file: the coding agent running
 // the skill supplies the model, so this script never reads an API key and
 // makes no network connections.
-import { cmdContinueHarness, cmdRegenerateHarness } from "./commands-harness.ts";
+import { cmdContinueHarness, cmdRegenerateHarness, startHarnessIdea } from "./commands-harness.ts";
 import { dispatch, report } from "./main.ts";
 import { VERSION } from "./version.ts";
 
@@ -34,17 +34,28 @@ reads no key: the agent answers each task file with its own model.
   board "<idea>" [--tier ...]                   Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
+  schedule --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
+                                                Save an ideation idea for this workspace; calls no
+                                                model. Prints the command that starts it (--json:
+                                                status "scheduled", id, dir, start_command)
+  schedule list [--runs-dir DIR] [--json]       Saved ideation schedules, in this workspace or in
+                                                that runs folder
+  schedule start <id> [start flags]             Start that saved idea as an ideation run; prints JSON
+                                                (<id> from schedule list, or "last"; the flags of
+                                                start without --file). Refused with exit 2 while
+                                                the run it last started is unfinished
   doctor
 
 <run> is a run folder, its id, or "last". Runs live in ./.aidea-board/runs/,
 in a folder named by the date and --title (two to four words for the idea).
-start, next, answer, retry, regenerate and continue print one JSON object, also when
-they exit 1 (failed) or 4 (blocked); the commands in it carry the flags the
-run needs, and a failed step has retry_command only when a retry can help.
-board, agents, runs and doctor print plain text.
+start, next, answer, retry, regenerate, continue and schedule start print one JSON
+object, also when they exit 1 (failed) or 4 (blocked); the commands in it carry
+the flags the run needs, and a failed step has retry_command only when a retry
+can help. board, agents, runs, schedule, schedule list and doctor print plain text
+(schedule and schedule list print JSON when given --json).
 `;
 
-dispatch(process.argv.slice(2), { help: SKILL_HELP, regenerate: cmdRegenerateHarness, continue: cmdContinueHarness }).then(
+dispatch(process.argv.slice(2), { help: SKILL_HELP, regenerate: cmdRegenerateHarness, continue: cmdContinueHarness, scheduleStart: startHarnessIdea }).then(
   (code) => {
     process.exitCode = code;
   },

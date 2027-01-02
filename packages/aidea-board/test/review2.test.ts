@@ -550,7 +550,7 @@ test("the skill build's hints and help name only what that build has", () => {
     const full = cli("bin", ["agents", "list"], { cwd: t.dir, env });
     assert.match(full.stdout, /agents generate/);
     assert.match(full.stdout, /set projectAgents in your config/);
-    assert.match(cli("bin-skill", ["--help"], { cwd: t.dir, env }).stdout, /board, agents, runs and doctor print plain text/);
+    assert.match(cli("bin-skill", ["--help"], { cwd: t.dir, env }).stdout, /board, agents, runs, schedule, schedule list and doctor print plain text/);
     assert.match(cli("bin", ["--help"], { cwd: t.dir, env }).stdout, /for a run started with run it records the\s+answers and tells you to resume/);
   } finally {
     t.cleanup();

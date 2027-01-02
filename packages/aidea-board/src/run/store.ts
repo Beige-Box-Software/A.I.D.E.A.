@@ -438,15 +438,18 @@ const FILE_LAG_MS = 60 * 1000;
  * ahead of that can never make it "last", today or later.
  */
 export function latestRun(runsDir: string, now: Date = new Date()): RunMeta | undefined {
-  return listRuns(runsDir).find((m) => {
-    const made = Date.parse(m.created_at);
-    if (made > now.getTime() + TIME_SLACK_MS) return false;
-    try {
-      return made <= fs.lstatSync(path.join(runsDir, m.id, "run.json")).mtimeMs + FILE_LAG_MS;
-    } catch {
-      return false;
-    }
-  });
+  return listRuns(runsDir).find((m) => madeHere(m.created_at, path.join(runsDir, m.id, "run.json"), now));
+}
+
+/** Whether a stored date can be this folder's own: not in the future, and not later than the file that holds it. Schedules use it too. */
+export function madeHere(createdAt: string, file: string, now: Date = new Date()): boolean {
+  const made = Date.parse(createdAt);
+  if (made > now.getTime() + TIME_SLACK_MS) return false;
+  try {
+    return made <= fs.lstatSync(file).mtimeMs + FILE_LAG_MS;
+  } catch {
+    return false;
+  }
 }
 
 export function listRuns(runsDir: string): RunMeta[] {

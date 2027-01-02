@@ -8,7 +8,7 @@ import { resolveModelTable } from "../core/models.ts";
 import type { Effort, ModelRole, ModelRoleConfig } from "../providers/types.ts";
 import { loadCustomAgents, type CustomReviewer } from "../storage/agents-store.ts";
 import type { LoadedConfig, RoleOverride } from "../storage/config.ts";
-import { defaultRunsDir, envSetting } from "../storage/paths.ts";
+import { defaultRunsDir, defaultSchedulesDir, envSetting } from "../storage/paths.ts";
 import { refuseLinksBelow } from "../run/store.ts";
 import { UsageError } from "./util.ts";
 
@@ -79,6 +79,23 @@ export function runsDirFrom(flag: string | undefined): string {
   }
   // The default sits inside the project, and a cloned project can carry links: never follow one there.
   const dir = defaultRunsDir();
+  refuseLinksBelow(process.cwd(), dir);
+  return dir;
+}
+
+export function schedulesDirFrom(runsDirFlag: string | undefined): string {
+  if (runsDirFlag ?? envSetting("RUNS_DIR")) {
+    // A named runs folder keeps its schedules inside it: the folder it sits in is not the person's choice and may hold
+    // a "schedules" of its own. The path holds the runs folder, so it is shielded with it. The person did not name
+    // this one segment either, and a cloned project can carry it as a link.
+    const named = path.resolve(runsDirFrom(runsDirFlag));
+    const dir = path.join(named, "schedules");
+    refuseLinksBelow(named, dir);
+    return dir;
+  }
+  // The default sits in the project's .aidea-board/ folder, behind the same link check as runs. Saving and listing do
+  // not use the runs folder, so it is not looked at here: a link there is refused by the command that starts a run.
+  const dir = defaultSchedulesDir();
   refuseLinksBelow(process.cwd(), dir);
   return dir;
 }
