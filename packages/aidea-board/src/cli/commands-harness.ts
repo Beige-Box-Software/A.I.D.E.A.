@@ -296,12 +296,12 @@ export async function cmdStart(argv: string[]): Promise<number> {
 }
 
 /** Starts a harness run from an idea already in hand, such as one read from a schedule folder. */
-export async function startHarnessIdea(idea: string, values: Record<string, unknown>): Promise<number> {
+export async function startHarnessIdea(idea: string, values: Record<string, unknown>, claim: (create: () => RunStore) => RunStore = (create) => create()): Promise<number> {
   const loaded = loadUserConfig();
   const options = runOptions(values, true, loaded.config.projectAgents === true);
   const agents = loadRunAgents(options);
   checkBoardFlags(options, agents);
-  const store = createRun(idea, "harness", options, runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined), typeof values.title === "string" ? values.title : undefined);
+  const store = claim(() => createRun(idea, "harness", options, runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined), typeof values.title === "string" ? values.title : undefined));
   return printStep(store, { projectAgents: options.projectAgents, noEnhance: options.enhance === false });
 }
 

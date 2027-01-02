@@ -4239,15 +4239,16 @@ function claimRunFolder(root, wanted) {
 var TIME_SLACK_MS = 5e3;
 var FILE_LAG_MS = 60 * 1e3;
 function latestRun(runsDir, now = /* @__PURE__ */ new Date()) {
-  return listRuns(runsDir).find((m) => {
-    const made = Date.parse(m.created_at);
-    if (made > now.getTime() + TIME_SLACK_MS) return false;
-    try {
-      return made <= fs.lstatSync(path.join(runsDir, m.id, "run.json")).mtimeMs + FILE_LAG_MS;
-    } catch {
-      return false;
-    }
-  });
+  return listRuns(runsDir).find((m) => madeHere(m.created_at, path.join(runsDir, m.id, "run.json"), now));
+}
+function madeHere(createdAt, file, now = /* @__PURE__ */ new Date()) {
+  const made = Date.parse(createdAt);
+  if (made > now.getTime() + TIME_SLACK_MS) return false;
+  try {
+    return made <= fs.lstatSync(file).mtimeMs + FILE_LAG_MS;
+  } catch {
+    return false;
+  }
 }
 function listRuns(runsDir) {
   let names;
@@ -4832,7 +4833,7 @@ function defaultRunsDir(cwd = process.cwd()) {
   return inProject(cwd, "runs");
 }
 function defaultSchedulesDir(cwd = process.cwd()) {
-  return path2.join(path2.dirname(defaultRunsDir(cwd)), "schedules");
+  return path2.join(cwd, PROJECT_DIR_NAME, "schedules");
 }
 
 // src/storage/agents-store.ts
@@ -5206,7 +5207,12 @@ function runsDirFrom(flag) {
 }
 function schedulesDirFrom(runsDirFlag) {
   const runs = runsDirFrom(runsDirFlag);
-  if (runsDirFlag ?? envSetting("RUNS_DIR")) return path5.join(path5.dirname(path5.resolve(runs)), "schedules");
+  if (runsDirFlag ?? envSetting("RUNS_DIR")) {
+    const named = path5.resolve(runs);
+    const dir2 = path5.join(named, "schedules");
+    refuseLinksBelow(named, dir2);
+    return dir2;
+  }
   const dir = defaultSchedulesDir();
   refuseLinksBelow(process.cwd(), dir);
   return dir;
@@ -5429,12 +5435,12 @@ async function cmdStart(argv) {
   const idea = readIdea(positionals, values.file, false);
   return startHarnessIdea(idea, values);
 }
-async function startHarnessIdea(idea, values) {
+async function startHarnessIdea(idea, values, claim = (create) => create()) {
   const loaded = loadUserConfig();
   const options = runOptions(values, true, loaded.config.projectAgents === true);
   const agents = loadRunAgents(options);
   checkBoardFlags(options, agents);
-  const store = createRun(idea, "harness", options, runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : void 0), typeof values.title === "string" ? values.title : void 0);
+  const store = claim(() => createRun(idea, "harness", options, runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : void 0), typeof values.title === "string" ? values.title : void 0));
   return printStep(store, { projectAgents: options.projectAgents, noEnhance: options.enhance === false });
 }
 async function cmdNext(argv) {
@@ -5823,6 +5829,7 @@ var MAX_SCHEDULES = 50;
 var ISO_RE2 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 var IGNORE_ALL2 = "# AIDEA: a schedule holds an idea to run later. Delete this file to commit it.\n*\n";
 var MAX_SAME_NAME2 = 500;
+var LOCK_FILE = "starting.lock";
 function writeIgnoreFile2(file) {
   try {
     fs7.writeFileSync(file, IGNORE_ALL2, { encoding: "utf8", flag: "wx" });
@@ -5869,19 +5876,41 @@ var ScheduleStore = class _ScheduleStore {
       id: raw.id,
       created_at: raw.created_at,
       title: typeof raw.title === "string" ? oneLine(raw.title, 40) : "",
-      // A planted tier is ignored: standard is the default, and a tier never turns the safety screen off.
-      tier: isTierChoice(raw.tier) ? raw.tier : "standard",
-      include: idList(raw.include),
-      exclude: idList(raw.exclude),
-      ...typeof raw.last_run === "string" && RUN_ID_RE.test(raw.last_run) ? { last_run: raw.last_run } : {}
+      // Joined into a path and printed: only an id that key masking leaves alone, as every id this tool makes is.
+      ...typeof raw.last_run === "string" && RUN_ID_RE.test(raw.last_run) && isRedactionSafe(raw.last_run) ? { last_run: raw.last_run } : {}
     };
     return { record, idea };
   }
   writeRecord(record) {
     this.files.writeJson("schedule.json", record);
   }
+  /**
+   * Makes this schedule's next run and records it, as one step that one command at a time is in: `create` can
+   * look at the schedule and refuse, and no second start gets between that look and the record. The lock file is
+   * written before the run exists, so a folder that cannot be written is refused with no run made.
+   * shortcut: a command killed inside this step leaves the lock file, and the refusal says to delete it; add stale-lock handling if that comes up.
+   */
+  startRun(create) {
+    const lock = this.files.path(LOCK_FILE);
+    try {
+      fs7.writeFileSync(lock, "", { flag: "wx" });
+    } catch (err2) {
+      if (err2.code === "EEXIST") {
+        throw new RunError(`Another command is starting schedule ${path8.basename(this.dir)} right now. If none is, delete ${lock} and start it again.`);
+      }
+      throw new RunError(`The schedule folder ${this.dir} cannot be written (${err2.message}), so the run could not be recorded in it. No run was made.`);
+    }
+    try {
+      const run = create();
+      this.writeRecord({ ...this.read().record, last_run: path8.basename(run.dir) });
+      return run;
+    } finally {
+      fs7.rmSync(lock, { force: true });
+    }
+  }
   static create(schedulesDir2, idea, init) {
     const root = path8.resolve(schedulesDir2);
+    if (listSchedules(root).length >= MAX_SCHEDULES) throw new RunError(`${root} already holds ${MAX_SCHEDULES} schedules. Delete one of its folders before saving another.`);
     fs7.mkdirSync(root, { recursive: true });
     writeIgnoreFile2(path8.join(root, ".gitignore"));
     const id = claimFolder(root, newRunId(idea, /* @__PURE__ */ new Date(), init.title ?? ""));
@@ -5891,10 +5920,7 @@ var ScheduleStore = class _ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: (/* @__PURE__ */ new Date()).toISOString(),
-      title: init.title?.trim() ?? "",
-      tier: init.tier,
-      include: init.include.filter((x) => AGENT_ID.test(x)),
-      exclude: init.exclude.filter((x) => AGENT_ID.test(x))
+      title: init.title?.trim() ?? ""
     };
     store.writeRecord(record);
     store.files.writeText("idea.md", idea.trim() + "\n");
@@ -5919,60 +5945,62 @@ function listSchedules(schedulesDir2) {
   }
   return out2.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.id.localeCompare(a.id));
 }
+function realPath(p) {
+  try {
+    return fs7.realpathSync(p);
+  } catch {
+    return path8.resolve(p);
+  }
+}
 function resolveSchedule(ref, schedulesDir2) {
-  if (!ref) throw new RunError("Name the schedule: its folder, its id, or last.");
+  if (!ref) throw new RunError("Name the schedule: its id (schedule list), or last.");
   if (ref === "last" || ref === "latest") {
-    const latest = listSchedules(schedulesDir2)[0];
-    if (!latest) throw new RunError(`No schedules in ${schedulesDir2}`);
+    const all = listSchedules(schedulesDir2);
+    const latest = all.find((s) => madeHere(s.created_at, path8.join(schedulesDir2, s.id, "schedule.json")));
+    if (!latest) {
+      throw new RunError(all.length ? `None of the ${all.length} schedule(s) in ${schedulesDir2} can be "last": each is dated in the future or later than its own file (a copied or cloned schedule folder). Name the schedule by its id (schedule list).` : `No schedules in ${schedulesDir2}`);
+    }
     return new ScheduleStore(path8.join(schedulesDir2, latest.id));
   }
   const direct = path8.resolve(ref);
-  if (fs7.existsSync(path8.join(direct, "schedule.json"))) return new ScheduleStore(direct);
-  if (!ref.includes("/") && !ref.includes("\\") && fs7.existsSync(path8.join(schedulesDir2, ref, "schedule.json"))) {
-    return new ScheduleStore(path8.join(schedulesDir2, ref));
+  const id = realPath(path8.dirname(direct)) === realPath(schedulesDir2) ? path8.basename(direct) : ref;
+  if (!id.includes("/") && !id.includes("\\") && fs7.existsSync(path8.join(schedulesDir2, id, "schedule.json"))) {
+    return new ScheduleStore(path8.join(schedulesDir2, id));
   }
-  const matches = listSchedules(schedulesDir2).filter((s) => s.id.startsWith(ref));
+  const matches = listSchedules(schedulesDir2).filter((s) => s.id.startsWith(id));
   if (matches.length === 1 && matches[0]) return new ScheduleStore(path8.join(schedulesDir2, matches[0].id));
-  if (matches.length > 1) throw new RunError(`"${ref}" matches ${matches.length} schedules; give more of the id.`);
-  throw new RunError(`No schedule found at ${direct} or in ${schedulesDir2}`);
-}
-function rememberRun(store, runId) {
-  const { record } = store.read();
-  store.writeRecord({ ...record, last_run: runId });
+  if (matches.length > 1) throw new RunError(`"${id}" matches ${matches.length} schedules; give more of the id.`);
+  throw new RunError(`No schedule "${oneLine(ref, 200)}" in ${schedulesDir2}. A schedule is started where it was saved: from its own workspace, or with the --runs-dir it was saved with.`);
 }
 
 // src/cli/commands-schedule.ts
 var SAVE_OPTIONS = {
   file: { type: "string", short: "f" },
   title: { type: "string" },
-  include: { type: "string", multiple: true },
-  exclude: { type: "string", multiple: true },
-  tier: { type: "string" },
   "runs-dir": { type: "string" },
   json: { type: "boolean" }
 };
+var { file: _file, ...START_OPTIONS } = RUN_OPTIONS;
 function schedulesDir(flag) {
   return schedulesDirFrom(typeof flag === "string" ? flag : void 0);
 }
 function saveSchedule(argv) {
   const { values, positionals } = parseArgs3({ args: argv, allowPositionals: true, options: SAVE_OPTIONS });
+  if (positionals[0] === "list" || positionals[0] === "start") throw new UsageError(`Write "schedule ${positionals[0]}" first, and its flags after it.`);
+  if (!values.file && positionals.length > 1) {
+    throw new UsageError(`Unknown schedule command "${oneLine(positionals[0], 40)}". Use list or start, or give the idea as one quoted argument or with --file.`);
+  }
   const idea = readIdea(positionals, values.file);
-  if (idea.length > MAX_PROMPT_CHARS) throw new UsageError(`The idea is ${idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}.`);
-  const loaded = loadUserConfig();
-  const options = runOptions({ ...values, outcome: "ideation" }, true, false);
-  options.projectAgents = false;
-  options.enhance = true;
-  checkBoardFlags({ ...options, projectAgents: loaded.config.projectAgents === true }, loadRunAgents({ ...options, projectAgents: false }));
-  const dir = schedulesDir(values["runs-dir"]);
-  if (listSchedules(dir).length >= MAX_SCHEDULES) throw new UsageError(`This workspace already holds ${MAX_SCHEDULES} schedules. Start or delete one before saving another.`);
-  const store = ScheduleStore.create(dir, idea, { title: values.title, tier: parseTier(values.tier), include: csv(values.include), exclude: csv(values.exclude) });
+  const store = ScheduleStore.create(schedulesDir(values["runs-dir"]), idea, { title: values.title });
   const { record } = store.read();
+  const named = values["runs-dir"] ?? envSetting("RUNS_DIR");
+  const startCommand = `${selfCommand()} schedule start ${shellQuote(record.id)}${named ? ` --runs-dir ${shellQuote(path9.resolve(named))}` : ""}`;
   if (values.json) {
-    printJson({ status: "scheduled", id: record.id, dir: store.dir, start_command: `${selfCommand()} schedule start ${shellQuote(record.id)}` });
+    printJson({ status: "scheduled", id: record.id, dir: store.dir, start_command: startCommand });
   } else {
     out(`Scheduled ${record.id}`);
     out(`Start it later with:
-  ${selfCommand()} schedule start ${shellQuote(record.id)}`);
+  ${startCommand}`);
   }
   return EXIT.ok;
 }
@@ -5981,11 +6009,11 @@ function listSaved(argv) {
   const dir = schedulesDir(values["runs-dir"]);
   const schedules = listSchedules(dir);
   if (values.json) {
-    printJson(schedules.map((s) => ({ id: s.id, created_at: s.created_at, title: s.title, tier: s.tier, last_run: s.last_run ?? null, dir: `${dir}/${s.id}` })));
+    printJson(schedules.map((s) => ({ id: s.id, created_at: s.created_at, title: s.title, last_run: s.last_run ?? null, dir: `${dir}/${s.id}` })));
     return EXIT.ok;
   }
   if (!schedules.length) out(`No schedules in ${dir}`);
-  for (const s of schedules) out(`${s.created_at.slice(0, 16).replace("T", " ")}  ${s.tier.padEnd(8)} ${s.id}${s.last_run ? `  last ${s.last_run}` : ""}`);
+  for (const s of schedules) out(`${s.created_at.slice(0, 16).replace("T", " ")}  ${s.id}${s.last_run ? `  last ${s.last_run}` : ""}`);
   return EXIT.ok;
 }
 function runStillGoing(runsDir, runId) {
@@ -5996,47 +6024,44 @@ function runStillGoing(runsDir, runId) {
     return false;
   }
 }
-async function startSaved(argv, start) {
-  const { values, positionals } = parseArgs3({
-    args: argv,
-    allowPositionals: true,
-    options: { ...RUN_OPTIONS, json: { type: "boolean" }, quiet: { type: "boolean", short: "q" }, out: { type: "string", short: "o" }, "synthesis-effort": { type: "string" }, concurrency: { type: "string" } }
-  });
+async function startSaved(argv, start, editionOptions) {
+  const { values, positionals } = parseArgs3({ args: argv, allowPositionals: true, options: { ...editionOptions, ...START_OPTIONS } });
+  if (positionals.length > 1) throw new UsageError(`schedule start takes one schedule; "${oneLine(positionals[1], 40)}" is one word too many.`);
   parseOutcome(values.outcome);
   if (values.outcome && values.outcome !== "ideation") throw new UsageError("A scheduled run ends in an ideation report. Leave --outcome off, or pass --outcome ideation.");
   const dir = schedulesDir(values["runs-dir"]);
-  let loaded;
+  let store;
   try {
-    loaded = resolveSchedule(positionals[0], dir).read();
+    store = resolveSchedule(positionals[0], dir);
   } catch (e) {
-    throw new UsageError(e instanceof Error ? e.message : String(e));
+    if (e instanceof RunError) throw new UsageError(e.message);
+    throw e;
+  }
+  const loaded = store.read();
+  if (loaded.idea.length > MAX_PROMPT_CHARS) {
+    throw new RunError(`The idea saved in schedule ${loaded.record.id} is ${loaded.idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}. Save a shorter idea.`);
   }
   const runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : void 0);
-  if (loaded.record.last_run && runStillGoing(runsDir, loaded.record.last_run)) {
-    throw new UsageError(`Schedule ${loaded.record.id} still has run ${loaded.record.last_run} going. Finish or wait for that run before starting it again.`);
-  }
-  const startValues = {
-    ...values,
-    outcome: "ideation",
-    title: typeof values.title === "string" ? values.title : loaded.record.title || void 0,
-    tier: values.tier ?? loaded.record.tier,
-    include: values.include ?? (loaded.record.include.length ? [loaded.record.include.join(",")] : void 0),
-    exclude: values.exclude ?? (loaded.record.exclude.length ? [loaded.record.exclude.join(",")] : void 0)
+  const refuseWhileGoing = (lastRun) => {
+    if (lastRun && runStillGoing(runsDir, lastRun)) {
+      throw new UsageError(`Schedule ${loaded.record.id} still has run ${lastRun} going. Finish that run (next or resume), or delete its folder, before starting the schedule again.`);
+    }
   };
-  const before = new Set(listRuns(runsDir).map((r) => r.id));
-  const code = await start(loaded.idea, startValues);
-  try {
-    const created = listRuns(runsDir).find((r) => !before.has(r.id));
-    if (created) rememberRun(resolveSchedule(loaded.record.id, dir), created.id);
-  } catch (e) {
-    if (!(e instanceof RunError)) throw e;
-  }
-  return code;
+  refuseWhileGoing(loaded.record.last_run);
+  const startValues = { ...values, outcome: "ideation", title: typeof values.title === "string" ? values.title : loaded.record.title || void 0 };
+  return start(
+    loaded.idea,
+    startValues,
+    (create) => store.startRun(() => {
+      refuseWhileGoing(store.read().record.last_run);
+      return create();
+    })
+  );
 }
-async function cmdSchedule(argv, start) {
+async function cmdSchedule(argv, start, startOptions = {}) {
   const [sub, ...rest] = argv;
   if (sub === "list") return listSaved(rest);
-  if (sub === "start") return startSaved(rest, start);
+  if (sub === "start") return startSaved(rest, start, startOptions);
   if (sub === void 0) throw new UsageError('Save an idea with: schedule "<idea>", or list saved ones with: schedule list');
   return saveSchedule(argv);
 }
@@ -6050,9 +6075,17 @@ acceptance criteria and the open questions. Everything stays on your machine:
 your key is read locally and sent only to the model provider.
 
 Your own key (Anthropic):
-  schedule "<idea>" | --file idea.md     Save an ideation idea for this workspace; calls no model
-  schedule list                          Saved ideation schedules
+  schedule "<idea>" | --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
+                                         Save an ideation idea for this workspace; calls no model.
+                                         Prints the command that starts it (--json: status
+                                         "scheduled", id, dir, start_command)
+  schedule list [--runs-dir DIR] [--json]
+                                         Saved ideation schedules, in this workspace or in that
+                                         runs folder
   schedule start <id> [run flags]        Start that saved idea as an ideation run, on demand
+                                         (<id> from schedule list, or "last"; the flags of run
+                                         without --file). Refused while the run it last started
+                                         is unfinished
   run "<idea>" | --file idea.md | -      Review an idea and write the prompt (prints it)
       --title "a few words"              Name the run folder (default: from the idea's own words)
       --outcome prompt|ideation          What the run ends in: a coding-agent prompt (default), or an
@@ -6089,7 +6122,7 @@ Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
-  schedule "<idea>" | list | start <id>
+  schedule "<idea>" | list
   config init | show | path
   doctor [--offline]                     Check Node, config, key and API access
 
@@ -6098,9 +6131,10 @@ Paid, one small call:
 
 <run> is a run folder, its id, or "last" (the newest run). Runs live in
 ./.aidea-board/runs/. Continue only runs you created: a run's files go into
-the prompt.
-Exit codes: 0 done, 1 failed, 2 bad usage, 3 waiting for answers (run, resume),
-4 blocked. start, next, retry and schedule start (and continue on a run a coding agent made) print JSON and exit 0 whenever it names a
+the prompt. Start only schedules you saved: a schedule's text is the idea its
+run reviews.
+Exit codes: 0 done, 1 failed, 2 bad usage, 3 waiting for answers (run, resume,
+schedule start), 4 blocked. start, next and retry (and continue on a run a coding agent made) print JSON and exit 0 whenever it names a
 next step, 1 when the run failed, 4 when it is blocked. answer does the same
 for a run started with start; for a run started with run it records the
 answers and tells you to resume.
@@ -6159,7 +6193,7 @@ async function dispatch(argv, ed) {
     case "runs":
       return cmdRuns(rest);
     case "schedule":
-      return cmdSchedule(rest, ed.scheduleStart);
+      return !ed.run && rest[0] === "start" ? step(() => cmdSchedule(rest, ed.scheduleStart, ed.scheduleStartOptions)) : cmdSchedule(rest, ed.scheduleStart, ed.scheduleStartOptions);
     case "config":
       if (!ed.config) throw new UsageError("The skill build does not use a config file. The full CLI (npm package aidea-board) does.");
       return ed.config(rest);
@@ -6213,9 +6247,16 @@ reads no key: the agent answers each task file with its own model.
   board "<idea>" [--tier ...]                   Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
-  schedule "<idea>" | --file idea.md     Save an ideation idea for this workspace; calls no model
-  schedule list                          Saved ideation schedules
-  schedule start <id>                    Start that saved idea as an ideation run; prints JSON
+  schedule --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
+                                                Save an ideation idea for this workspace; calls no
+                                                model. Prints the command that starts it (--json:
+                                                status "scheduled", id, dir, start_command)
+  schedule list [--runs-dir DIR] [--json]       Saved ideation schedules, in this workspace or in
+                                                that runs folder
+  schedule start <id> [start flags]             Start that saved idea as an ideation run; prints JSON
+                                                (<id> from schedule list, or "last"; the flags of
+                                                start without --file). Refused with exit 2 while
+                                                the run it last started is unfinished
   doctor
 
 <run> is a run folder, its id, or "last". Runs live in ./.aidea-board/runs/,
@@ -6223,7 +6264,8 @@ in a folder named by the date and --title (two to four words for the idea).
 start, next, answer, retry, regenerate, continue and schedule start print one JSON
 object, also when they exit 1 (failed) or 4 (blocked); the commands in it carry
 the flags the run needs, and a failed step has retry_command only when a retry
-can help. board, agents, runs, schedule, schedule list and doctor print plain text.
+can help. board, agents, runs, schedule, schedule list and doctor print plain text
+(schedule and schedule list print JSON when given --json).
 `;
 dispatch(process.argv.slice(2), { help: SKILL_HELP, regenerate: cmdRegenerateHarness, continue: cmdContinueHarness, scheduleStart: startHarnessIdea }).then(
   (code) => {

@@ -3,25 +3,32 @@
 // safety screen stays on unless this start command itself has --no-enhance.
 
 import path from "node:path";
-import { parseArgs } from "node:util";
+import { parseArgs, type ParseArgsConfig } from "node:util";
 import { MAX_PROMPT_CHARS } from "../core/board-limits.ts";
-import { listSchedules, MAX_SCHEDULES, rememberRun, resolveSchedule, ScheduleStore } from "../run/schedule.ts";
-import { listRuns, RunError, RunStore } from "../run/store.ts";
-import { checkBoardFlags, loadRunAgents, parseOutcome, RUN_OPTIONS, runOptions } from "./commands-harness.ts";
-import { loadUserConfig, parseTier, runsDirFrom, schedulesDirFrom } from "./context.ts";
-import { csv, EXIT, out, printJson, readIdea, selfCommand, shellQuote, UsageError } from "./util.ts";
+import { listSchedules, resolveSchedule, ScheduleStore } from "../run/schedule.ts";
+import { oneLine, RunError, RunStore } from "../run/store.ts";
+import { envSetting } from "../storage/paths.ts";
+import { parseOutcome, RUN_OPTIONS } from "./commands-harness.ts";
+import { runsDirFrom, schedulesDirFrom } from "./context.ts";
+import { EXIT, out, printJson, readIdea, selfCommand, shellQuote, UsageError } from "./util.ts";
 
+// No tier and no reviewer flags: the person chooses those on the command that starts the run, and a value
+// stored in the schedule folder could be anyone's.
 const SAVE_OPTIONS = {
   file: { type: "string", short: "f" },
   title: { type: "string" },
-  include: { type: "string", multiple: true },
-  exclude: { type: "string", multiple: true },
-  tier: { type: "string" },
   "runs-dir": { type: "string" },
   json: { type: "boolean" },
 } as const;
 
-export type ScheduleStarter = (idea: string, values: Record<string, unknown>) => Promise<number>;
+// The flags of start and run, without --file: the idea is the saved one.
+const { file: _file, ...START_OPTIONS } = RUN_OPTIONS;
+
+/** The flags an edition's own start command has beyond START_OPTIONS: the full CLI's output flags, none in the skill. */
+export type StartOptions = NonNullable<ParseArgsConfig["options"]>;
+
+/** Starts a run from the saved idea. It makes the run's folder through `claim`, which may refuse, and which records the run in the schedule before any step of the run. */
+export type ScheduleStarter = (idea: string, values: Record<string, unknown>, claim: (create: () => RunStore) => RunStore) => Promise<number>;
 
 function schedulesDir(flag: unknown): string {
   return schedulesDirFrom(typeof flag === "string" ? flag : undefined);
@@ -29,23 +36,24 @@ function schedulesDir(flag: unknown): string {
 
 function saveSchedule(argv: string[]): number {
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: SAVE_OPTIONS });
+  // A subcommand written after a flag (schedule --json list) is not an idea to save.
+  if (positionals[0] === "list" || positionals[0] === "start") throw new UsageError(`Write "schedule ${positionals[0]}" first, and its flags after it.`);
+  // The idea is one quoted argument, so a second word means a mistyped command (schedule show <id>), not an idea to save.
+  if (!values.file && positionals.length > 1) {
+    throw new UsageError(`Unknown schedule command "${oneLine(positionals[0], 40)}". Use list or start, or give the idea as one quoted argument or with --file.`);
+  }
   const idea = readIdea(positionals, values.file);
-  if (idea.length > MAX_PROMPT_CHARS) throw new UsageError(`The idea is ${idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}.`);
-  const loaded = loadUserConfig();
-  const options = runOptions({ ...values, outcome: "ideation" }, true, false);
-  // Saving never loads project reviewers and never skips the screen: those flags belong on start, from the person.
-  options.projectAgents = false;
-  options.enhance = true;
-  checkBoardFlags({ ...options, projectAgents: loaded.config.projectAgents === true }, loadRunAgents({ ...options, projectAgents: false }));
-  const dir = schedulesDir(values["runs-dir"]);
-  if (listSchedules(dir).length >= MAX_SCHEDULES) throw new UsageError(`This workspace already holds ${MAX_SCHEDULES} schedules. Start or delete one before saving another.`);
-  const store = ScheduleStore.create(dir, idea, { title: values.title, tier: parseTier(values.tier), include: csv(values.include), exclude: csv(values.exclude) });
+  const store = ScheduleStore.create(schedulesDir(values["runs-dir"]), idea, { title: values.title });
   const { record } = store.read();
+  // The schedule sits with the runs folder this command was given, by the flag or the variable, so the printed command
+  // names that folder too, in full: it then works in a shell without the variable and from another folder.
+  const named = values["runs-dir"] ?? envSetting("RUNS_DIR");
+  const startCommand = `${selfCommand()} schedule start ${shellQuote(record.id)}${named ? ` --runs-dir ${shellQuote(path.resolve(named))}` : ""}`;
   if (values.json) {
-    printJson({ status: "scheduled", id: record.id, dir: store.dir, start_command: `${selfCommand()} schedule start ${shellQuote(record.id)}` });
+    printJson({ status: "scheduled", id: record.id, dir: store.dir, start_command: startCommand });
   } else {
     out(`Scheduled ${record.id}`);
-    out(`Start it later with:\n  ${selfCommand()} schedule start ${shellQuote(record.id)}`);
+    out(`Start it later with:\n  ${startCommand}`);
   }
   return EXIT.ok;
 }
@@ -55,11 +63,11 @@ function listSaved(argv: string[]): number {
   const dir = schedulesDir(values["runs-dir"]);
   const schedules = listSchedules(dir);
   if (values.json) {
-    printJson(schedules.map((s) => ({ id: s.id, created_at: s.created_at, title: s.title, tier: s.tier, last_run: s.last_run ?? null, dir: `${dir}/${s.id}` })));
+    printJson(schedules.map((s) => ({ id: s.id, created_at: s.created_at, title: s.title, last_run: s.last_run ?? null, dir: `${dir}/${s.id}` })));
     return EXIT.ok;
   }
   if (!schedules.length) out(`No schedules in ${dir}`);
-  for (const s of schedules) out(`${s.created_at.slice(0, 16).replace("T", " ")}  ${s.tier.padEnd(8)} ${s.id}${s.last_run ? `  last ${s.last_run}` : ""}`);
+  for (const s of schedules) out(`${s.created_at.slice(0, 16).replace("T", " ")}  ${s.id}${s.last_run ? `  last ${s.last_run}` : ""}`);
   return EXIT.ok;
 }
 
@@ -72,50 +80,51 @@ function runStillGoing(runsDir: string, runId: string): boolean {
   }
 }
 
-async function startSaved(argv: string[], start: ScheduleStarter): Promise<number> {
-  const { values, positionals } = parseArgs({
-    args: argv,
-    allowPositionals: true,
-    options: { ...RUN_OPTIONS, json: { type: "boolean" }, quiet: { type: "boolean", short: "q" }, out: { type: "string", short: "o" }, "synthesis-effort": { type: "string" }, concurrency: { type: "string" } },
-  });
+async function startSaved(argv: string[], start: ScheduleStarter, editionOptions: StartOptions): Promise<number> {
+  const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: { ...editionOptions, ...START_OPTIONS } });
+  if (positionals.length > 1) throw new UsageError(`schedule start takes one schedule; "${oneLine(positionals[1], 40)}" is one word too many.`);
   parseOutcome(values.outcome);
   if (values.outcome && values.outcome !== "ideation") throw new UsageError("A scheduled run ends in an ideation report. Leave --outcome off, or pass --outcome ideation.");
   const dir = schedulesDir(values["runs-dir"]);
-  let loaded;
+  let store;
   try {
-    loaded = resolveSchedule(positionals[0], dir).read();
+    store = resolveSchedule(positionals[0], dir);
   } catch (e) {
-    throw new UsageError(e instanceof Error ? e.message : String(e));
+    // No schedule by that name is a mistyped command, as it is for a run. A schedule folder that is refused (a link, another build's file) is not.
+    if (e instanceof RunError) throw new UsageError(e.message);
+    throw e;
+  }
+  const loaded = store.read();
+  // The file may have been edited since it was saved: the limit that run and start put on an idea holds here too, before a run exists.
+  if (loaded.idea.length > MAX_PROMPT_CHARS) {
+    throw new RunError(`The idea saved in schedule ${loaded.record.id} is ${loaded.idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}. Save a shorter idea.`);
   }
   const runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined);
-  if (loaded.record.last_run && runStillGoing(runsDir, loaded.record.last_run)) {
-    throw new UsageError(`Schedule ${loaded.record.id} still has run ${loaded.record.last_run} going. Finish or wait for that run before starting it again.`);
-  }
-  // Flags on this command win. A stored value never turns on --no-enhance or --project-agents.
-  const startValues: Record<string, unknown> = {
-    ...values,
-    outcome: "ideation",
-    title: typeof values.title === "string" ? values.title : loaded.record.title || undefined,
-    tier: values.tier ?? loaded.record.tier,
-    include: values.include ?? (loaded.record.include.length ? [loaded.record.include.join(",")] : undefined),
-    exclude: values.exclude ?? (loaded.record.exclude.length ? [loaded.record.exclude.join(",")] : undefined),
+  const refuseWhileGoing = (lastRun: string | undefined): void => {
+    if (lastRun && runStillGoing(runsDir, lastRun)) {
+      throw new UsageError(`Schedule ${loaded.record.id} still has run ${lastRun} going. Finish that run (next or resume), or delete its folder, before starting the schedule again.`);
+    }
   };
-  const before = new Set(listRuns(runsDir).map((r) => r.id));
-  const code = await start(loaded.idea, startValues);
-  try {
-    const created = listRuns(runsDir).find((r) => !before.has(r.id));
-    if (created) rememberRun(resolveSchedule(loaded.record.id, dir), created.id);
-  } catch (e) {
-    if (!(e instanceof RunError)) throw e;
-  }
-  return code;
+  // Refused here before the starter does anything, such as running a key command, and again when the run is made.
+  refuseWhileGoing(loaded.record.last_run);
+  // The folder supplies the idea and a title for the run's folder, nothing else: --no-enhance, --project-agents, the tier
+  // and the reviewers are this command's own flags, as they are for start.
+  const startValues: Record<string, unknown> = { ...values, outcome: "ideation", title: typeof values.title === "string" ? values.title : loaded.record.title || undefined };
+  // The run is made and recorded inside the schedule's own step, which one command at a time is in. Another start may
+  // have made its run since the check above, so the record is read again there: two starts never both go on.
+  return start(loaded.idea, startValues, (create) =>
+    store.startRun(() => {
+      refuseWhileGoing(store.read().record.last_run);
+      return create();
+    }),
+  );
 }
 
-export async function cmdSchedule(argv: string[], start: ScheduleStarter): Promise<number> {
+export async function cmdSchedule(argv: string[], start: ScheduleStarter, startOptions: StartOptions = {}): Promise<number> {
   const [sub, ...rest] = argv;
   if (sub === "list") return listSaved(rest);
-  if (sub === "start") return startSaved(rest, start);
+  if (sub === "start") return startSaved(rest, start, startOptions);
   if (sub === undefined) throw new UsageError('Save an idea with: schedule "<idea>", or list saved ones with: schedule list');
-  // `schedule start` and `schedule list` are the subcommands; anything else is the idea to save, including a first word that is not a flag.
+  // `schedule start` and `schedule list` are the subcommands; anything else is the idea to save, as one argument.
   return saveSchedule(argv);
 }

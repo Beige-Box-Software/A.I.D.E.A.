@@ -26,7 +26,7 @@ import { VERSION } from "./version.ts";
 
 const API_ATTEMPTS = 2;
 
-const API_OPTIONS = {
+export const API_OPTIONS = {
   out: { type: "string", short: "o" },
   json: { type: "boolean" },
   "synthesis-effort": { type: "string" },
@@ -242,7 +242,7 @@ export async function cmdRun(argv: string[]): Promise<number> {
 }
 
 /** Starts a paid run from an idea already in hand, such as one read from a schedule folder. */
-export async function startApiIdea(idea: string, values: Record<string, unknown>): Promise<number> {
+export async function startApiIdea(idea: string, values: Record<string, unknown>, claim: (create: () => RunStore) => RunStore = (create) => create()): Promise<number> {
   const loaded = loadUserConfig();
   const options = runOptions(values, interactive(), loaded.config.projectAgents === true);
   const flags = apiFlags(values as { out?: string; json?: boolean; quiet?: boolean; concurrency?: string; "synthesis-effort"?: string; "no-enhance"?: boolean }, options.projectAgents);
@@ -250,7 +250,8 @@ export async function startApiIdea(idea: string, values: Record<string, unknown>
   checkBoardFlags(options, loadRunAgents(options));
   // Resolve the key before the run exists: a missing key command or a malformed key leaves nothing behind.
   const clientInfo = makeClient(loaded);
-  const store = RunStore.create(runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined), idea, { mode: "api", options, toolVersion: VERSION, title: typeof values.title === "string" ? values.title : undefined });
+  // A schedule makes its run through `claim`, which records it before the first call, not after the last: the schedule then knows its run while that run is still going.
+  const store = claim(() => RunStore.create(runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined), idea, { mode: "api", options, toolVersion: VERSION, title: typeof values.title === "string" ? values.title : undefined }));
   return executeApi(store, { ...flags, clientInfo });
 }
 

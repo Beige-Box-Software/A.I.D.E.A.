@@ -67,7 +67,10 @@ export function defaultRunsDir(cwd: string = process.cwd()): string {
   return inProject(cwd, "runs");
 }
 
-/** Saved ideation requests, next to the runs folder this project already uses. */
+/**
+ * Saved ideation requests. Always under the new name: no schedule was ever saved under the old one, and a
+ * folder that follows the runs folder would change place, and hide the person's schedules, when old runs appear.
+ */
 export function defaultSchedulesDir(cwd: string = process.cwd()): string {
-  return path.join(path.dirname(defaultRunsDir(cwd)), "schedules");
+  return path.join(cwd, PROJECT_DIR_NAME, "schedules");
 }
