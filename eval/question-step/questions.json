@@ -1,0 +1,698 @@
+{
+ "q1": {
+  "old": {
+   "questions": [
+    "How should the message reach the customer, and how should they answer it: text message, email or something else? Does your software send any messages today?",
+    "If a customer does not answer, what should happen and after how long: a reminder, a phone call, or the bike comes off the stand?",
+    "If a mechanic finds several faults, may the customer accept some and refuse others? And after a no, do you still do the work the bike was booked in for?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "If a customer has not answered two days after the message went out, we take that as a no: we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done. On a reminder or ringing them before then I have no strong view, so use your judgement.",
+    "The customer must be able to say yes to some and no to others, because most people will take the brake pads and turn down the new wheel, and if it were all or nothing they would turn down the lot. A no means we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done."
+   ]
+  },
+  "new": {
+   "questions": [
+    "Should the message about what the mechanic found go to the customer as a text message, an email, or both?",
+    "While a job is waiting on the customer's answer, should the mechanic carry on with the work that was booked in, or should all work on that bike stop?",
+    "When the mechanic finds several separate things wrong with one bike, should the customer say yes or no to each one, or give one answer for the lot?",
+    "If the customer has not answered the message, what should happen: an automatic reminder, a flag telling you to ring them, or nothing?",
+    "Once what was found and the cost are entered on the job, should the message go to the customer straight away, or should someone at the shop check it first?",
+    "Is a yes by message enough for the mechanic to go ahead whatever the extra work costs, or should a bigger amount need something more from the customer first?",
+    "Should the mechanic be able to add a photo of the fault to the message?",
+    "Should the message tell the customer when the bike will now be ready if they say yes?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "As the request says, when the mechanic finds more wrong with the bike than we booked it in for, I want the job to stop while the customer gets the message and says yes or no.",
+    "To each item separately: when a mechanic finds several things on one bike, the customer must be able to say yes to some and no to others. Most people will take the brake pads and turn down the new wheel, and if it were all or nothing they would turn down the lot.",
+    "If a customer has not answered two days after the message went out, we take that as a no: we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done. On a reminder or ringing them before then I have no strong view, so use your judgement.",
+    "Mechanics write down what they found and which parts it needs, but they do not set prices or contact customers. Nothing goes to the customer until whoever is on the front desk has checked the price and sent it.",
+    "What I can tell you about amounts is that if the extra work on a job adds up to less than £20, we just do it and add it to the bill without asking, and every customer agrees to that when they book the bike in. On bigger amounts I have no strong view, so use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "How should the message reach the customer, and how should they answer it? For example: a text with a link that opens a page showing what was found and the price, with Yes and No buttons; an email; or a text they simply reply to. If the software already sends your customers texts or emails today (such as a 'your bike is ready' message), please say which.",
+    "If the mechanic finds several things, can the customer say yes to some and no to others, or is it one yes or no for the whole lot? And when the answer is no, should the job go back to the mechanic to finish only the work that was booked in?",
+    "What should happen when a customer does not answer? For example, a reminder message after a few hours, and the job marked for someone to ring them after a day. Please give the timings you would want, or say if nothing should happen automatically."
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "The customer must be able to say yes to some and no to others, because most people will take the brake pads and turn down the new wheel, and if it were all or nothing they would turn down the lot. A no means we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done.",
+    "If a customer has not answered two days after the message went out, we take that as a no: we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done. On a reminder or ringing them before then I have no strong view, so use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How should the message reach the customer: text message, email, or both? (If the software cannot send texts today, choosing text means signing up for a paid texting service.)",
+    "How should the customer answer: by tapping Yes or No on a page the message links to, or by replying to the message itself?",
+    "When the mechanic finds several things wrong, does the customer say yes or no to the whole lot at one price, or to each item separately with its own price?",
+    "Can a mechanic send the message to the customer directly, or must someone else (for example the front desk or a manager) check the findings and the price before it goes?",
+    "If the customer does not answer, what should the software do, and after how many hours: send a reminder, flag the job so staff ring them, both, or nothing?",
+    "If the customer says no, what should happen to the job: go back to the mechanic to finish only the work that was booked, or wait for a member of staff to decide?",
+    "Where do you want to see the jobs that are waiting on a customer: marked on the job list or board you already use, or on a separate list of their own?",
+    "When a customer answers, how should the shop find out: is it enough that the job changes on that screen, or should someone get an alert (and if so, who)?"
+   ],
+   "answers": [
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "To each item separately: when a mechanic finds several things on one bike, the customer must be able to say yes to some and no to others. Most people will take the brake pads and turn down the new wheel, and if it were all or nothing they would turn down the lot.",
+    "Mechanics write down what they found and which parts it needs, but they do not set prices or contact customers. Nothing goes to the customer until whoever is on the front desk has checked the price and sent it.",
+    "If a customer has not answered two days after the message went out, we take that as a no: we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done. On a reminder or ringing them before then I have no strong view, so use your judgement.",
+    "A no means we finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q2": {
+  "old": {
+   "questions": [
+    "If a tool is reserved for Saturday, should lending it out on Wednesday be refused, allowed only with a due date before Saturday, or just flagged so that the volunteer decides?",
+    "If the member does not collect a reserved tool, how long should it be held, and what should happen to the reservation after that?",
+    "What limits do you want on reservations: how far ahead a member can reserve, how many tools one member can have reserved at once, and how long the loan that follows a reservation can be?"
+   ],
+   "answers": [
+    "A tool that is reserved for a later day can still be lent out before then, but it must be due back the last time we are open before the reserved day. We would rather it was out being used than sitting on the shelf waiting.",
+    "A reserved tool is kept back only for the first hour we are open that day. After that anyone at the desk can borrow it, and the reservation counts as a no-show.",
+    "A member can have only one reservation waiting at a time, otherwise the same few people would book the popular tools every weekend. On how far ahead a member can reserve and how long the loan that follows can be, I have no strong view on that, use your judgement."
+   ]
+  },
+  "new": {
+   "questions": [
+    "A walk-in asks on Wednesday for the tile cutter, it is reserved for Saturday, and the loan would not be back by then: should the desk be stopped from lending it, or only warned and left to decide?",
+    "A member reserves the tile cutter for Saturday: is Saturday only the day they collect it, with the usual loan period running from then, or does the member also choose the day they bring it back?",
+    "The tile cutter is out on loan and due back on Thursday: may another member reserve it for Saturday, or can only tools that are on the shelf now be reserved?",
+    "When a member reserves a tool from the catalogue, is the reservation confirmed straight away, or must a volunteer approve it first?",
+    "A member reserves the tile cutter for Saturday and does not turn up: when should it become available to other members again?",
+    "When a member picks a day in the catalogue, how far ahead may that day be, for example up to two weeks or any future date?",
+    "A member can no longer use their Saturday reservation: may they cancel it themselves on the website, or must they contact the desk?",
+    "After a member reserves a tool, should they be sent an email confirming it, or is seeing the reservation on the website enough?"
+   ],
+   "answers": [
+    "A tool that is reserved for a later day can still be lent out before then, but it must be due back the last time we are open before the reserved day. We would rather it was out being used than sitting on the shelf waiting.",
+    "I have no strong view on that, use your judgement.",
+    "If the tool is still out when we close on the last opening before the reserved day, the reservation is not cancelled: the member is told that evening so they do not make the trip, and they are first in line for it the next time we are open. On whether a tool that is out right now can be reserved at all, I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "A reserved tool is kept back only for the first hour we are open that day. After that anyone at the desk can borrow it, and the reservation counts as a no-show.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "I am assuming a reservation means the member collects the tool on the day they chose and then keeps it for your normal loan period. Is that right? And when a tool is reserved for Saturday and somebody else asks for it at the desk on Wednesday, what should the desk screen do: refuse the loan, allow it only if the tool is due back before Saturday, or show a warning and leave the decision to the volunteer?",
+    "What limits do you want on reservations? For example: how far ahead a member may reserve, how many tools one member may have reserved at the same time, whether a member may cancel on the website, and what happens when the member does not turn up (is the tool free for anyone again at the end of that day, or held longer)?",
+    "Sometimes a reserved tool will not be there after all, because the previous borrower is late or the tool is broken. What should happen then: should the member be told before they drive over, and how do you reach members today (email from the website, text message, a phone call from a volunteer, or nothing yet)? Should a member also get a confirmation when they reserve?"
+   ],
+   "answers": [
+    "On whether the usual loan period runs from the reserved day, I have no strong view on that, use your judgement. On the Wednesday loan, a tool that is reserved for a later day can still be lent out before then, but it must be due back the last time we are open before the reserved day, because we would rather it was out being used than sitting on the shelf waiting.",
+    "Only the tools we mark as in demand can be reserved, around forty of them, a member can have only one reservation waiting at a time, and a reserved tool is kept back only for the first hour we are open that day, after which anyone at the desk can borrow it and the reservation counts as a no-show. On how far ahead a member may reserve and on cancelling on the website, I have no strong view on that, use your judgement.",
+    "If the tool is still out when we close on the last opening before the reserved day, the reservation is not cancelled: the member is told that evening so they do not make the trip, and they are first in line for it the next time we are open. Today people ring me or message our Facebook page to ask whether a tool is in, and I look it up on my phone; on a confirmation, I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "A tool is reserved for Saturday and another member asks to borrow it on the Wednesday before. What should the desk screen do: refuse the loan, allow it only with a return date before the Saturday, or show a warning and leave the choice to the volunteer?",
+    "Does a reservation fix only the day the member collects the tool, with your usual loan period running from that day, or should the member also pick the day they will bring it back?",
+    "When a member does not turn up for a reserved tool, when should the reservation lapse so that someone else can take the tool: at closing time that day, at a set hour, or only when a volunteer releases it by hand?",
+    "How far ahead should a member be able to reserve a tool (for example up to two weeks, a month, or no limit)?",
+    "How many reservations may one member hold at the same time (for example one, three, or no limit)?",
+    "Should the website email the member about a reservation (a confirmation, and a warning when the tool will not be there after all because it came back late or broke), or is it enough for now that the reservation shows on the website and the desk phones when something goes wrong?",
+    "Should volunteers at the desk be able to make and cancel a reservation for a member who phones or asks in person, or do only members reserve, on the website?",
+    "On which days can a tool be collected? Please give your opening days, and say how you want closed days such as holidays handled, so that members cannot reserve for a day nobody is at the desk."
+   ],
+   "answers": [
+    "A tool that is reserved for a later day can still be lent out before then, but it must be due back the last time we are open before the reserved day. We would rather it was out being used than sitting on the shelf waiting.",
+    "I have no strong view on that, use your judgement.",
+    "A reserved tool is kept back only for the first hour we are open that day. After that anyone at the desk can borrow it, and the reservation counts as a no-show.",
+    "I have no strong view on that, use your judgement.",
+    "A member can have only one reservation waiting at a time. Otherwise the same few people would book the popular tools every weekend.",
+    "If the tool is still out when we close on the last opening before the reserved day, the reservation is not cancelled: the member is told that evening so they do not make the trip, and they are first in line for it the next time we are open. On whether that goes by email, and on a confirmation, I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "We open on Wednesday from 5 to 8 in the evening and on Saturday from 9 to 1. On closed days such as holidays, I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q3": {
+  "old": {
+   "questions": [
+    "Which missed classes earn a make-up: every absence, or only ones you were told about beforehand or that had a good reason, and do classes you cancel yourself count?",
+    "When a child is owed nothing, or the class chosen for the make-up is full, should the system stop the booking or only warn you and let you decide?",
+    "Do make-ups run out, for example at the end of term or after some weeks, and is there a limit on how many a child can hold?"
+   ],
+   "answers": [
+    "A child only earns a make-up if the parent tells us before the class starts; if they just do not turn up, they get nothing. When we cancel a class ourselves nobody gets a make-up for it, we take the price of that class off each family's invoice for the next term.",
+    "Most of our classes are full, so a make-up does not need a free place in the class. We take up to two make-up children in any one class on any one day, on top of whoever is enrolled.",
+    "A make-up has to be used before the end of the same term. After that it is gone, and it is never turned into money off or a refund."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When a child misses their usual class, do they earn a make-up every time, or only in some cases, for example only when the parent told you before the class?",
+    "When a child is owed a make-up, who puts them into the class they will come to: only you and your staff, or can parents book it themselves?",
+    "If a child who is owed nothing asks for a make-up, should the system refuse it, or warn you and let you allow it anyway?",
+    "Once a child is owed a make-up, how long do they have to use it: no time limit, until the end of the term, or a set number of weeks?",
+    "Should there be a limit on how many make-ups one child can earn in a term, or no limit?",
+    "If a child is booked in for a make-up and does not turn up, is that make-up used up, or are they still owed it?",
+    "Can a child take a make-up in any class, or only in a class of the same level or age group as their own?",
+    "If the class a child wants for a make-up is already full, should the system refuse, or let you add the child anyway?"
+   ],
+   "answers": [
+    "A child only earns a make-up if the parent tells us before the class starts. If they just do not turn up, they get nothing.",
+    "Only two of us use the system: me and our receptionist, who does the front desk three afternoons a week.",
+    "I have no strong view on that, use your judgement.",
+    "A make-up has to be used before the end of the same term. After that it is gone, and it is never turned into money off or a refund.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "A make-up can be taken in a class of the child's own grade or the grade below, in the same style. Never in a grade above, because that is how children get hurt.",
+    "Most of our classes are full, so a make-up does not need a free place in the class. We take up to two make-up children in any one class on any one day, on top of whoever is enrolled."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "When does a child earn a make-up, and when is it lost? For example: for every missed class, or only when the parent told you beforehand; is there a limit per term; does it run out at the end of the term or when the child leaves; and is it used up if the child is booked into a make-up and then does not come?",
+    "Who books a child into a make-up class, and which classes may the child go to? For example: only you, or the teacher too, or the parents themselves; and any class, or only one of the same level or age group that still has a free place. If the child is owed nothing, should the system refuse the booking or only warn you?",
+    "What should happen with what is in the notebook now? Do you want to enter what each child is owed today as a starting figure, and later be able to correct a child's figure by hand (for example to give one as a goodwill gesture)? Who apart from you may do that?"
+   ],
+   "answers": [
+    "A child only earns a make-up if the parent tells us before the class starts; if they just do not turn up, they get nothing. It has to be used before the end of the same term, after that it is gone, and it is never turned into money off or a refund.",
+    "Only two of us use the system: me and our receptionist, who does the front desk three afternoons a week. A make-up can be taken in a class of the child's own grade or the grade below, in the same style, never in a grade above, and it does not need a free place because we take up to two make-up children in any one class on any one day on top of whoever is enrolled.",
+    "It starts from the first day of next term: absences already in the system earn nothing, and the make-ups in my notebook I will sort out with the parents myself. Only two of us use the system, me and our receptionist, who does the front desk three afternoons a week."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Which missed classes earn a make-up: every absence, or only some of them (for example only when the parent told you beforehand, or only for illness)? If notice is needed, how much?",
+    "Is there a limit on how many make-ups one child can earn, for example two per term? If so, what is the limit and over what period does it count?",
+    "By when must a make-up be used: within the same term, within a set number of weeks of the missed class, or does it never run out?",
+    "Which classes may a child come to for a make-up: any class you run, or only ones of the same level or age group as their own class?",
+    "How full may a class get with make-up children: only when a place is free within the normal class size, a fixed number of extra children per class, or no limit?",
+    "Who books a child into a particular make-up class on a particular day: only you or the office, the teachers as well, or the parents themselves?",
+    "If a child is booked in for a make-up and does not turn up, is that make-up used up, or are they still owed it?",
+    "Should you be able to overrule these rules by hand, for example to give an extra make-up as a goodwill gesture or to enter what the notebook says each child is owed today, or should the system allow no exceptions?"
+   ],
+   "answers": [
+    "A child only earns a make-up if the parent tells us before the class starts. If they just do not turn up, they get nothing.",
+    "I have no strong view on that, use your judgement.",
+    "A make-up has to be used before the end of the same term. After that it is gone, and it is never turned into money off or a refund.",
+    "A make-up can be taken in a class of the child's own grade or the grade below, in the same style. Never in a grade above, because that is how children get hurt.",
+    "Most of our classes are full, so a make-up does not need a free place in the class. We take up to two make-up children in any one class on any one day, on top of whoever is enrolled.",
+    "Only two of us use the system: me and our receptionist, who does the front desk three afternoons a week.",
+    "I have no strong view on that, use your judgement.",
+    "It starts from the first day of next term: absences already in the system earn nothing, and the make-ups in my notebook I will sort out with the parents myself."
+   ]
+  }
+ },
+ "q4": {
+  "old": {
+   "questions": [
+    "When a plot is split, is it always empty at the time, or can the person who has it now keep one half while the other half goes to the waiting list?",
+    "Does the system handle rent or other charges for plots, and if so, does a half pay exactly half the full plot's figure or an amount the society sets separately?",
+    "How do you want the halves named or numbered (for example 12A and 12B), and will you ever need to undo a split or join two halves back into one plot?"
+   ],
+   "answers": [
+    "Most splits will not be empty plots: a tenant who cannot manage a full plot gives up one half and stays on the other. Their tenancy carries on with the same start date rather than ending and starting again.",
+    "A half plot pays half the ground rent but the whole water charge and the whole membership fee, because a half-plot tenant uses the tap as much as anyone and is a full member.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When you split a plot that a member is renting now, what should happen to that member: do they keep one half, keep both halves for now, or must the plot be empty before it can be split?",
+    "What rent should a half plot be charged: exactly half the full plot's rent, or an amount you set yourself?",
+    "After a split, should the old whole plot and its history of past tenants and payments stay visible as a closed record, or should only the two halves remain?",
+    "Should the waiting list record whether each person wants a half plot, a full plot or either, or is everyone simply offered the next plot that comes free?",
+    "Do you need to be able to join two halves back into one full plot, for example after a split entered by mistake?",
+    "What should the two halves be called in the system: a fixed pattern such as 12A and 12B, or names you type in when you split?",
+    "Can a half plot ever be split again, or is one split the limit?"
+   ],
+   "answers": [
+    "Most splits will not be empty plots: a tenant who cannot manage a full plot gives up one half and stays on the other. Their tenancy carries on with the same start date rather than ending and starting again.",
+    "A half plot pays half the ground rent but the whole water charge and the whole membership fee, because a half-plot tenant uses the tap as much as anyone and is a full member.",
+    "I have no strong view on that, use your judgement.",
+    "Everyone on the waiting list put their name down for a full plot, so turning down a half must not count against them. Normally a second refused offer sends a person to the bottom of the list.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "When a plot is split, what happens to the person who rents it at that moment? For example: is a plot only split once it is empty, or can the tenant keep one half while the other half goes to the next person on the waiting list? If a tenant keeps a half, what should happen to the rent they have already paid for the whole plot this year?",
+    "What should the two halves be called, and what should each one cost? For example, plot 14 becomes 14A and 14B, each at exactly half the full rent, or some other name and amount. Please also say whether anything else is charged or counted per plot (a deposit, a water charge, keys, a limit of one plot per member), and whether a half counts as a whole plot for it.",
+    "Two things about what is there already. First, roughly how many plots on your paper sheet are split now, and do they need to go into the system with the real date of the split and the people who hold each half today? Second, does the waiting list itself need to change: for example, may a person say they will only take a full plot, or stay on the list for a full plot after they have taken a half?"
+   ],
+   "answers": [
+    "The plot is usually not empty: a tenant who cannot manage a full plot gives up one half and stays on the other, and their tenancy carries on with the same start date rather than ending and starting again. The rent already paid on the plot stands with no refund, and whoever takes on a half pays nothing for it until the next October bills.",
+    "I have no strong view on the names, use your judgement, but a half plot pays half the ground rent and the whole water charge and the whole membership fee, because a half-plot tenant uses the tap as much as anyone and is a full member. The yearly return we send the town council goes plot by plot, and a split plot must still show there as one plot under its old number with both tenants named, so the total stays 84.",
+    "I have no strong view on the plots already on the paper sheet, use your judgement. On the waiting list, everyone put their name down for a full plot, so turning down a half must not count against them, whereas normally a second refused offer sends a person to the bottom of the list."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "When the plot being split has a tenant on it, what should happen: should the system refuse and only allow a vacant plot to be split, or should the current tenant keep one half (which you pick) while the other half becomes vacant?",
+    "How should the two halves be named? For example, should plot 12 automatically become 12A and 12B, or do you want to type the two names yourself each time you split?",
+    "What rent should a half plot be charged: exactly half of the full plot's rent, or a half-plot rate that you set separately?",
+    "If a plot is split part-way through a rent year, after the rent for the whole plot has already been charged or paid, what should happen: leave this year's charge alone and start half-plot rent at the next renewal, or change the charge straight away?",
+    "When you look up a half plot later, do you want to see the history of the full plot it came from (past tenants, payments, notes) on that half's own record, or is it enough that the old full plot stays on file as a closed record you can open from the half?",
+    "Does the waiting list need to change too, for example to record whether each person will accept a half plot or is waiting only for a full one, or should it stay as it is, with you deciding whom to offer each half to?",
+    "Should it be possible to undo a split, or to join two halves back into one full plot later, or is a split permanent once made?",
+    "For the plots you have already split on paper, do you need to enter the date the split really happened (in the past), or is it fine for the system to treat every split as starting on the day you enter it?"
+   ],
+   "answers": [
+    "Most splits will not be empty plots: a tenant who cannot manage a full plot gives up one half and stays on the other. Their tenancy carries on with the same start date rather than ending and starting again.",
+    "I have no strong view on that, use your judgement.",
+    "A half plot pays half the ground rent but the whole water charge and the whole membership fee, because a half-plot tenant uses the tap as much as anyone and is a full member.",
+    "The rent already paid on the plot stands and nobody gets a refund. Whoever takes on a half pays nothing for it until the next October bills.",
+    "I have no strong view on that, use your judgement.",
+    "Everyone on the waiting list put their name down for a full plot, so turning down a half must not count against them. Normally a second refused offer sends a person to the bottom of the list.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q5": {
+  "old": {
+   "questions": [
+    "When a cafe rings up, is the change usually for that week only, for every week from then on, or do you need both?",
+    "On which day should each week's order appear, is that the same day for every cafe or a day per cafe, and should someone check the order before it goes ahead?",
+    "Do all cafes order weekly, or do some need two deliveries a week or a fortnightly one, and do cafes need to skip weeks, for example when they close for a holiday?"
+   ],
+   "answers": [
+    "Both, but it nearly always means from now on: a change should carry on into every later delivery unless we say it is for this once.",
+    "Standing orders have to show four weeks ahead, not turn up a few days before, because I buy green coffee and plan the roaster from the orders for the next four weeks; on the same day or a day per cafe I have no strong view, use your judgement. They should come up by themselves and be treated like any other order, except that a cafe more than 45 days behind on its invoices has its standing order wait for me to release it.",
+    "As the request says, most of our cafes take the same coffee week in, week out. On other rhythms and on skipping weeks I have no strong view, use your judgement."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When a cafe rings up with a change, does it apply to that week's order only, to every week from then on, or does Dana choose each time?",
+    "When a standing order's weekly order comes up, should it go straight in as a normal order, or wait for Dana to confirm it first?",
+    "Should every cafe's weekly order come up on the same fixed day, or on a day chosen for each cafe?",
+    "How far ahead does a cafe's weekly order need to come up, for example how many days before it is roasted or delivered?",
+    "Do all standing orders repeat every week, or do some cafes need another rhythm, such as every two weeks?",
+    "When a cafe closes for a week or a holiday, should Dana be able to pause its standing order so that it picks up again afterwards?",
+    "Can one cafe have more than one standing order, for example two different orders in the same week?",
+    "If a coffee in a cafe's standing order is no longer sold, should that week's order still come up without it, or be held for Dana to sort out?"
+   ],
+   "answers": [
+    "It nearly always means from now on: a change should carry on into every later delivery unless we say it is for this once.",
+    "As the request says, it should come up by itself and be treated like any other order. The one exception is a cafe more than 45 days behind on its invoices, whose standing order waits for me to release it.",
+    "I have no strong view on that, use your judgement.",
+    "Four weeks ahead, not a few days before, because I buy green coffee and plan the roaster from the orders for the next four weeks.",
+    "As the request says, most of our cafes take the same coffee week in, week out. On other rhythms I have no strong view, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "Neither: when a single origin is finished, the standing order moves to the coffee we name as its replacement and the cafe gets told. The line must never just drop off."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "When a cafe rings up, which changes do you need to make: only that one week's order (next week goes back to the usual), the standing order itself from then on, or both? And do you need to skip a week or pause a cafe for a while, for example when it closes for a holiday?",
+    "When should each order come up? Please say how the rhythm works today: is every cafe weekly on its own fixed day, or do some take coffee fortnightly or on more than one day a week, and how long before the delivery or roast day does the order need to be in the system?",
+    "Should an order from a standing order go straight in as a normal order with nobody touching it, or should Dana look at it and confirm it first? And what should happen when it cannot simply go through as set up: the price has changed since the standing order was made (charge the price on the day, or the price agreed at set-up?), a coffee is no longer sold or is out of stock, or Dana has already typed an order for that cafe for that week?"
+   ],
+   "answers": [
+    "Both, but it nearly always means from now on: a change should carry on into every later delivery unless we say it is for this once. On skipping a week or pausing a cafe I have no strong view, use your judgement.",
+    "Most of our cafes take the same coffee week in, week out, and today the orders come in by phone, text and email, mostly on Sunday night and Monday morning; on fixed days or other rhythms I have no strong view, use your judgement. Standing orders have to show four weeks ahead, not a few days before, because I buy green coffee and plan the roaster from the orders for the next four weeks.",
+    "It should come up by itself and be treated like any other order, except that a cafe more than 45 days behind on its invoices has its standing order wait for me to release it, not go out and not be cancelled. Coffee is charged at the price on the day it is delivered, so standing orders already in for later dates go up when prices do, and a finished single origin moves to the coffee we name as its replacement and the cafe gets told, never just dropped; on out of stock or an order Dana has already typed I have no strong view, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Does every cafe with a standing order take one order a week on the same day each week, or do some need a different pattern, such as two orders a week or one every second week?",
+    "How far ahead of the day the coffee goes out should each automatic order appear in the system: for example the day before, a few days before, or a week before?",
+    "When a cafe rings up to change its order, which do you need: a change to that one week's order only, a change to every order from then on, or both?",
+    "When a cafe shuts for a while, for example over a holiday, how do you want to stop its orders: skip single weeks one at a time, pause until a date you give and then restart by itself, or switch the standing order off and back on by hand?",
+    "Should each automatic order use the price in force on the day the order is created, or the price that applied when the standing order was set up?",
+    "When an automatic order cannot be made exactly as set up, for example because a coffee is out of stock or no longer sold, or the cafe's account is on hold, what should happen: make the order anyway, make it without the problem item, or make no order and tell Dana?",
+    "When an order's usual day falls on a day you are closed, such as a public holiday, should that order move to the working day before, move to the working day after, or not be made that week?",
+    "If someone has already typed in an order for a cafe for the same day before the automatic one comes up, should the automatic order still be made, or be held back so the cafe is not sent double?"
+   ],
+   "answers": [
+    "As the request says, most of our cafes take the same coffee week in, week out. On other patterns I have no strong view, use your judgement.",
+    "Four weeks ahead, not a few days before, because I buy green coffee and plan the roaster from the orders for the next four weeks.",
+    "Both, but it nearly always means from now on: a change should carry on into every later delivery unless we say it is for this once.",
+    "I have no strong view on that, use your judgement.",
+    "Neither: coffee is charged at the price on the day it is delivered. When we put prices up, standing orders already in the system for later dates must go up too.",
+    "A coffee that is finished moves to the coffee we name as its replacement and the cafe gets told, the line must never just drop off; on out of stock I have no strong view, use your judgement. A cafe more than 45 days behind on its invoices gets no coffee until it pays, and its standing order waits for me to release it, not go out and not be cancelled.",
+    "It goes out on the last working day before. It is never skipped and never pushed later, because the cafe would run out.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q6": {
+  "old": {
+   "questions": [
+    "Do all your lessons cost the same, or do prices differ by length, type or teacher, so that a block has to be tied to one kind of lesson?",
+    "When a pupil cancels or misses a booked lesson, does that lesson go back onto their block, and does it depend on how much notice they gave?",
+    "If a pupil stops with lessons left on a block, what should happen to them: a refund, no refund, or an expiry date after which they are lost?"
+   ],
+   "answers": [
+    "By a lesson we mean one hour of driving, so a block is ten hours; a booking of an hour and a half or two hours takes that much off the block, not one. Blocks are for ordinary lessons only, and test day is always paid for separately at its own price.",
+    "If a pupil cancels with less than 48 hours' notice, or doesn't turn up, that time is still used up from their block. With more notice than that it goes back to them.",
+    "A block lasts twelve months from the day it is paid for, and after that whatever is left is gone and can't be booked. If a pupil gives up and wants money back, we charge the hours they have had at the normal single price and refund the rest of what they paid, so they don't keep the discount."
+   ]
+  },
+  "new": {
+   "questions": [
+    "Once blocks exist, can a pupil still pay for a single lesson as they go, or is buying a block the only way to book a lesson?",
+    "When a pupil cancels a lesson they booked from their block, does that lesson go back onto what they have left: always, only with enough notice, or never?",
+    "If your lessons do not all cost the same (different lengths or teachers, for example), can a block be used for any lesson, or only for the kind it was bought for?",
+    "How long does a pupil have to use the lessons in a block: as long as they like, or only within a set time that you name?",
+    "If a pupil stops coming part-way through a block, do they get any money back for the lessons they have not used?",
+    "Does a block belong to one pupil only, or can it be used by more than one, for example a parent buying one block for two children?",
+    "When a pupil buys a block and already has lessons booked that are not yet paid for, should those lessons come off the new block?",
+    "Should you be able to change by hand how many lessons a pupil has left, for example to correct a mistake or give a lesson back?"
+   ],
+   "answers": [
+    "I asked for pupils to be able to buy a block, so it is a choice they can make. There will still be other lessons: instructors are paid the same for a block lesson as for any other lesson.",
+    "If a pupil cancels with less than 48 hours' notice, or doesn't turn up, that time is still used up from their block. With more notice than that it goes back to them.",
+    "By a lesson we mean one hour of driving, so a block is ten hours; a booking of an hour and a half or two hours takes that much off the block, not one. Blocks are for ordinary lessons only, and test day is always paid for separately at its own price.",
+    "A block lasts twelve months from the day it is paid for. After that whatever is left is gone and can't be booked.",
+    "We charge the hours they have had at the normal single price and refund the rest of what they paid. They don't keep the discount on a block they didn't finish.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "Do all your lessons cost the same? If some cost more than others (longer lessons, particular teachers or subjects), should a block be sold for one kind of lesson, at nine times that lesson's price, and be usable only for that kind? Or should one block be usable for any lesson, and if so, how should a dearer or cheaper lesson count against it?",
+    "When a pupil cancels or misses a lesson that has come off their block, should they get that lesson back? If it depends on how much notice they give, what is the cut-off, and is that the same rule you apply today to a lesson paid for singly? Unless you say otherwise, I will assume a lesson that you or the teacher cancel always goes back on the block.",
+    "Should a block stay valid until all ten lessons are used, or run out after a set time (and if so, how long)? And if a pupil stops with lessons left, do they get money back for them, and worked out how: for example, the price they paid less the lessons they took at the full single price?"
+   ],
+   "answers": [
+    "By a lesson we mean one hour of driving, so a block is ten hours; a booking of an hour and a half or two hours takes that much off the block, not one. Blocks are for ordinary lessons only, and test day is always paid for separately at its own price.",
+    "If a pupil cancels with less than 48 hours' notice, or doesn't turn up, that time is still used up from their block. With more notice than that it goes back to them.",
+    "A block lasts twelve months from the day it is paid for, and after that whatever is left is gone and can't be booked. If a pupil gives up and wants money back, we charge the hours they have had at the normal single price and refund the rest of what they paid, so they don't keep the discount."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Should pupils still be able to pay for a single lesson as they do now, with the block as an extra choice, or should a block become the only way to pay for lessons? (If single lessons stay, I will assume a pupil whose block has run out pays for the next lesson singly unless they buy another block.)",
+    "If your lessons differ in length, price or teacher, what exactly does a block buy? For example: ten lessons of one chosen kind, for nine times that kind's price, usable only for that kind; or ten lessons of any kind at one fixed block price; or a number of hours that lessons are taken from.",
+    "When a pupil cancels a lesson that came off their block, or does not turn up, when do they get that lesson back? For example: always, never, or only if they cancel at least a certain number of hours before the lesson (please give the number). I will assume a lesson that you cancel always goes back.",
+    "Should unused lessons in a block expire, and if so, how long after the block was bought (for example six or twelve months)?",
+    "If a pupil who still has lessons left on a block wants to stop and asks for money back, what should they get? For example: nothing; one tenth of what they paid for each unused lesson; or what they paid minus the lessons already taken at the full single-lesson price.",
+    "Do your staff need to be able to add a block, or change the number of lessons someone has left, by hand (for example for someone who paid by cash or bank transfer, or to give a lesson back as goodwill), or should a block only ever come from a payment made through the software?",
+    "Where one person pays for more than one pupil (a parent with two children, say), does a block belong to one named pupil only, or can the person who paid use it for any of their pupils?",
+    "If a pupil buys a block while they already have lessons booked or taken that are not yet paid for, should those lessons come off the new block, or should the block only cover lessons booked from then on, with the earlier ones still owed as they are now?"
+   ],
+   "answers": [
+    "I asked for pupils to be able to buy a block, so it is a choice they can make. There will still be other lessons: instructors are paid the same for a block lesson as for any other lesson.",
+    "By a lesson we mean one hour of driving, so a block is ten hours; a booking of an hour and a half or two hours takes that much off the block, not one. Blocks are for ordinary lessons only, and test day is always paid for separately at its own price.",
+    "If a pupil cancels with less than 48 hours' notice, or doesn't turn up, that time is still used up from their block. With more notice than that it goes back to them.",
+    "A block lasts twelve months from the day it is paid for. After that whatever is left is gone and can't be booked.",
+    "We charge the hours they have had at the normal single price and refund the rest of what they paid. They don't keep the discount on a block they didn't finish.",
+    "Today about half the pupils pay by card when they book online, and the rest hand cash to the instructor in the car. Beyond that I have no strong view, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q7": {
+  "old": {
+   "questions": [
+    "How should the fee be worked out once sign-up is concert by concert: a set price for each concert (the same for all, or different per concert), or the yearly subscription reduced for each concert missed?",
+    "Who records a sign-up: does each player sign up in the program themselves, or do you enter it from what they tell you?",
+    "When a player pulls out after signing up, up to what point do they stop owing the fee for that concert?"
+   ],
+   "answers": [
+    "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now.",
+    "Most of our older players never log in to anything, so each section leader has to be able to sign up the people in their own section, and nobody else's.",
+    "The first rehearsal of each concert is a free try. Once a player has come to a second rehearsal for that concert the fee is owed, and it stays owed even if they drop out later."
+   ]
+  },
+  "new": {
+   "questions": [
+    "Who should put a player down for a concert: the players themselves, or you on their behalf?",
+    "When a player is in only some of the year's concerts, what should each concert cost them: a fee you set for each concert, one flat fee for every concert, or a share of the yearly subscription?",
+    "Should a player still be able to pay one yearly subscription that covers every concert, beside signing up concert by concert?",
+    "If a player has not said either way about a concert, should the program count them as in it or as sitting it out?",
+    "People have already paid this year's subscription, which assumed every concert. Should concert-by-concert charging start this season, or only from next season?",
+    "If a player signs up for a concert and later drops out, do they still owe the sub for that concert?",
+    "Does a player keep the same part in every concert they play, or do you give out parts afresh for each concert?"
+   ],
+   "answers": [
+    "Most of our older players never log in to anything, so each section leader has to be able to sign up the people in their own section, and nobody else's.",
+    "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now.",
+    "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now.",
+    "As the request says, the program assuming everyone is in every concert is what I want to move away from: I would like players signed up concert by concert instead.",
+    "I have no strong view on that, use your judgement.",
+    "The first rehearsal of each concert is a free try. Once a player has come to a second rehearsal for that concert the fee is owed, and it stays owed even if they drop out later.",
+    "People do not always play the same thing: violinists move between firsts and seconds from one concert to the next, and our second oboe plays viola when there is no part for her, so a sign-up has to say which section the player is in for that concert. Wind, brass and percussion seats are fixed by the pieces, and the conductor chooses when more sign up than there are seats."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "How should the subs be worked out once people sign up concert by concert? For example: one set fee for each concert a player is in (the same for every concert, or an amount you set per concert), and is the yearly subscription dropped altogether or kept as a choice for people who play in everything? If you have reduced rates now (students, families and so on), should they carry over?",
+    "Who puts a player down for a concert: the players themselves in the program, or you (or section leaders) on their behalf? And if someone pulls out after being signed up, or joins late, what should happen to their fee, and is there a cut-off date after which the sign-up should not change?",
+    "When this is switched on part-way through a year, how should the people and concerts already in the program be treated? Should current members start out signed up for every concert already planned (so you only take people off) or for none, and what should happen for anyone who has already paid this year's subscription?"
+   ],
+   "answers": [
+    "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now. On reduced rates I have no strong view, use your judgement.",
+    "Most of our older players never log in to anything, so each section leader has to be able to sign up the people in their own section, and nobody else's. The first rehearsal of each concert is a free try, and once a player has come to a second rehearsal for that concert the fee is owed and stays owed even if they drop out later; on a cut-off date I have no strong view, use your judgement.",
+    "As the request says, the program assuming everyone is in every concert is what I want to move away from: I would like players signed up concert by concert instead. On people who have already paid this year's subscription I have no strong view, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "Who signs a player up for a concert: the player themselves in the program, or you (or a section leader) on their behalf after they tell you?",
+    "When a new concert is added, what is the starting position: every current member is in until they say they are sitting it out, or nobody is in until they sign up?",
+    "How should the subs be worked out from now on: a fee for each concert a player is in and nothing else, a smaller yearly membership plus a fee for each concert, or the yearly subscription reduced for each concert a player misses?",
+    "Some people have already paid this year's subscription. Should the new way start with the next season and leave this year's payments alone, or start now, with what each person has paid counted against the concerts they play in?",
+    "If a player signs up and later drops out, do they still owe the subs for that concert: never, always, or only when they drop out after a certain point (and if so, which point)?",
+    "On the part list for a concert, should each signed-up player keep their usual part and seat automatically, or do you want to set parts and seating afresh for each concert?",
+    "Is every rehearsal for one concert only, or are some rehearsals shared between two or more concerts? This decides whose names go on each register.",
+    "For concerts that have already happened and the registers already taken, should the program leave those records exactly as they are, with everyone who was a member counted as having been in those concerts?"
+   ],
+   "answers": [
+    "Most of our older players never log in to anything, so each section leader has to be able to sign up the people in their own section, and nobody else's.",
+    "As the request says, the program assuming everyone is in every concert is what I want to move away from: I would like players signed up concert by concert instead.",
+    "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now.",
+    "I have no strong view on that, use your judgement.",
+    "The first rehearsal of each concert is a free try. Once a player has come to a second rehearsal for that concert the fee is owed, and it stays owed even if they drop out later.",
+    "People do not always play the same thing: violinists move between firsts and seconds from one concert to the next, and our second oboe plays viola when there is no part for her, so a sign-up has to say which section the player is in for that concert. Wind, brass and percussion seats are fixed by the pieces, and the conductor chooses when more sign up than there are seats.",
+    "I can only tell you how we count them: the first rehearsal of each concert is a free try, and once a player has come to a second rehearsal for that concert the fee is owed.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ },
+ "q8": {
+  "old": {
+   "questions": [
+    "How do you decide that a patient is due: from a recall date recorded at their last eye test, or from a set interval after it, and does it differ from patient to patient?",
+    "How should the reminders go out (text message, email or letter), and should the system send them by itself or wait until you have approved the list of due patients?",
+    "When does a reminded patient count as having come back, on booking or on attending, and how long after the reminder should they appear on the list of patients who have not returned?"
+   ],
+   "answers": [
+    "At the end of every eye test the optometrist decides when that patient should come back: usually two years, one year for children and the over-seventies, and sometimes only three or six months. The reminder has to go by that date, not by one rule for everybody.",
+    "They go as a text message to any patient we hold a mobile number for, and as a printed letter in the post to everyone else; we do not send them by email. Nothing is to go out on its own: once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+    "A patient gets one reminder three weeks before they are due and a second one six weeks after the due date if they have still not booked. After that we send nothing more and they go on a list for us to telephone."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When you sit down with the records, what makes a patient due back in: a recall date set at their last eye test, or a fixed length of time since that test?",
+    "When the system gets the reminders out, how should a patient receive one: text message, email, printed letter, or something else?",
+    "Once the system has worked out who is due, should it send the reminders by itself, or show you the list to approve before anything goes out?",
+    "The first time this runs, should patients who are already overdue from earlier months get a reminder as well, or only those who are newly due?",
+    "In the list of people who have had a reminder and still not come back, does a patient who has booked an appointment but not yet attended count as back?",
+    "How long after a reminder should a patient appear in your list of those who have still not come back?",
+    "For a patient who has had a reminder and still not come back, should the system send another reminder by itself, or only show them to you?",
+    "How long before a patient is due should their reminder go out?"
+   ],
+   "answers": [
+    "At the end of every eye test the optometrist decides when that patient should come back: usually two years, one year for children and the over-seventies, and sometimes only three or six months. The reminder has to go by that date, not by one rule for everybody.",
+    "As a text message to any patient we hold a mobile number for, and as a printed letter in the post to everyone else. We do not send them by email.",
+    "Nothing is to go out on its own. Once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+    "Anyone who is already more than a year overdue on the day this is switched on must be sent nothing at all. Those patients are listed for us to telephone instead.",
+    "The second reminder goes six weeks after the due date only if they have still not booked.",
+    "A patient gets one reminder three weeks before they are due and a second one six weeks after the due date if they have still not booked. After that we send nothing more and they go on a list for us to telephone.",
+    "They get a second reminder six weeks after the due date if they have still not booked, and after that we send nothing more and they go on a list for us to telephone. Nothing is to go out on its own: once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+    "The first reminder goes three weeks before they are due."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "When you sit down with the records, how do you decide that a patient is due? For example, is it a recall date the optometrist sets at each eye test, or a fixed gap since the last test, and is the gap different for some people (children, over-70s, people with diabetes, contact lens wearers)? Please also say who you leave out on purpose, such as people who already have an appointment booked, have asked not to be contacted, or have moved away or died.",
+    "How do the reminders go out today (letter, text, email, phone call), and does the system already send any messages by itself for anything else, such as appointment confirmations? For the new reminders, should the system send them with nobody checking first, or should it show you the list of who is due so that you approve it before anything goes out?",
+    "For the list of people who have had a reminder and not come back: what counts as coming back (booking an appointment, or actually having the eye test), and how long after the reminder should a patient appear on that list? When they do appear, should the system send a second reminder by itself, or only show you so that you decide what to do?"
+   ],
+   "answers": [
+    "At the end of every eye test the optometrist decides when that patient should come back: usually two years, one year for children and the over-seventies, and sometimes only three or six months, and the reminder has to go by that date. Contact lens wearers also have a contact lens check every twelve months on top of their eye test, with its own due date and its own reminder, and one does not stand in for the other.",
+    "Today we send them out one at a time, as a text message to any patient we hold a mobile number for and as a printed letter in the post to everyone else; we do not send them by email. For the new reminders nothing is to go out on its own: once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+    "A patient gets one reminder three weeks before they are due and a second one six weeks after the due date if they have still not booked; after that we send nothing more and they go on a list for us to telephone. Nothing is to go out on its own: once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "What decides when a patient is due back: the recall date the optometrist sets at each eye test, or a fixed length of time after the last test? If it is a fixed time, please give the length, and say whether any group (such as children or over-70s) has a different one.",
+    "How should reminders reach patients: by letter, by email, by text message, or by whichever of these each patient prefers?",
+    "Should the system send reminders by itself with nobody checking, or should it prepare each batch and wait for someone to look it over and press send?",
+    "How long before the due date should a patient get the first reminder (for example four weeks before, or on the due date itself)?",
+    "If a patient does not come back after the first reminder, how many more reminders should they get, how far apart, and after how many should the system stop?",
+    "For the list of people who have had a reminder and still not come back, what counts as coming back: booking an appointment, or actually having had the eye test?",
+    "Which patients must never get a reminder even when they are due? For example, people who asked not to be contacted, people who have died or moved to another optician, or anyone else you leave out by hand today.",
+    "On the day this is switched on, some patients will already be overdue, some perhaps by years. Should all of them get a reminder, only those overdue by less than a length of time you name, or none of them?"
+   ],
+   "answers": [
+    "At the end of every eye test the optometrist decides when that patient should come back: usually two years, one year for children and the over-seventies, and sometimes only three or six months. The reminder has to go by that date, not by one rule for everybody.",
+    "As a text message to any patient we hold a mobile number for, and as a printed letter in the post to everyone else. We do not send them by email.",
+    "Nothing is to go out on its own. Once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+    "The first reminder goes three weeks before they are due.",
+    "One more: the first goes three weeks before they are due and a second goes six weeks after the due date if they have still not booked. After that we send nothing more and they go on a list for us to telephone.",
+    "The second reminder goes six weeks after the due date only if they have still not booked.",
+    "Anyone who is already more than a year overdue on the day this is switched on must be sent nothing at all; those patients are listed for us to telephone instead. Beyond that, one of the receptionists looks through the reminders that are ready each week and takes out anyone who should not get one.",
+    "Anyone who is already more than a year overdue on the day this is switched on must be sent nothing at all. Those patients are listed for us to telephone instead."
+   ]
+  }
+ },
+ "q9": {
+  "old": {
+   "questions": [
+    "How is the length of a ban decided: the same number of matches for every red card, or a different number by offence (for example a second yellow card against a straight red), and does a league or association rule book set it?",
+    "Should the system refuse a team sheet that names a banned player, or only warn the coach and you, and may anyone override it?",
+    "Which matches count towards serving a ban: what happens with postponed or abandoned matches, cup games and friendlies, a player who plays for more than one team, and a ban that is not finished when the season ends?"
+   ],
+   "answers": [
+    "A sending-off for two yellow cards is a one-match ban and a straight red card is three matches. If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length.",
+    "Coaches fill in the team sheet after the match, from who actually played, so if a banned player did play the sheet must still be accepted as it happened. The match is flagged to me and it does not count towards the ban.",
+    "A ban is served only by league and cup matches played to the final whistle, not by a postponed, abandoned or walkover match, and although the player is out for every team in the league, only the matches of the team they were sent off playing for count it down. Any part still unserved when the season ends carries over to the next season, and it follows the player to the new age group and to a new club if they move within the league."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When a player gets a red card, how many matches is the ban? Give one number if it is always the same, or the number for each kind of offence if it differs.",
+    "When a coach tries to pick a player who is still banned, should the system refuse, or allow it and show a warning?",
+    "When a ban is being served, which matches count: only matches of the team the player was sent off with, or also matches of any other team or competition the player plays in?",
+    "Who should be able to see who is out and for how long: only coaches and officials who log in, or anyone, including players, parents and the public?",
+    "When a ban the system worked out turns out to be wrong, for example after an appeal or a referee's mistake, who may change or cancel it?",
+    "If a match is postponed or abandoned while a player is banned, does that match count towards the ban?",
+    "When this change goes live, do the bans still running in your notebook need to be put into the system?",
+    "When a new ban is created, should the system tell the coach itself, for example by email, or is it enough that coaches can look it up?"
+   ],
+   "answers": [
+    "A sending-off for two yellow cards is a one-match ban and a straight red card is three matches. If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length.",
+    "Coaches fill in the team sheet after the match, from who actually played, so if a banned player did play the sheet must still be accepted as it happened. The match is flagged to me and it does not count towards the ban.",
+    "The player is out for every team in the league, but only the matches of the team they were sent off playing for count the ban down. Those have to be league or cup matches played to the final whistle; a match that is postponed, abandoned or awarded as a walkover does not count.",
+    "Because these are children, a ban is shown only to the player's own coach, their club secretary, their parents and the league officers. Other clubs must not see it, and the name must never appear on the public website.",
+    "I have no strong view on that, use your judgement.",
+    "No. A ban is served only by league and cup matches that are played to the final whistle, so a match that is postponed, abandoned or awarded as a walkover does not count towards it.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "What rules do you use today to decide how long a ban is? Please list them as you apply them from your notebook: for example, how many matches for a red card that follows two yellow cards, for a straight red card, and for more serious offences such as violent conduct; whether a second red card in the same season gets a longer ban; and whether any ban is decided by a person or a committee instead of a fixed rule.",
+    "Which matches count towards serving a ban? For example, only the next matches of the team the player was sent off for, or the matches of every team and competition the player is registered for (league, cup, friendlies, another age group)? And what should happen with a match that is postponed, abandoned or forfeited, and with a ban that is not fully served when the season ends?",
+    "Who should be able to see the list of banned players, and who may change a ban by hand? For the list: only you and the coaches after they log in, or also players, parents, referees and the public (and are any of the players children)? For changes: who may correct, lengthen, shorten or cancel a ban, for example after an appeal or when a referee's report was wrong, and must the system always refuse a banned player, or may a named person overrule it?"
+   ],
+   "answers": [
+    "A sending-off for two yellow cards is a one-match ban and a straight red card is three matches. If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length.",
+    "A ban is served only by league and cup matches played to the final whistle, not by a postponed, abandoned or walkover match, and although the player is out for every team in the league, only the matches of the team they were sent off playing for count it down. Any part still unserved when the season ends carries over to the next season, and it follows the player to the new age group and to a new club if they move within the league.",
+    "These are children, from under-9s to under-16s, so a ban is shown only to the player's own coach, their club secretary, their parents and the league officers; other clubs must not see it and the name must never appear on the public website. Coaches fill in the team sheet after the match from who actually played, so if a banned player did play the sheet must still be accepted as it happened, the match is flagged to me and it does not count towards the ban."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How long is the ban for each kind of red card? Please give the rule you use in your notebook today, for example \"second yellow card: 1 match; straight red: 3 matches\", and say if any kind of red card has no fixed length and a person has to decide it.",
+    "When a coach tries to name a banned player for a match, should the system refuse outright, or should it warn and let somebody override the warning? If somebody may override it, who?",
+    "Which matches use up a ban: only the next matches in the same competition as the red card, or the team's next matches of any kind (league, cup, friendly)?",
+    "If a banned player is registered with more than one team (another age group, or a second team), is the player out of all of those teams until the ban is served, or only out of the team the red card was given in?",
+    "Who may change a ban after the system has worked it out, for example to shorten it after an appeal, add matches after a hearing, or cancel it when the referee corrects the report: only you, or other people too?",
+    "Who should be able to see the list of banned players and how many matches each has left: only league officials and coaches who are logged in, or anyone who visits the public site without logging in?",
+    "On the day this goes live, how should the bans that are already running get into the system: will you enter them by hand from your notebook, or should the system work them out from the red cards in the match reports it already holds?",
+    "If the season ends before a ban is fully served, do the remaining matches carry over to the start of next season, or does the ban end with the season?"
+   ],
+   "answers": [
+    "A sending-off for two yellow cards is a one-match ban and a straight red card is three matches. If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length.",
+    "Coaches fill in the team sheet after the match, from who actually played, so if a banned player did play the sheet must still be accepted as it happened. The match is flagged to me and it does not count towards the ban.",
+    "A ban is served only by league and cup matches that are played to the final whistle; a match that is postponed, abandoned or awarded as a walkover does not count. Only the matches of the team the player was sent off playing for count the ban down.",
+    "A banned player is out for every team in the league, but only the matches of the team they were sent off playing for count the ban down. About one player in six also turns out for a second team, usually the age group above.",
+    "If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length. Beyond that I have no strong view, use your judgement.",
+    "Because these are children, a ban is shown only to the player's own coach, their club secretary, their parents and the league officers. Other clubs must not see it, and the name must never appear on the public website.",
+    "I have no strong view on that, use your judgement.",
+    "Any part of a ban still unserved when the season ends carries over to the next season. It follows the player to the new age group, and to a new club if they move within the league."
+   ]
+  }
+ },
+ "q10": {
+  "old": {
+   "questions": [
+    "How should staff find a customer's credit at the till: the customer records you already keep, a name or phone number lookup, or a slip or card the customer brings in?",
+    "Is the credit offer for books the same as the cash offer or higher (a fixed percentage, or the staff member's choice on the day), and can one buy-in be paid part in cash and part in credit?",
+    "Does credit ever expire, and can it ever turn back into cash, for example as change, on request, or when something bought with credit is returned?"
+   ],
+   "answers": [
+    "By surname and street. Credit belongs to a household, not to one person, so partners and children share one balance, and nobody carries a card or a number.",
+    "Higher, at a fixed rate: we offer half as much again in credit as in cash, so a pile worth £10 in cash is worth £15 in credit, and the system should work that out from the cash offer and not leave it to whoever is at the desk. On paying one buy-in part in cash and part in credit, I have no strong view on that, use your judgement.",
+    "Credit runs out when an account has not been added to or spent from for two years, and any use starts the two years again for the whole balance. We do not give money back on returns, so a returned book, however it was paid for, goes onto the customer's credit at the price they paid; on change or cashing out on request, I have no strong view on that, use your judgement."
+   ]
+  },
+  "new": {
+   "questions": [
+    "When someone comes to the till to spend their credit, how should staff find it: by their name, by a phone number, or by a card or slip you hand them?",
+    "When someone takes credit for the books they bring in, do they get the same amount you would have paid in cash, or more?",
+    "Should shop credit last for ever, or run out if it is not spent within a set time?",
+    "If someone has credit they have not spent, may they ever swap it back for cash, or can it only be spent in the shop?",
+    "When someone sells you books, can they take part of the payment in cash and the rest in credit, or must it be all one or the other?",
+    "Do any customers already hold credit with you today, on paper or on cards, that has to be put into the system from the start?",
+    "When a person's credit balance is wrong, should any member of staff be able to correct it by hand, or only you?",
+    "Can shop credit be spent on anything you sell, or are some things excluded?"
+   ],
+   "answers": [
+    "By surname and street. Credit belongs to a household, not to one person, so partners and children share one balance, and nobody carries a card or a number.",
+    "More: we offer half as much again in credit as in cash, so a pile worth £10 in cash is worth £15 in credit. The system should work that out from the cash offer and not leave it to whoever is at the desk.",
+    "It runs out when an account has not been added to or spent from for two years. Any use starts the two years again for the whole balance.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement.",
+    "Yes. For years we have written credit on slips of paper, and there is no list of them, so when someone brings a slip in, staff must be able to put its amount onto that person's credit without any books being bought.",
+    "I have no strong view on that, use your judgement.",
+    "I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain3": {
+   "questions": [
+    "When someone sells you books and takes credit instead of cash, how is the credit amount decided? For example, is it the same as the cash offer, or a higher amount to make credit more attractive? If it is higher, is that a fixed rate (say, a quarter more than the cash offer) or a figure the member of staff types in each time? And can one seller take part of the payment in cash and the rest in credit?",
+    "What are your rules for spending credit? Please say whether it can pay for anything you sell and for the whole of a sale, whether it ever expires, whether someone can ask for their remaining credit in cash, and whether a return of something bought with credit goes back onto their credit. Where you have no rule, I will assume: it pays for anything, it can cover the whole sale, it never expires, it is never paid out in cash, and a return goes back onto credit.",
+    "How should staff find a person's credit at the till: by name, by phone number, or by a card or slip you give them? Do you already owe people credit today (in a notebook or on paper slips) that needs to be entered when this starts? And who may enter or correct a balance by hand: anyone on the till, or only you or a manager?"
+   ],
+   "answers": [
+    "It is higher, at a fixed rate: we offer half as much again in credit as in cash, so a pile worth £10 in cash is worth £15 in credit, and the system should work that out from the cash offer and not leave it to whoever is at the desk. On taking part in cash and the rest in credit, I have no strong view on that, use your judgement.",
+    "Credit can pay for no more than half of any one sale and the rest has to be money; it runs out when an account has not been added to or spent from for two years, with any use starting the two years again for the whole balance; and we give no money back on returns, so a returned book, however it was paid for, goes onto the customer's credit at the price they paid. On which things it can be spent on and on cashing out a balance on request, I have no strong view on that, use your judgement.",
+    "We find it by surname and street, because credit belongs to a household, not to one person, and nobody carries a card or a number. Yes, for years we have written credit on slips of paper with no list of them, so when someone brings a slip in, staff must be able to put its amount onto that person's credit without any books being bought; on who may enter or correct a balance by hand, I have no strong view on that, use your judgement."
+   ]
+  },
+  "plain8": {
+   "questions": [
+    "How should staff find a person's credit at the till: by looking the person up in the system (for example by name or phone number), or by something the customer carries, such as a card or a printed slip with a code on it?",
+    "When someone takes credit instead of cash, how is the credit amount set: does the member of staff simply type in the amount agreed, or should the system work it out from the cash offer (for example cash offer plus 20%)? If the system works it out, what is the rule?",
+    "For a single lot of books brought in, can the seller take part of the payment in cash and the rest in credit, or is each buy-in always all cash or all credit?",
+    "What can credit be spent on: anything in the shop and the whole of a sale, or are there limits (for example second-hand books only, or credit may cover only part of each sale)? If there are limits, what are they?",
+    "Can credit ever turn back into cash? For example, if a customer returns something they bought with credit, or asks to cash out their balance: does the money go back onto their credit only, or may staff pay it out of the drawer?",
+    "Does credit ever expire? If it does, after how long, and is that counted from the day the credit was given or from the customer's last visit?",
+    "Do you already keep track of credit anywhere today (paper slips, a notebook, a spreadsheet) that has to be entered into the system when this goes live, or does every customer start at zero?",
+    "Who may give credit and correct a balance by hand after a mistake: any member of staff at the till, or only certain people such as the owner or a manager?"
+   ],
+   "answers": [
+    "By surname and street. Credit belongs to a household, not to one person, so partners and children share one balance, and nobody carries a card or a number.",
+    "The system should work it out from the cash offer and not leave it to whoever is at the desk. The rule is half as much again in credit as in cash, so a pile worth £10 in cash is worth £15 in credit.",
+    "I have no strong view on that, use your judgement.",
+    "Credit can pay for no more than half of any one sale, and the rest has to be money. On which things it can be spent on, I have no strong view on that, use your judgement.",
+    "We do not give money back on returns: a returned book, however it was paid for, goes onto the customer's credit at the price they paid. On cashing out a balance on request, I have no strong view on that, use your judgement.",
+    "It runs out when an account has not been added to or spent from for two years. Any use starts the two years again for the whole balance.",
+    "Yes. For years we have written credit on slips of paper, and there is no list of them, so when someone brings a slip in, staff must be able to put its amount onto that person's credit without any books being bought.",
+    "I have no strong view on that, use your judgement."
+   ]
+  }
+ }
+}

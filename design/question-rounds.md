@@ -1,6 +1,6 @@
 # Design: question rounds and answer cards
 
-Status: slice 1 is built (`MAX_FOLLOW_UP_QUESTIONS` and the prompts in `packages/aidea-board/src/board/enhance.ts`, the answers screen in `packages/aidea-board/src/run/pipeline.ts`). Slices 2 to 5 are design only. The maintainer approved this design and slice 1 on 2027-01-02, with the safety screen reading the answers. Whether slice 1 brings out more of what the person knows is checked in [eval/question-step/](../eval/question-step/PROTOCOL.md).
+Status: slice 1 is built (`MAX_FOLLOW_UP_QUESTIONS` and the prompts in `packages/aidea-board/src/board/enhance.ts`, the answers screen in `packages/aidea-board/src/run/pipeline.ts`). Slices 2 to 5 are design only. The maintainer approved this design and slice 1 on 2027-01-02, with the safety screen reading the answers. The check in [eval/question-step/](../eval/question-step/RESULTS.md) found that slice 1 brings out more deciding facts than the step it replaced (4.2 against 3.5 of 6, which is exactly its pass mark) and fewer than a plain writer allowed the same eight questions (4.9).
 
 ## The problem
 
