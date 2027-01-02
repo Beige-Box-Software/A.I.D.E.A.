@@ -4,6 +4,7 @@
 
 import {
   COMPRESS_SYSTEM,
+  MAX_FOLLOW_UP_QUESTIONS,
   MAX_REVIEWERS,
   REVIEWER_BY_ID,
   REVIEWER_PREAMBLE,
@@ -13,6 +14,7 @@ import {
   VERDICT_SYSTEM,
   STRICT_VERDICTS,
   settleVerdict,
+  answersScreenUserContent,
   buildEnhanceOrchestratorInput,
   buildVerdictInput,
   enhanceOrchestratorBudget,
@@ -52,6 +54,7 @@ import {
   type SpecialistId,
   type SynthesisInput,
 } from "./board.ts";
+import { oneLine } from "./redact.ts";
 import type { ModelTask } from "../providers/types.ts";
 import type { CustomReviewer } from "../storage/agents-store.ts";
 
@@ -75,6 +78,22 @@ export function specialistTask(stage: EnhanceStage, sid: SpecialistId, input: st
     usageType: "agent",
     system: SPECIALIST_PROMPTS[sid],
     user: specialistUserContent(input),
+  };
+}
+
+/**
+ * The safety screen of the person's answers: the instructions, the model and
+ * the parsing of the idea's screen, over the answers alone. Its id must end in
+ * "prompt_security": resolve() in pipeline.ts goes by that ending when it
+ * refuses a stored screen result that has no raw answer behind it.
+ */
+export function answersScreenTask(clarifications: Clarification[]): ModelTask {
+  return {
+    id: "enhance-answers-prompt_security",
+    role: "enhance_specialist",
+    usageType: "agent",
+    system: SPECIALIST_PROMPTS.prompt_security,
+    user: answersScreenUserContent(clarifications),
   };
 }
 
@@ -158,6 +177,26 @@ function strs(v: unknown, max = 20): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "").map((s) => s.trim()).slice(0, max) : [];
 }
 
+/**
+ * The longest a follow-up question is kept. The second pass of the refine step
+ * and the brief's input check both cut a question at this length, so one that
+ * is stored whole is also read whole.
+ */
+const MAX_QUESTION_CHARS = 600;
+
+/**
+ * The follow-up questions in an orchestrator's answer, whether it just arrived
+ * or is read back from a run folder. A question is model text that is printed
+ * to a terminal and stored, so each becomes one short line. Every place that
+ * produces the list goes through here: an answer is matched to its question by
+ * the question's exact text, and two ways of cleaning it would break the match.
+ */
+export function followUpQuestions(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  // oneLine() adds a mark where it cuts, so it gets one character less than the limit.
+  return value.map((q) => oneLine(q, MAX_QUESTION_CHARS - 1)).filter(Boolean).slice(0, MAX_FOLLOW_UP_QUESTIONS);
+}
+
 export type Ingested<T> = { ok: T } | { retry: string };
 
 /** What the safety screen alone decides, before the orchestrator runs: a block with its reasons, or null. */
@@ -228,7 +267,7 @@ export function ingestEnhanceOrchestrator(
     ok: {
       enhancement_status: status,
       refined_prompt: refined,
-      follow_up_questions: strs(o.follow_up_questions, 3),
+      follow_up_questions: followUpQuestions(o.follow_up_questions),
       changes_made: strs(o.changes_made),
       security_flags: strs(o.security_flags),
       overall_security_level: level === "clean" || level === "caution" || level === "blocked" ? level : "caution",

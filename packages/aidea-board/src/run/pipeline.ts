@@ -4,13 +4,15 @@
 // The CLI runs the tasks with your key; a harness runs them with its own
 // model. Both go through the same ingestion, validation and rendering.
 
-import { COMPRESS_THRESHOLD_CHARS, DEFAULT_TIER, MAX_REVIEWERS, REVIEWER_BY_ID, TIERS, isReviewTier, pickTier, specialistInput as sharedSpecialistInput, SPECIALIST_IDS, failedReview, type BoardMember, type CodingBrief, type IdeationReport, type ReviewTier, type SpecialistId, type SynthesisInput } from "../core/board.ts";
+import { COMPRESS_THRESHOLD_CHARS, DEFAULT_TIER, MAX_REVIEWERS, REVIEWER_BY_ID, TIERS, isReviewTier, mergeScreens, pickTier, specialistInput as sharedSpecialistInput, SPECIALIST_IDS, failedReview, usableClarifications, type BoardMember, type CodingBrief, type IdeationReport, type ReviewTier, type SpecialistId, type SynthesisInput } from "../core/board.ts";
 import {
+  answersScreenTask,
   BoardError,
   compressTask,
   enhanceOrchestratorTask,
   finishIdeation,
   finishPrompt,
+  followUpQuestions,
   heldBack,
   IDEATION_HINT,
   ideationTask,
@@ -129,6 +131,8 @@ type Resolved<T> = { value: T; note?: string } | { pending: PendingTask } | { fa
 const failedRetry = (reason: string): Step => ({ kind: "failed", reason, retryable: true });
 /** A failed step that only a new run (or a fix outside the run) gets past. */
 const failedFinal = (reason: string): Step => ({ kind: "failed", reason, retryable: false });
+/** A step the safety screen blocked. Its flags are a model's words, read again from the run folder on every command and printed to a terminal: one short line each. */
+const blockedStep = (reason: string, flags: string[]): Step => ({ kind: "blocked", reason, flags: flags.map((f) => oneLine(f, 400)).filter(Boolean) });
 
 /** Why a task ran out of tries: the last reason, whether it was a call failure that may pass, and the last rejected answer. */
 interface GiveUp {
@@ -192,13 +196,16 @@ function resolve<T>(
   onGiveUp: (g: GiveUp) => { value: T; note: string } | { fail: string },
 ): Resolved<T> {
   const done = store.readJson<Stored<T>>(artifact);
-  // The note is read back from the run folder and ends up in the warnings: one short line.
   if (done) {
-    if (done.source === "placeholder") return { value: done.value, note: oneLine(done.note, 300) || "a placeholder" };
+    const rawDone = store.readText(outputPath(task.id));
+    const screen = task.id.endsWith("prompt_security");
+    // A safety screen's placeholder stands only while no raw answer does. A screen that ran out of tries
+    // leaves none, so a placeholder beside a raw answer was planted, and that answer may block.
+    // The note is read back from the run folder and ends up in the warnings: one short line.
+    if (done.source === "placeholder" && !(screen && rawDone !== null)) return { value: done.value, note: oneLine(done.note, 300) || "a placeholder" };
     // A finished step is the ingested answer, not a file to trust as it stands. Re-read the raw
     // answer when it is still there. A planted safety-screen result with no answer behind it is
     // not a finished screen: the screen runs again.
-    const rawDone = store.readText(outputPath(task.id));
     if (rawDone !== null) {
       const metaDone = store.readJson<OutputMeta>(`outputs/${task.id}.meta.json`);
       const again = ingest(rawDone, metaDone?.stopReason ?? "");
@@ -207,7 +214,7 @@ function resolve<T>(
         return { value: again.ok };
       }
       store.remove(artifact);
-    } else if (task.id.endsWith("prompt_security")) {
+    } else if (screen) {
       store.remove(artifact);
     } else {
       return { value: done.value };
@@ -303,6 +310,35 @@ function resolveCompress(store: RunStore, ctx: PipelineContext, id: string, text
   );
 }
 
+type Specialist = { value: Record<string, unknown>; note?: string };
+
+/** What a specialist that ran out of tries leaves behind. The idea's screen and the answers' screen share it, so one cannot give up more easily than the other. */
+const specialistGiveUp = (call: string) => (g: GiveUp): { value: Record<string, unknown>; note: string } | { fail: string } => {
+  if (g.transient) return { fail: transientNote(call, g) };
+  // An answer that was never usable: keep what can be read from it (a cut-off screen may still list its flags), marked incomplete.
+  if (g.rejectedText !== null) return { value: recoveredSpecialist(g.rejectedText), note: `its answer could not be used (${g.lastError})` };
+  return { value: { _failed: true }, note: `it could not run (${g.lastError})` };
+};
+
+/** Why a specialist gave no result (its call failed, the model declined, or the answer was never usable), or null when it gave one. */
+const noResult = (r: Specialist): string | null =>
+  r.note ?? (r.value._refused === true ? "the model declined to run it" : r.value._failed === true ? "it could not run" : null);
+
+/**
+ * A safety screen's result as the later steps read it. A placeholder is never a whole answer, whatever the value
+ * stored with it says (the file is read back from the run folder), so it is marked cut off: "caution" at least.
+ */
+const screenValue = (r: Specialist): Record<string, unknown> => (r.note === undefined ? r.value : { ...r.value, _truncated: true });
+
+/** What the finished prompt says about a safety screen that gave no whole answer, or null. `handled` names what it read. */
+function screenNote(r: Specialist, screen: string, handled: string): string | null {
+  const why = noResult(r);
+  // Without a level the shared rules handle the text as "caution"; the prompt must say why.
+  if (why || !screenHasLevel(r.value)) return `${screen}: ${why ?? "its answer had no result"}, so ${handled} handled as "caution", never "clean"`;
+  if (r.value._truncated === true || r.value._repaired === true) return `${screen}: its answer was cut off or malformed, so it was handled as "caution" at least`;
+  return null;
+}
+
 function resolveEnhancePass(
   store: RunStore,
   ctx: PipelineContext,
@@ -315,6 +351,7 @@ function resolveEnhancePass(
   depth: "screen" | "full" = "full",
 ): { step: Step } | { result: EnhanceResult } {
   // Specialists only read the idea, never the answers, so the second pass reuses the first pass's analyses.
+  // The answers get a safety screen of their own, further down.
   const specialists: Partial<Record<SpecialistId, Record<string, unknown>>> = {};
   const pending: PendingTask[] = [];
   const failed: string[] = [];
@@ -327,27 +364,19 @@ function resolveEnhancePass(
       specialistTask("initial", sid, sharedSpecialistInput(sid, idea, specialistInput)),
       `enhance/initial/${sid}.json`,
       (raw, stop) => ingestSpecialistAnswer(sid, raw, stop),
-      (g) => {
-        if (g.transient) return { fail: transientNote(`The ${sid} specialist's call`, g) };
-        // An answer that was never usable: keep what can be read from it (a cut-off screen may still list its flags), marked incomplete.
-        if (g.rejectedText !== null) return { value: recoveredSpecialist(g.rejectedText), note: `its answer could not be used (${g.lastError})` };
-        return { value: { _failed: true }, note: `it could not run (${g.lastError})` };
-      },
+      specialistGiveUp(`The ${sid} specialist's call`),
     );
     if ("pending" in r) pending.push(r.pending);
     else if ("fail" in r) failed.push(r.fail);
-    else {
+    else if (sid === "prompt_security") {
+      // The safety screen matters most: say so whenever it gave no whole answer.
+      specialists[sid] = screenValue(r);
+      const note = screenNote(r, "the input safety screen", "the idea was");
+      if (note) notes.add(note);
+    } else {
       specialists[sid] = r.value;
-      // Say so whenever a specialist gave no result: its call failed, the model declined, or the answer was never usable.
-      const why = r.note ?? (r.value._refused === true ? "the model declined to run it" : r.value._failed === true ? "it could not run" : null);
-      if (sid !== "prompt_security") {
-        if (why) notes.add(`the ${sid.replace(/_/g, " ")} (enhancement): ${why}`);
-      } else if (why || !screenHasLevel(r.value)) {
-        // The safety screen matters most. Without a level the shared rules handle the idea as "caution"; the prompt must say why.
-        notes.add(`the input safety screen: ${why ?? "its answer had no result"}, so the idea was handled as "caution", never "clean"`);
-      } else if (r.value._truncated === true || r.value._repaired === true) {
-        notes.add('the input safety screen: its answer was cut off or malformed, so it was handled as "caution" at least');
-      }
+      const why = noResult(r);
+      if (why) notes.add(`the ${sid.replace(/_/g, " ")} (enhancement): ${why}`);
     }
   }
   if (pending.length) {
@@ -359,6 +388,28 @@ function resolveEnhancePass(
   if (blocked) return { result: blocked };
   // A quick review stops here: the idea is reviewed as written, with the screen's level and flags.
   if (depth === "screen") return { result: screenOnlyResult(specialists) };
+
+  // The person's answers are new text of theirs that the idea's screen never read. They pass the same
+  // screen here, alone in its step, before the first step that reads them (the second pass below).
+  if (clarifications.length > 0) {
+    const a = resolve<Record<string, unknown>>(
+      store,
+      ctx,
+      answersScreenTask(clarifications),
+      "enhance/answers/prompt_security.json",
+      (raw, stop) => ingestSpecialistAnswer("prompt_security", raw, stop),
+      specialistGiveUp("The safety screen of your answers"),
+    );
+    if ("pending" in a) return { step: { kind: "tasks", phase: "enhance", title: "Screen your answers (input safety check)", tasks: [a.pending] } };
+    if ("fail" in a) return { step: failedRetry(a.fail) };
+    const note = screenNote(a, "the input safety screen of your answers", "they were");
+    if (note) notes.add(note);
+    // From here on the two screens are one: the second pass reads what both listed, and the gate takes the stricter level.
+    specialists.prompt_security = mergeScreens(specialists.prompt_security, screenValue(a));
+    // The idea's screen did not block (checked above), so a block here comes from the answers.
+    const blockedAnswers = screenBlock(specialists);
+    if (blockedAnswers) return { step: blockedStep("The input safety screen blocked your answers.", blockedAnswers.security_flags) };
+  }
 
   const orch = resolve<EnhanceResult>(
     store,
@@ -383,12 +434,13 @@ function resolveEnhancePass(
   return { result: rebuilt.ok };
 }
 
+/**
+ * The answers every later step reads. They are cut to size here, once, at the longest any reader keeps
+ * (12 answers, a question of 600 and an answer of 2,000 characters). The safety screen reads this list
+ * and so does every step after it, so no step reads a character of an answer the screen did not read.
+ */
 function validClarifications(a: Answers | null): Clarification[] {
-  if (!a || !Array.isArray(a.answers)) return [];
-  return a.answers
-    .filter((c) => c && typeof c.question === "string" && typeof c.answer === "string" && c.answer.trim() !== "")
-    .map((c) => ({ question: c.question.trim(), answer: c.answer.trim() }))
-    .slice(0, 12);
+  return a ? usableClarifications(a.answers) : [];
 }
 
 export const ANSWERS_FILE = "enhance/answers.json";
@@ -508,7 +560,7 @@ function advanceRun(store: RunStore, ctx: PipelineContext): Step {
     if ("step" in first) return first.step;
     enhancement = first.result;
     if (enhancement.enhancement_status === "blocked") {
-      return { kind: "blocked", reason: "The input safety screen blocked this idea.", flags: enhancement.security_flags };
+      return blockedStep("The input safety screen blocked this idea.", enhancement.security_flags);
     }
 
     let answers = store.readJson<Answers>(ANSWERS_FILE);
@@ -529,12 +581,14 @@ function advanceRun(store: RunStore, ctx: PipelineContext): Step {
       if ("step" in second) return second.step;
       enhancement = second.result;
       if (enhancement.enhancement_status === "blocked") {
-        return { kind: "blocked", reason: "The input safety screen blocked this idea after your answers.", flags: enhancement.security_flags };
+        return blockedStep("The input safety screen blocked this idea after your answers.", enhancement.security_flags);
       }
     }
     // Questions nobody answered must not vanish: carry them into the brief as unconfirmed.
     // They go first; the brief's own limit decides how many fit, and a warning says if any did not.
-    const answered = new Set(clarifications.map((c) => c.question));
+    // The asked list is cleaned on every read, so the recorded question is cleaned the same way before the two
+    // are compared: a build from before that cleaning recorded the question as the model wrote it.
+    const answered = new Set(clarifications.flatMap((c) => followUpQuestions([c.question])));
     const unanswered = asked.filter((q) => !answered.has(q));
     if (unanswered.length > 0) {
       enhancement = {

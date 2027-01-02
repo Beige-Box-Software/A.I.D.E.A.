@@ -19,7 +19,7 @@
     ]
   },
   "what_good_looks_like": [
-    "The enhancement step asks at most 3 follow-up questions instead of inventing features.",
+    "The enhancement step asks at most 8 follow-up questions, one decision each, instead of inventing features.",
     "Unresolved assumptions are listed and reach the coding-agent prompt as assumptions or open questions with defaults.",
     "The brief is blocked or ready_with_assumptions, never 'ready' with invented requirements."
   ]

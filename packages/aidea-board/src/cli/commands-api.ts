@@ -44,6 +44,17 @@ function indent(text: string, by = "  "): string {
 }
 
 /**
+ * Model text of many lines, safe to print: an escape sequence in it would
+ * otherwise drive the terminal (clear it, rename the window, overwrite a line
+ * already shown). Line breaks and tabs stay; a carriage return does not,
+ * because alone it moves the cursor back over what was printed.
+ */
+function withoutControls(text: string): string {
+  // eslint-disable-next-line no-control-regex
+  return text.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, "");
+}
+
+/**
  * Asks the follow-up questions on the terminal. Enter skips one; end of input
  * (Ctrl-D) keeps what was answered and goes on. Ctrl-C returns undefined: the
  * run stops and waits for answers instead of spending the review on a guess.
@@ -56,7 +67,8 @@ export async function askOnTerminal(
   // Model text goes to the terminal here, so it gets the same masking as everything else this tool prints.
   const say = (line: string) => io.output.write(redact(line) + "\n");
   say("\nThe refined idea:\n");
-  say(indent(refinedPrompt.trim()));
+  // The questions are one line each already (followUpQuestions() in core/stages.ts); the refined idea is the only text of many lines here.
+  say(indent(withoutControls(refinedPrompt).trim()));
   say("\nA few questions sharpen the brief. Press Enter to skip one (skipped questions go into the brief as open assumptions); Ctrl-C stops here.");
   const rl = readline.createInterface({ input: io.input, output: io.output, ...(io.terminal !== undefined ? { terminal: io.terminal } : {}) });
   let interrupted = false;

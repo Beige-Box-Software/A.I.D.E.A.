@@ -10,6 +10,7 @@ import path from "node:path";
 import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { baseModelTable } from "../src/core/models.ts";
+import { synthesisInput } from "../src/core/stages.ts";
 import { askOnTerminal } from "../src/cli/commands-api.ts";
 import { checkBoardFlags } from "../src/cli/commands-harness.ts";
 import { shellQuote, UsageError } from "../src/cli/util.ts";
@@ -446,18 +447,20 @@ test("unanswered questions go into the brief first, and the refiner's own assump
   const t = tempHome();
   try {
     const store = RunStore.create(path.join(t.dir, "runs"), IDEA, { mode: "api", options: OPTS, toolVersion: "test" });
+    const questions = ["one", "two", "three", "four", "five", "six", "seven", "eight"].map((n) => `Question ${n}?`);
+    const assumptions = ["first", "second", "third", "fourth", "fifth", "sixth"].map((n) => `The ${n} assumption holds.`);
     const client = new MockClient((task) => {
       if (task.id === "enhance-initial-orchestrator") {
         return {
           text: JSON.stringify({
             enhancement_status: "enhanced",
             refined_prompt: "A to-do web app with sign-in and private per-user lists.",
-            follow_up_questions: ["Q one?", "Q two?", "Q three?"],
+            follow_up_questions: questions,
             changes_made: [],
             security_flags: [],
             overall_security_level: "clean",
             inferred_intent: "A to-do app.",
-            unresolved_assumptions: ["A1", "A2", "A3", "A4", "A5", "A6"],
+            unresolved_assumptions: assumptions,
           }),
         };
       }
@@ -466,14 +469,68 @@ test("unanswered questions go into the brief first, and the refiner's own assump
     const step = await runToCompletion(store, ctx, { client, models, concurrency: 3 });
     assert.equal(step.kind, "done");
     const synth = client.calls.find((c) => c.role === "synthesis") as ModelTask;
-    for (const q of ["Q one?", "Q two?", "Q three?"]) assert.ok(synth.user.includes(`Unanswered question: ${q}`), q);
-    // Three unanswered questions plus the refiner's six assumptions is nine, which is the brief's limit.
-    for (const a of ["A1", "A2", "A3", "A4", "A5", "A6"]) assert.ok(synth.user.includes(a), `${a} reached the brief`);
+    for (const q of questions) assert.ok(synth.user.includes(`- Unanswered question: ${q}`), q);
+    // Eight unanswered questions plus the refiner's six assumptions is fourteen, which is the brief's limit.
+    for (const a of assumptions) assert.ok(synth.user.includes(`- ${a}`), `"${a}" reached the brief`);
     const warnings = (step as { warnings: string[] }).warnings;
     assert.ok(!warnings.some((w) => /did not fit/.test(w)), warnings.join("\n"));
   } finally {
     t.cleanup();
   }
+});
+
+test("the brief keeps every unconfirmed assumption it was given, beside the board's own assumptions and open questions", async () => {
+  const t = tempHome();
+  try {
+    const store = RunStore.create(path.join(t.dir, "runs"), IDEA, { mode: "api", options: OPTS, toolVersion: "test" });
+    const questions = ["one", "two", "three", "four", "five", "six", "seven", "eight"].map((n) => `Question ${n}?`);
+    const assumptions = ["first", "second", "third", "fourth", "fifth", "sixth"].map((n) => `The ${n} assumption holds.`);
+    // The most a run hands the brief writer: eight questions nobody answered and the refiner's six assumptions.
+    const carried = [...questions, ...assumptions];
+    const own = ["one", "two", "three", "four", "five"].map((n) => `The board's own point ${n}`);
+    const client = new MockClient((task) => {
+      const answer = JSON.parse(mockAnswer(task)) as Record<string, unknown>;
+      if (task.id === "enhance-initial-orchestrator") return { text: JSON.stringify({ ...answer, follow_up_questions: questions, unresolved_assumptions: assumptions }) };
+      if (task.role !== "synthesis") return { text: mockAnswer(task) };
+      // The writer may put them all in either list, after the five of its own that the prompt allows.
+      return {
+        text: JSON.stringify({
+          ...answer,
+          assumptions: [...own, ...carried].map((assumption) => ({ assumption: `Assumed: ${assumption}`, check: "Read the code.", if_wrong: "Stop and ask." })),
+          open_questions: [...own, ...carried].map((question) => ({ question: `Open: ${question}`, blocking: false, default_answer: "No." })),
+        }),
+      };
+    });
+    const step = await runToCompletion(store, ctx, { client, models, concurrency: 3 });
+    assert.equal(step.kind, "done", JSON.stringify(step));
+    const prompt = (step as { prompt: string }).prompt;
+    for (const item of [...own, ...carried]) {
+      assert.ok(prompt.includes(`Assumed: ${item}`), `the assumption "${item}" is in the prompt`);
+      assert.ok(prompt.includes(`Open: ${item}`), `the open question "${item}" is in the prompt`);
+    }
+    // The writer is told so: the size it aims for does not count what it must carry.
+    const synth = client.calls.find((c) => c.role === "synthesis") as ModelTask;
+    assert.match(synth.system, /5 assumptions, 5 open questions, [^.]*\. [^.]*not confirmed[^.]*come on top of those two numbers/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("the brief's input check keeps fourteen unconfirmed assumptions and cuts a fifteenth", () => {
+  const kept = (count: number): string[] => {
+    const checked = synthesisInput({
+      original_input: IDEA,
+      final_prompt: IDEA,
+      clarifications: [],
+      enhancement: { inferred_intent: "", changes_made: [], security_flags: [], unresolved_assumptions: Array.from({ length: count }, (_, i) => `Assumption ${i + 1}.`) },
+      agent_reviews: [{ id: "security", name: "Security Architect", custom: false, result: JSON.parse(mockAnswer({ id: "reviewer-security", role: "reviewer" } as ModelTask)) as Record<string, unknown> }],
+      verdict: null,
+    });
+    assert.ok("ok" in checked, JSON.stringify(checked));
+    return "ok" in checked ? checked.ok.enhancement?.unresolved_assumptions ?? [] : [];
+  };
+  assert.equal(kept(14).length, 14);
+  assert.deepEqual(kept(15), kept(14));
 });
 
 test("printed commands quote paths for the shell they run in", () => {

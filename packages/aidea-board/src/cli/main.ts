@@ -41,7 +41,8 @@ Your own key (Anthropic):
   resume <run> [--no-enhance]            Continue a stopped or failed run. Pass --no-enhance again
                                          if the run was started that way
   regenerate <run> [--outcome ...]       Write the run's ending again from the same reviews, or its
-                                         other ending: one call, the reviews are not paid for twice
+                                         other ending: one call, the reviews are not paid for twice.
+                                         A run whose answers were never screened gets that screen first
   continue <run> [--direction N] [--note "..."] [run flags]
                                          Another round: a new run from a finished one. Starts from the
                                          report's "Run this next" request, or from direction N of the

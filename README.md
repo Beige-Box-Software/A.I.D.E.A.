@@ -100,7 +100,7 @@ If you added the marketplace as `aidea` from an old address, there is nothing to
 
 ## What a run looks like
 
-1. **Refine.** Three specialists read the idea (clarity, intent, an input safety screen) and a fourth merges them into a refined request with up to three questions for you. Skip with `--no-enhance`.
+1. **Refine.** Three specialists read the idea (clarity, intent, an input safety screen) and a fourth merges them into a refined request with up to eight questions for you, each asking for one decision. Your answers pass the same safety screen before any other step reads them. Skip with `--no-enhance`.
 2. **Pick the board.** Four reviewers always sit: Security, QA, Scope Cutter, and Platform and Run Cost. Others join when the request mentions their area (databases, rollout of a live app, APIs, front end, LLM features, compliance, app store policy, mobile apps, accessibility, performance, payments, developer tools, and beyond the code: flow and wording, privacy and telemetry, licences and legal terms, support and operations, metrics and experiments; `agents list` shows all of them): six seats for an idea, seven when the request contains code. This step is free and deterministic; `board "<idea>"` previews it.
 3. **Review.** The reviewers work in parallel, each through its own lens, then a verdict merges them.
 4. **Write the prompt.** One brief for a coding agent, reconciled across the reviews, with fixed rules that code adds after the model: never deploy or migrate a remote system, never run downloaded code, stop and report when an assumption is false.
@@ -112,7 +112,7 @@ If you added the marketplace as `aidea` from an old address, there is nothing to
 | Tier | Refine step | Board | Verdict and prompt, with your own key | Tasks inside a coding agent |
 |------|-------------|-------|----------------------------------------|-----------------------------|
 | `quick` | The input safety screen only: no rewrite, no questions | 5 seats: the four always-on reviewers and the best-matching specialist | The prompt is written by the verdict's model (Sonnet 5.5, effort medium) | About 7 |
-| `standard` | Full | 6 seats for an idea, 7 for code | Opus 5.5 writes the prompt at effort medium | 12 to 16 |
+| `standard` | Full | 6 seats for an idea, 7 for code | Opus 5.5 writes the prompt at effort medium | 12 to 17 |
 | `deep` | Full | 7 seats | Verdict at effort medium, prompt at effort high | 13 to 17 |
 | `auto` | Picks one of the three from the idea's text, with no model call: `quick` for a request under 25 words with no code and at most one matching specialist, `deep` when four or more specialists match, otherwise `standard`. The tier and the reason are printed, and `board --tier auto "<idea>"` previews the pick for free | | | |
 
@@ -150,6 +150,7 @@ Add a reviewer as a small Markdown file (an id, a name, tags and its instruction
 | `eval/ideas/` | Fifteen test ideas with the board each should get |
 | `eval/board-vs-plain/` | A test of the board's prompt against a plain one: protocol, ideas, checks, prompts and results |
 | `eval/board-vs-plain-2/` | The same question on changes to existing software, with harder checks |
+| `eval/question-step/` | A count of what the board's questions bring out of a person, against the step they replaced and against a plain writer |
 | `design/` | How to add a built-in reviewer, and design notes (each says at the top what is built) |
 
 ## Contributing and security

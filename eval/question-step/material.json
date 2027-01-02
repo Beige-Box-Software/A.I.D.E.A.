@@ -1,0 +1,262 @@
+{
+ "q1": {
+  "name": "Extra work approval",
+  "idea": "When one of the mechanics gets a bike on the stand and finds more wrong with it than we booked it in for, I want the job to stop and the customer to get a message with what we found and what it will cost, so they can say yes or no. At the moment we ring people, half of them don't pick up, and the bike sits there taking up a stand while we chase them. I also want to see at a glance which jobs are waiting on an answer from a customer.",
+  "facts": [
+   "There are five of us: me, three mechanics and one person on the front desk.",
+   "If the extra work on a job adds up to less than £20, we just do it and add it to the bill without asking. Every customer agrees to that when they book the bike in.",
+   "The system runs in a web browser. There is a computer at the front desk and a shared tablet on the workshop wall.",
+   "Mechanics write down what they found and which parts it needs, but they do not set prices or contact customers. Nothing goes to the customer until whoever is on the front desk has checked the price and sent it.",
+   "When a mechanic finds several things on one bike, the customer must be able to say yes to some and no to others. Most people will take the brake pads and turn down the new wheel, and if it were all or nothing they would turn down the lot.",
+   "We do about sixty repairs in a normal week and nearly double that in spring.",
+   "If a customer has not answered two days after the message went out, we take that as a no. We finish the work that was booked in, tell them the bike is ready, and the invoice lists the extras as found but not done.",
+   "Most customers are commuters and families from the neighbourhood, and we know a good number of them by name.",
+   "Customers pay at the counter when they collect, by card or cash. The card machine is separate from the system and we type the amount in by hand.",
+   "When we ask a customer about extra work, the parts for it are put aside straight away so that nobody sells them over the counter while we wait. They go back on the shelf only if the customer says no.",
+   "If a customer says no to something the mechanic has marked as unsafe to ride, they still get the bike back, but the invoice has to state the fault and that they declined the repair. We do not hand the bike over until they have signed that.",
+   "Every bike gets a numbered paper tag on the handlebars when it is booked in, and that number goes on the job in the system."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   7,
+   10,
+   11
+  ]
+ },
+ "q2": {
+  "name": "Tool library reservations",
+  "idea": "I want members to be able to reserve a tool for a particular day from the catalogue on our website, instead of turning up and hoping it is on the shelf. Too many people drive over on a Saturday for something like the tile cutter and find it went out on Wednesday, and the volunteers get the earful. The desk needs to see what has been reserved when we are lending things out.",
+  "facts": [
+   "We have about 320 member households and roughly 600 tools on the shelves.",
+   "Only the tools we mark as in demand can be reserved, around forty of them such as the tile cutter, the carpet cleaner and the pressure washer. Everything else stays first come, first served, or half the shelves would be held back on a Saturday.",
+   "We open on Wednesday from 5 to 8 in the evening and on Saturday from 9 to 1, in a unit behind the community centre.",
+   "A tool that is reserved for a later day can still be lent out before then, but it must be due back the last time we are open before the reserved day. We would rather it was out being used than sitting on the shelf waiting.",
+   "A member can have only one reservation waiting at a time. Otherwise the same few people would book the popular tools every weekend.",
+   "The desk has an old Windows laptop and a barcode scanner, and members mostly look at the catalogue on their phones.",
+   "Eleven volunteers take turns at the desk, two at a time, and I am the only one who changes the settings.",
+   "We own several of some tools, four cordless drills for example. A reservation is for the kind of tool, not one particular drill, and the desk hands over whichever one is in.",
+   "Today people ring me or message our Facebook page to ask whether a tool is in, and I look it up on my phone.",
+   "A reserved tool is kept back only for the first hour we are open that day. After that anyone at the desk can borrow it, and the reservation counts as a no-show.",
+   "If the tool is still out when we close on the last opening before the reserved day, the reservation is not cancelled. The member is told that evening so they do not make the trip, and they are first in line for it the next time we are open.",
+   "A volunteer who has since moved away built the system about three years ago, and it has run on the same web hosting ever since."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q3": {
+  "name": "Make-up class tracking",
+  "idea": "I want the system to keep track of make-up classes. When a child misses their class they can come to a different one instead, and at the moment I keep who is owed what in a notebook, which is a mess, and I am sure we give away more than we should. The teacher needs to see on her register who is coming in for a make-up, and I want to be able to look a child up and see what they are owed.",
+  "facts": [
+   "We have about 180 pupils, most of them between three and sixteen.",
+   "A child only earns a make-up if the parent tells us before the class starts. If they just do not turn up, they get nothing.",
+   "Only two of us use the system: me and our receptionist, who does the front desk three afternoons a week.",
+   "Most of our classes are full, so a make-up does not need a free place in the class. We take up to two make-up children in any one class on any one day, on top of whoever is enrolled.",
+   "A make-up has to be used before the end of the same term. After that it is gone, and it is never turned into money off or a refund.",
+   "The office has one Windows desktop, and I also use my laptop at home in the evenings.",
+   "We teach ballet, tap, modern and street dance in two studios above the church hall.",
+   "When we cancel a class ourselves, for a sick teacher or snow, nobody gets a make-up for it. We take the price of that class off each family's invoice for the next term.",
+   "There are six teachers, and four of them only teach one or two days a week.",
+   "A make-up can be taken in a class of the child's own grade or the grade below, in the same style. Never in a grade above, because that is how children get hurt.",
+   "It starts from the first day of next term. Absences already in the system earn nothing, and the make-ups in my notebook I will sort out with the parents myself.",
+   "Most parents pay by bank transfer, and a few still bring a cheque."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q4": {
+  "name": "Half plot splitting",
+  "idea": "Our waiting list is over four years long now, so at the AGM the members voted to start splitting full plots into two halves. The system only knows whole plots, so I have been keeping track of the halves on a sheet of paper beside the laptop, and it is already going wrong. I would like to be able to split a plot in the system and have each half treated as a plot in its own right from then on.",
+  "facts": [
+   "Three of us use the system: me as secretary, the treasurer, and the lettings officer who shows new people round.",
+   "A half plot pays half the ground rent but the whole water charge and the whole membership fee. A half-plot tenant uses the tap as much as anyone and is a full member.",
+   "We have about 110 members, and the committee is seven volunteers who meet on the first Tuesday of the month.",
+   "Most splits will not be empty plots. A tenant who cannot manage a full plot gives up one half and stays on the other, and their tenancy carries on with the same start date rather than ending and starting again.",
+   "Everyone on the waiting list put their name down for a full plot, so turning down a half must not count against them. Normally a second refused offer sends a person to the bottom of the list.",
+   "We each use it on our own laptop at home. There is no computer and no internet at the site itself.",
+   "A former chairman's nephew built the system about six years ago and has since moved away.",
+   "We lease the land from the town council as 84 numbered plots, and the yearly return we send them goes plot by plot. A split plot must still show there as one plot under its old number, with both tenants named, so the total stays 84.",
+   "When a plot is split part-way through the rent year, the rent already paid on it stands. Nobody gets a refund, and whoever takes on a half pays nothing for it until the next October bills.",
+   "About twenty members have no email, so anything for them is printed and posted.",
+   "The trading hut sells compost and seed potatoes on Sunday mornings and keeps its own cash book, which has never been in the system.",
+   "Cultivation warnings belong to the person, not the ground. A tenant who stays on one half of their old plot keeps the warnings they had, and whoever takes the other half starts with none."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   12
+  ]
+ },
+ "q5": {
+  "name": "Cafe standing orders",
+  "idea": "Most of our cafes take the same coffee week in, week out, and Dana still types every one of those orders in by hand. I want to set a cafe up once with a standing order and have its orders come up by themselves from then on, treated like any other order. We still need to be able to change one when a cafe rings up.",
+  "facts": [
+   "There are five of us: me, two roasters who also pack, a van driver, and Dana in the office.",
+   "When a cafe rings to change its standing order, it nearly always means from now on. A change should carry on into every later delivery unless we say it is for this once.",
+   "We supply about 70 cafes, restaurants and farm shops, nearly all within an hour's drive.",
+   "I buy green coffee and plan the roaster from the orders for the next four weeks. Standing orders have to show that far ahead, not turn up a few days before.",
+   "When a delivery day falls on a bank holiday or a day we are shut, that delivery goes out on the last working day before. It is never skipped and never pushed later, because the cafe would run out.",
+   "The office has a Windows desktop and a laptop, and there is an old iPad on the wall in the roastery.",
+   "Dana and I are the only ones who enter anything. The roasters look at the day's list on the iPad and print the bag labels from it.",
+   "Coffee is charged at the price on the day it is delivered. When we put prices up, standing orders already in the system for later dates must go up too.",
+   "Orders come in by phone, text and email, mostly on Sunday night and Monday morning.",
+   "Our single origins change every couple of months. When one is finished, a standing order for it moves to the coffee we name as its replacement and the cafe gets told; the line must never just drop off.",
+   "A cafe more than 45 days behind on its invoices gets no coffee until it pays. Its standing order should wait for me to release it, not go out and not be cancelled.",
+   "My nephew wrote the system about six years ago and has since moved abroad, so nobody here knows how it works inside."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q6": {
+  "name": "Prepaid lesson blocks",
+  "idea": "I'd like pupils to be able to pay up front for a block of ten lessons for the price of nine, instead of paying for every lesson as they go. At the moment each lesson is paid for on its own, we spend far too much time chasing money, and too many pupils drift away after three or four lessons. Once someone has bought a block, booking a lesson should just come off what they have left, and both they and we should be able to see how much that is.",
+  "facts": [
+   "We have seven instructors and about 180 pupils on the books at any one time.",
+   "When we say a lesson we mean one hour of driving. Most pupils book an hour and a half or two hours at a time, and that should take an hour and a half or two hours off their block, not one.",
+   "The office is me and one part-timer who works mornings. We have two Windows desktop computers, and the instructors use their own phones.",
+   "If a pupil cancels with less than 48 hours' notice, or doesn't turn up, that time is still used up from their block. With more notice than that it goes back to them.",
+   "Instructors are paid the same for a block lesson as for any other lesson, worked out on the full single price. The discount comes out of the school's share, never theirs.",
+   "Pupils book either by ringing the office or on the pupil page on their phone. About two thirds of bookings now come in online.",
+   "Today about half the pupils pay by card when they book online, and the rest hand cash to the instructor in the car.",
+   "If a pupil gives up and wants money back, we charge the hours they have had at the normal single price and refund the rest of what they paid. They don't keep the discount on a block they didn't finish.",
+   "Blocks are for ordinary lessons only. Test day, where the pupil has the car for the test and an hour's warm-up beforehand, is always paid for separately at its own price.",
+   "We run six dual-control cars, and each instructor keeps the same car all week.",
+   "A block lasts twelve months from the day it is paid for. After that whatever is left is gone and can't be booked.",
+   "We opened in 2009 and have used this system for about four years. Most pupils are sixth-formers, so the diary is busiest after four o'clock and on Saturdays."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q7": {
+  "name": "Per-concert player sign-up",
+  "idea": "At the moment everyone pays one subscription for the year and the program assumes they are in every concert, but that is not how it goes any more: people sit a concert out when work or family gets in the way. I would like players signed up concert by concert instead, with the subs, the rehearsal registers and the part lists all going by who is signed up for what. It would save me a week of emails before every concert, and it would stop us charging people for concerts they are not in.",
+  "facts": [
+   "We have about 65 players on the books and a committee of seven.",
+   "A concert costs £45, but nobody pays more than £120 in a season (September to July), which is what the yearly subscription is now.",
+   "We rehearse on Tuesday evenings from 7.30 to 9.45 in a primary school hall, in term time only.",
+   "Most of our older players never log in to anything, so each section leader has to be able to sign up the people in their own section, and nobody else's.",
+   "We bring in extras for most concerts, a harpist or a third horn say, who are not members. They must be on that concert's register and part list but never be charged or shown as owing anything.",
+   "I use the program on a Windows laptop at home, and the treasurer uses it on her iPad.",
+   "We give three concerts a season, in November, March and June, mostly in the parish church.",
+   "Strings can always play, but wind, brass and percussion seats are fixed by the pieces (two flutes, two oboes and so on). When more sign up than there are seats the conductor chooses, not whoever signed up first, and the rest are reserves who owe nothing.",
+   "The first rehearsal of each concert is a free try. Once a player has come to a second rehearsal for that concert the fee is owed, and it stays owed even if they drop out later.",
+   "Nearly everyone pays by bank transfer, and the treasurer checks the payments against the bank statement about once a month.",
+   "People do not always play the same thing: violinists move between firsts and seconds from one concert to the next, and our second oboe plays viola when there is no part for her. So a sign-up has to say which section the player is in for that concert.",
+   "The librarian hires most of our music from a hire library and collects the parts back at the concert."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q8": {
+  "name": "Recall reminders",
+  "idea": "Every month I sit down with the records and work out who is due back in, and then we send the reminders out one at a time. It takes most of a day, people still get missed, and every missed patient is an eye test and probably a pair of glasses we never see. I'd like the system to work out for itself who is due and get the reminders out, and to show me who has had one and still not come back.",
+  "facts": [
+   "There are five of us: me, one other optometrist who works three days a week, a dispensing optician, and two receptionists who share the front desk.",
+   "Reminders go as a text message to any patient we hold a mobile number for, and as a printed letter in the post to everyone else. We do not send them by email.",
+   "There are three computers, all Windows: one at the front desk, one in the test room and one in the back office.",
+   "At the end of every eye test the optometrist decides when that patient should come back: usually two years, one year for children and the over-seventies, and sometimes only three or six months. The reminder has to go by that date, not by one rule for everybody.",
+   "Nothing is to go out on its own. Once a week one of the receptionists looks through the reminders that are ready, takes out anyone who should not get one, and only then sends them.",
+   "We have a little over six thousand patients on file and do about forty eye tests in a normal week.",
+   "Everyone who works here uses the system, each with their own login: the receptionists for the diary all day, the two of us who test in the test room, and me in the back office for the orders and the figures.",
+   "Contact lens wearers have a contact lens check every twelve months on top of their eye test. It has its own due date and its own reminder, and one does not stand in for the other.",
+   "A patient gets one reminder three weeks before they are due and a second one six weeks after the due date if they have still not booked. After that we send nothing more and they go on a list for us to telephone.",
+   "The practice has been in the same shop on the high street for nineteen years, and I have owned it for the last eleven.",
+   "Anyone who is already more than a year overdue on the day this is switched on must be sent nothing at all. Those patients are listed for us to telephone instead.",
+   "A local IT man looks after the computers and takes the backups; none of us here knows how the system works inside."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ]
+ },
+ "q9": {
+  "name": "Red card bans",
+  "idea": "When a referee puts a red card in the match report, I want the system to work out the ban by itself and make sure that player does not play again until it has been served. At the moment I keep the bans in a notebook and ring round the coaches on a Friday night, and last season a banned player still played twice before anyone noticed. People need to be able to see who is out and for how long.",
+  "facts": [
+   "The league has 64 teams from 19 clubs, from under-9s to under-16s, with about 950 registered players.",
+   "A sending-off for two yellow cards is a one-match ban and a straight red card is three matches. If the referee reports violence or abuse of a match official, the player is out until our discipline panel has met and set the length.",
+   "I am the league secretary, a volunteer like everyone else, and I do the league's work in the evenings on my laptop at home.",
+   "About one player in six also turns out for a second team, usually the age group above. A banned player is out for every team in the league, but only the matches of the team they were sent off playing for count the ban down.",
+   "A ban is served only by league and cup matches that are played to the final whistle. A match that is postponed, abandoned or awarded as a walkover does not count towards it.",
+   "We have about 40 referees, most of them aged sixteen to twenty, and the home club pays them £25 a match in cash.",
+   "Nearly all the coaches use the system on their phones, and few of them have a computer they would use for it.",
+   "Because these are children, a ban is shown only to the player's own coach, their club secretary, their parents and the league officers. Other clubs must not see it, and the name must never appear on the public website.",
+   "Matches are on Saturday mornings from September to the end of April, with three weeks off over Christmas.",
+   "Any part of a ban still unserved when the season ends carries over to the next season. It follows the player to the new age group, and to a new club if they move within the league.",
+   "Coaches fill in the team sheet after the match, from who actually played. If a banned player did play, the sheet must still be accepted as it happened; the match is flagged to me and it does not count towards the ban.",
+   "The system was written four years ago by a parent who has since moved away, and nobody on the committee can program."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ },
+ "q10": {
+  "name": "Shop credit accounts",
+  "idea": "I'd like the system to handle shop credit. When someone brings books in to sell, we should be able to pay them in credit instead of cash, have the system remember what they've got, and let them spend it at the till. Cash going out of the drawer is hard on us in the quiet months, and people who take credit come back and buy more. I also want to be able to see how much credit is outstanding in total.",
+  "facts": [
+   "Four of us work here: me, one full-time assistant and two people who do Saturdays.",
+   "Credit can pay for no more than half of any one sale. The rest has to be money.",
+   "There is one till at the front desk, a Windows PC with a receipt printer, and a laptop in the back room where books are priced.",
+   "We offer half as much again in credit as in cash, so a pile worth £10 in cash is worth £15 in credit. The system should work that out from the cash offer and not leave it to whoever is at the desk.",
+   "Credit belongs to a household, not to one person: partners and children pay into and spend from the same balance. We find it by surname and street, and nobody carries a card or a number.",
+   "People bring books in to sell most days, usually a bag or a box at a time. Today we pay for them in cash out of the till drawer and enter it in the system as a purchase.",
+   "We have about 14,000 books over two floors, each with a stock number on a sticker inside the cover.",
+   "Credit runs out when an account has not been added to or spent from for two years. Any use starts the two years again for the whole balance.",
+   "We are open Tuesday to Saturday, ten till five.",
+   "We do not give money back on returns. A returned book, however it was paid for, goes onto the customer's credit at the price they paid.",
+   "For years we have written credit on slips of paper, and there is no list of them. When someone brings a slip in, staff must be able to put its amount onto that person's credit without any books being bought.",
+   "The system was written for us about six years ago by a regular customer who has since moved away."
+  ],
+  "deciding": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   11
+  ]
+ }
+}

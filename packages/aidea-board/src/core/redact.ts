@@ -156,3 +156,18 @@ export function maskKey(key: string): string {
   if (trimmed.length < 12) return "…[hidden]";
   return `${trimmed.slice(0, 7)}…${trimmed.slice(-4)}`;
 }
+
+/**
+ * Free text that a model wrote or that is read back from a run folder, as one
+ * short line: a line break or a control character in it would otherwise reach
+ * the terminal or start a line of its own in a file. Every control character
+ * becomes a space, and a text over `max` is cut and marked, so the result can
+ * be one character longer than `max`. It sits in this file because both the
+ * run store and the code that reads model answers print through this module.
+ */
+export function oneLine(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  // eslint-disable-next-line no-control-regex
+  const flat = value.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim();
+  return flat.length > max ? flat.slice(0, max) + "…" : flat;
+}

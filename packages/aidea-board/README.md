@@ -67,7 +67,7 @@ aidea-board run "Shareable weekly meal plans for our recipe app"     # review an
 aidea-board run --file idea.md --out prompt.md
 ```
 
-`run` refines the idea, asks up to three follow-up questions when you are on a terminal (Enter skips one), picks the board, runs the reviewers in parallel, writes the board's verdict and then the coding-agent prompt. The prompt goes to standard output and to `prompt.md` in the run folder; progress, token counts and the estimated cost go to standard error.
+`run` refines the idea, asks up to eight follow-up questions, each asking for one decision, when you are on a terminal (Enter skips one), passes your answers through the input safety screen before any other step reads them, picks the board, runs the reviewers in parallel, writes the board's verdict and then the coding-agent prompt. The prompt goes to standard output and to `prompt.md` in the run folder; progress, token counts and the estimated cost go to standard error.
 
 | Flag | Effect |
 |------|--------|
@@ -87,7 +87,7 @@ Other commands:
 | Command | What it does |
 |---------|--------------|
 | `resume <run>` | Continue a run that stopped (Ctrl-C, a bad key, no credit, a network failure). Finished calls are never repeated. Pass `--no-enhance` again if the run was started that way |
-| `regenerate <run> [--outcome prompt\|ideation]` | Write the run's ending again from the same reviews, or its other ending: one call, and the old file is kept in `history/` |
+| `regenerate <run> [--outcome prompt\|ideation]` | Write the run's ending again from the same reviews, or its other ending: one call, and the old file is kept in `history/`. A run whose answers were never screened (one from an earlier version) gets that safety screen first, as one more call |
 | `continue <run> [--direction N] [--note "..."]` | Another round: a new run from a finished one (see below) |
 | `answer <run> --file answers.json` | Answer a waiting run's questions (a JSON array of strings), then `resume` |
 | `runs list`, `runs show <run>` | Past runs, with per-phase tokens and cost |
@@ -105,7 +105,7 @@ When a model call keeps failing for a reason that may pass (network, rate limit,
 
 ```bash
 aidea-board run --outcome ideation "Something like a habit tracker, but for teams"
-aidea-board regenerate last --outcome ideation      # from a finished run's reviews: one call
+aidea-board regenerate last --outcome ideation      # from a finished run's reviews, with no new reviews
 aidea-board continue last --direction 2 --note "iOS only"   # another round, on one direction
 ```
 

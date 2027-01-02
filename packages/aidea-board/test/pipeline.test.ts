@@ -10,11 +10,17 @@ import { ProviderError, type ModelTask } from "../src/providers/types.ts";
 import { advance, writeAnswers, type Step } from "../src/run/pipeline.ts";
 import { readUsage, runToCompletion, summarizeUsage } from "../src/run/runner.ts";
 import { RunStore } from "../src/run/store.ts";
-import { OPTS, tempHome } from "./helpers.ts";
+import { cli, OPTS, taskFromFile, tempHome } from "./helpers.ts";
 
 const models = baseModelTable();
 const ctx = { customAgents: [], maxAttempts: 2 };
 const IDEA = "Build a to-do web app with sign-in and per-user lists. Users must never see each other's lists.";
+
+/** The mock's answer for a task, with the first pass of the refine step asking these questions instead of its own. */
+function answerAsking(task: ModelTask, questions: string[]): string {
+  if (task.id !== "enhance-initial-orchestrator") return mockAnswer(task);
+  return JSON.stringify({ ...(JSON.parse(mockAnswer(task)) as Record<string, unknown>), follow_up_questions: questions });
+}
 
 test("API mode: the whole pipeline runs to a prompt, every call is in usage.jsonl", async () => {
   const t = tempHome();
@@ -97,8 +103,131 @@ test("asked questions wait for answers; answered ones reach the second pass", as
     assert.equal(done.kind, "done");
     const further = client.calls.find((c) => c.id === "enhance-further-orchestrator");
     assert.ok(further && further.user.includes("Just me and my partner."));
-    // Specialists ran once: the second pass reuses their analyses.
-    assert.equal(client.calls.filter((c) => c.role === "enhance_specialist").length, 3);
+    // Specialists ran once: the second pass reuses their analyses. The one new call reads the answers.
+    const specialists = client.calls.filter((c) => c.role === "enhance_specialist").map((c) => c.id);
+    assert.equal(specialists.filter((id) => id.startsWith("enhance-initial-")).length, 3);
+    assert.deepEqual(specialists.filter((id) => !id.startsWith("enhance-initial-")), ["enhance-answers-prompt_security"]);
+    // The safety screen read the answers before the second pass did, and its call is recorded like every other.
+    const order = client.calls.map((c) => c.id);
+    assert.ok(order.indexOf("enhance-answers-prompt_security") < order.indexOf("enhance-further-orchestrator"), order.join(", "));
+    const usage = readUsage(store);
+    assert.equal(usage.length, client.calls.length);
+    assert.deepEqual(usage.filter((u) => u.task === "enhance-answers-prompt_security").map((u) => `${u.role}, ${u.phase}`), ["enhance_specialist, enhancement"]);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("the refine step keeps eight of nine questions", async () => {
+  const t = tempHome();
+  try {
+    const nine = Array.from({ length: 9 }, (_, i) => `Question ${i + 1}?`);
+    const store = RunStore.create(path.join(t.dir, "runs"), IDEA, { mode: "api", options: { ...OPTS, ask: true }, toolVersion: "test" });
+    const client = new MockClient((task) => ({ text: answerAsking(task, nine) }));
+    const waiting = await runToCompletion(store, ctx, { client, models, concurrency: 3 });
+    assert.equal(waiting.kind, "questions");
+    assert.deepEqual((waiting as Extract<Step, { kind: "questions" }>).questions, nine.slice(0, 8));
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a question holding a line break and an escape character is stored and returned as one line", async () => {
+  const t = tempHome();
+  try {
+    const store = RunStore.create(path.join(t.dir, "runs"), IDEA, { mode: "api", options: { ...OPTS, ask: true }, toolVersion: "test" });
+    const client = new MockClient((task) => ({ text: answerAsking(task, ["Which users\nsign in,\r\n\tand \u001b[31mhow?", `Too long ${"x".repeat(700)}`]) }));
+    const asked: string[] = [];
+    // The terminal records each answer under the question's text as it was asked.
+    const ask = async (questions: string[]) => {
+      asked.push(...questions);
+      return questions.map((question, i) => ({ question, answer: `Answer ${i + 1}.` }));
+    };
+    const done = await runToCompletion(store, ctx, { client, models, concurrency: 3, ask });
+    assert.equal(done.kind, "done");
+    assert.equal(asked[0], "Which users sign in, and [31mhow?");
+    assert.equal(asked.length, 2);
+    assert.equal(asked[1]?.length, 600, "a long question is cut to the limit");
+    const stored = store.readJson<{ value: { follow_up_questions: string[] } }>("enhance/initial/orchestrator.json");
+    assert.deepEqual(stored?.value.follow_up_questions, asked);
+    // Each answer is matched to its question by the question's text, so a question that was flattened or cut must still count as answered.
+    const further = client.calls.find((c) => c.id === "enhance-further-orchestrator") as ModelTask;
+    assert.ok(further.user.includes(JSON.stringify({ question: "Which users sign in, and [31mhow?", answer: "Answer 1." })), further.user);
+    const synth = client.calls.find((c) => c.role === "synthesis") as ModelTask;
+    assert.ok(!synth.user.includes("Unanswered question"), synth.user);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("an answer an older build recorded under the question as the model wrote it still counts as answered", async () => {
+  const t = tempHome();
+  try {
+    // Two spaces in a row, a line break and a no-break space: the asked list flattens all three now.
+    const written = ["Who signs in?  Staff or customers?", "Qui sont\nles utilisateurs\u202f?"];
+    const store = RunStore.create(path.join(t.dir, "runs"), IDEA, { mode: "api", options: { ...OPTS, ask: true }, toolVersion: "test" });
+    const client = new MockClient((task) => ({ text: answerAsking(task, [...written, "Which plan?"]) }));
+    const waiting = await runToCompletion(store, ctx, { client, models, concurrency: 3 });
+    assert.deepEqual((waiting as Extract<Step, { kind: "questions" }>).questions, ["Who signs in? Staff or customers?", "Qui sont les utilisateurs ?", "Which plan?"]);
+    // The older build kept the question's text as it came, and the run format did not change, so its folder is read.
+    writeAnswers(store, written.map((question, i) => ({ question, answer: `Answer ${i + 1}.` })), false);
+    const done = await runToCompletion(store, ctx, { client, models, concurrency: 3 });
+    assert.equal(done.kind, "done", JSON.stringify(done));
+    const synth = client.calls.find((c) => c.role === "synthesis") as ModelTask;
+    assert.ok(synth.user.includes("Answer 1.") && synth.user.includes("Answer 2."), synth.user);
+    // Only the question nobody answered is carried as unconfirmed.
+    assert.deepEqual(synth.user.match(/Unanswered question: .*/g), ["Unanswered question: Which plan?"], synth.user);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("the answer command takes eight answers", () => {
+  const t = tempHome();
+  try {
+    const env = { ...t.env, ANTHROPIC_API_KEY: "" };
+    const nine = Array.from({ length: 9 }, (_, i) => `Question ${i + 1}?`);
+    // One question comes with a line break: the answer command reads the questions back from the run folder, and must match them the same way.
+    nine[1] = "Question 2,\nin two lines?";
+    const answerTasks = (step: Record<string, unknown>) => {
+      for (const task of step.tasks as Array<{ task_file: string; answer_file: string }>) {
+        fs.writeFileSync(task.answer_file, answerAsking(taskFromFile(fs.readFileSync(task.task_file, "utf8")), nine));
+      }
+    };
+    const start = cli("bin-skill", ["start", IDEA], { cwd: t.dir, env });
+    assert.equal(start.status, 0, start.stderr);
+    const run = String(start.json().run);
+    let step = start.json();
+    for (let i = 0; i < 5 && step.status === "tasks"; i++) {
+      answerTasks(step);
+      step = cli("bin-skill", ["next", run], { cwd: t.dir, env }).json();
+    }
+    assert.equal(step.status, "questions", JSON.stringify(step));
+    const questions = step.questions as string[];
+    assert.equal(questions.length, 8);
+    assert.equal(questions[1], "Question 2, in two lines?");
+
+    // A run folder from an older build holds the question as the model wrote it. Its answer is still recorded under the text that was asked.
+    const storedFile = path.join(run, "enhance/initial/orchestrator.json");
+    const stored = JSON.parse(fs.readFileSync(storedFile, "utf8")) as { value: { follow_up_questions: string[] } };
+    stored.value.follow_up_questions[1] = nine[1] as string;
+    fs.writeFileSync(storedFile, JSON.stringify(stored));
+
+    fs.writeFileSync(String(step.answers_file), JSON.stringify(questions.map((_, i) => `Answer ${i + 1}.`)));
+    const answered = cli("bin-skill", ["answer", run, "--file", String(step.answers_file)], { cwd: t.dir, env });
+    assert.equal(answered.status, 0, answered.stderr);
+    const recorded = JSON.parse(fs.readFileSync(path.join(run, "enhance/answers.json"), "utf8")) as { answers: Array<{ question: string; answer: string }> };
+    assert.deepEqual(recorded.answers, questions.map((question, i) => ({ question, answer: `Answer ${i + 1}.` })));
+
+    step = answered.json();
+    for (let i = 0; i < 10 && step.status === "tasks"; i++) {
+      answerTasks(step);
+      step = cli("bin-skill", ["next", run], { cwd: t.dir, env }).json();
+    }
+    assert.equal(step.status, "done", JSON.stringify(step));
+    const further = fs.readFileSync(path.join(run, "tasks/enhance-further-orchestrator.md"), "utf8");
+    for (let i = 0; i < 8; i++) assert.ok(further.includes(`"answer":"Answer ${i + 1}."`), `answer ${i + 1} reached the second pass`);
+    assert.ok(!fs.readFileSync(path.join(run, "tasks/synthesis.md"), "utf8").includes("Unanswered question"), "every answered question counts as answered");
   } finally {
     t.cleanup();
   }

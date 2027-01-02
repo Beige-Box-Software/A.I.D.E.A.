@@ -26,7 +26,8 @@ reads no key: the agent answers each task file with its own model.
   answer <run> --file answers.json | --skip     Record the person's answers to the questions
   retry <run> [--project-agents] [--no-enhance] Give the unfinished steps of a failed run fresh tries
   regenerate <run> [--outcome prompt|ideation]  Write the run's ending again from the same reviews,
-                                                or its other ending (one task, no new reviews)
+                                                or its other ending (one task, no new reviews; a run
+                                                whose answers were never screened gets that screen first)
   continue <run> [--direction N] [--note "..."] [--outcome ...] [--tier ...] [--title "..."]
                                                 Another round: a new run from a finished one. Starts
                                                 from the report's "Run this next" request, or from

@@ -528,6 +528,20 @@ test("questions and the refined idea shown on the terminal are masked like every
   assert.equal(shown.match(/sk-ant-…\[redacted\]/g)?.length, 2, shown);
 });
 
+test("a refined idea holding an escape character is printed without it, and keeps its line breaks and tabs", async () => {
+  const input = new PassThrough();
+  const output = new PassThrough();
+  let shown = "";
+  output.on("data", (d: Buffer) => (shown += d.toString("utf8")));
+  // An escape sequence that clears the screen, a carriage return that would overwrite the line, a bell and a C1 control.
+  const asked = askOnTerminal(["Who are the users?"], "A to-do app.\x1b[2J\x1b]0;title\x07\n\tShared lists.\rOverwritten\u009b31m", { input, output, terminal: false });
+  setTimeout(() => input.end("\n"), 50);
+  await asked;
+  // eslint-disable-next-line no-control-regex
+  assert.ok(!/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/.test(shown), JSON.stringify(shown));
+  assert.ok(shown.includes("  A to-do app.[2J]0;title\n  \tShared lists.Overwritten31m\n"), JSON.stringify(shown));
+});
+
 test("the committed skill script loads only Node's file and text modules and has no way to load another", () => {
   const script = fs.readFileSync(path.resolve(ROOT, "../../skills/aidea/scripts/aidea.mjs"), "utf8");
   const loaded = [...new Set([...script.matchAll(/^import\s[^;\n]*?\sfrom\s+"([^"]+)";?$/gm)].map((m) => m[1] as string))].sort();
