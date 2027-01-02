@@ -21,17 +21,10 @@ acceptance criteria and the open questions. Everything stays on your machine:
 your key is read locally and sent only to the model provider.
 
 Your own key (Anthropic):
-  schedule "<idea>" | --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
-                                         Save an ideation idea for this workspace; calls no model.
-                                         Prints the command that starts it (--json: status
-                                         "scheduled", id, dir, start_command)
-  schedule list [--runs-dir DIR] [--json]
-                                         Saved ideation schedules, in this workspace or in that
-                                         runs folder
-  schedule start <id> [run flags]        Start that saved idea as an ideation run, on demand
-                                         (<id> from schedule list, or "last"; the flags of run
-                                         without --file). Refused while the run it last started
-                                         is unfinished
+  schedule start <id> [run flags]        Start a saved idea (see schedule below) as an ideation
+                                         run, on demand (<id> from schedule list, or "last"; the
+                                         flags of run without --file). Refused while the run it
+                                         last started is unfinished
   run "<idea>" | --file idea.md | -      Review an idea and write the prompt (prints it)
       --title "a few words"              Name the run folder (default: from the idea's own words)
       --outcome prompt|ideation          What the run ends in: a coding-agent prompt (default), or an
@@ -68,7 +61,13 @@ Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
-  schedule "<idea>" | list
+  schedule "<idea>" | --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
+                                         Save an ideation idea for this workspace, to start later
+                                         with schedule start. Prints the command that starts it
+                                         (--json: status "scheduled", id, dir, start_command)
+  schedule list [--runs-dir DIR] [--json]
+                                         Saved ideation schedules, in this workspace or in that
+                                         runs folder
   config init | show | path
   doctor [--offline]                     Check Node, config, key and API access
 

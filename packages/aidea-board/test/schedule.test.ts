@@ -418,9 +418,14 @@ test("the full CLI's help files schedule start with run: it can wait for answers
     assert.match(help, /3 waiting for answers \(run, resume,\s+schedule start\)/);
     assert.match(help, /start, next and retry \(and continue on a run a coding agent made\) print JSON/);
     assert.match(help, /Start only schedules you saved/);
+    // Saving and listing call no model, so they are listed as free; only the command that starts a run stands with run.
     const free = help.slice(help.indexOf("Free, no model call:"), help.indexOf("Paid, one small call:"));
-    assert.match(free, /schedule "<idea>" \| list\n/);
-    assert.doesNotMatch(free, /schedule.*start/);
+    assert.match(free, /^  schedule "<idea>" \| --file idea\.md /m);
+    assert.match(free, /^  schedule list /m);
+    assert.doesNotMatch(free, /^\s*schedule start/m);
+    const own = help.slice(help.indexOf("Your own key"), help.indexOf("Free, no model call:"));
+    assert.match(own, /^  schedule start <id> \[run flags\]/m);
+    assert.doesNotMatch(own, /schedule "<idea>"|schedule list \[/);
   } finally {
     t.cleanup();
   }
@@ -819,6 +824,88 @@ test("the help texts and SKILL.md name every flag schedule takes, and the skill 
     assert.match(skill, /and the one file you save with `schedule --file`/);
     assert.match(skill, /`schedule list` \(each takes `--runs-dir`/);
     assert.match(skill, /refused with exit code 2 and a plain message/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a linked runs folder does not stop saving or listing a schedule, only starting one", () => {
+  const t = tempHome();
+  try {
+    // Saving and listing never use the runs folder, so a link there is not theirs to refuse.
+    const outside = path.join(t.dir, "outside");
+    fs.mkdirSync(outside);
+    fs.mkdirSync(path.join(t.dir, ".aidea-board"));
+    fs.symlinkSync(outside, path.join(t.dir, ".aidea-board", "runs"));
+    const saved = cli("bin-skill", ["schedule", "--title", "meal plan", IDEA], { cwd: t.dir, env: t.env });
+    assert.equal(saved.status, 0, saved.stderr);
+    const listed = cli("bin-skill", ["schedule", "list"], { cwd: t.dir, env: t.env });
+    assert.equal(listed.status, 0, listed.stderr);
+    assert.match(listed.stdout, /meal-plan/);
+    const started = cli("bin-skill", ["schedule", "start", "last"], { cwd: t.dir, env: t.env });
+    assert.equal(started.status, 1, started.stdout);
+    assert.match(String(started.json().reason), /symbolic link/);
+    assert.deepEqual(fs.readdirSync(outside), []);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a long title is stored as it is read back, so starting the schedule does not change it", () => {
+  const t = tempHome();
+  try {
+    const long = "a weekly meal plan that a whole household can share and change together";
+    const saved = cli("bin-skill", ["schedule", "--title", long, IDEA], { cwd: t.dir, env: t.env });
+    assert.equal(saved.status, 0, saved.stderr);
+    const file = path.join(onlySchedule(t.dir), "schedule.json");
+    const before = String(readJson(file).title);
+    assert.equal(before, long.slice(0, 40) + "…");
+    const started = cli("bin-skill", ["schedule", "start", "last"], { cwd: t.dir, env: t.env });
+    assert.equal(started.status, 0, started.stderr);
+    assert.equal(readJson(file).title, before);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a run that the schedule cannot record is not kept", async () => {
+  const t = tempHome();
+  try {
+    const { runsDir, id, folder } = savedIn(t.dir, t.env);
+    let runDir = "";
+    const started = cmdSchedule(["start", id, "--runs-dir", runsDir], async (idea, _values, claim) => {
+      claim(() => {
+        const run = RunStore.create(runsDir, idea, INIT);
+        runDir = run.dir;
+        // The record stops being one this build reads between the run being made and the run being recorded.
+        fs.writeFileSync(path.join(folder, "schedule.json"), "{}");
+        return run;
+      });
+      return 0;
+    });
+    await assert.rejects(started, /could not be recorded in schedule .*No run was made/);
+    assert.notEqual(runDir, "");
+    assert.equal(fs.existsSync(runDir), false);
+    assert.equal(fs.existsSync(path.join(folder, "starting.lock")), false);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a save that fails partway leaves no schedule folder behind", (ctx) => {
+  const t = tempHome();
+  try {
+    const root = schedulesDir(t.dir);
+    const write = fs.writeFileSync;
+    ctx.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, ...rest: [string, fs.WriteFileOptions?]) => {
+      if (String(file).includes("idea.md")) throw Object.assign(new Error("ENOSPC: no space left on device"), { code: "ENOSPC" });
+      return write(file, ...rest);
+    });
+    assert.throws(() => ScheduleStore.create(root, IDEA, { title: "meal plan" }), /ENOSPC/);
+    ctx.mock.restoreAll();
+    assert.deepEqual(fs.readdirSync(root).filter((n) => n !== ".gitignore"), []);
+    // The name is free again: the next save gets it, not "-2".
+    assert.match(path.basename(ScheduleStore.create(root, IDEA, { title: "meal plan" }).dir), /-meal-plan$/);
   } finally {
     t.cleanup();
   }

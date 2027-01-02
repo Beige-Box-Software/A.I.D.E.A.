@@ -5206,9 +5206,8 @@ function runsDirFrom(flag) {
   return dir;
 }
 function schedulesDirFrom(runsDirFlag) {
-  const runs = runsDirFrom(runsDirFlag);
   if (runsDirFlag ?? envSetting("RUNS_DIR")) {
-    const named = path5.resolve(runs);
+    const named = path5.resolve(runsDirFrom(runsDirFlag));
     const dir2 = path5.join(named, "schedules");
     refuseLinksBelow(named, dir2);
     return dir2;
@@ -5830,6 +5829,7 @@ var ISO_RE2 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 var IGNORE_ALL2 = "# AIDEA: a schedule holds an idea to run later. Delete this file to commit it.\n*\n";
 var MAX_SAME_NAME2 = 500;
 var LOCK_FILE = "starting.lock";
+var TITLE_MAX = 40;
 function writeIgnoreFile2(file) {
   try {
     fs7.writeFileSync(file, IGNORE_ALL2, { encoding: "utf8", flag: "wx" });
@@ -5875,7 +5875,7 @@ var ScheduleStore = class _ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id: raw.id,
       created_at: raw.created_at,
-      title: typeof raw.title === "string" ? oneLine(raw.title, 40) : "",
+      title: oneLine(raw.title, TITLE_MAX),
       // Joined into a path and printed: only an id that key masking leaves alone, as every id this tool makes is.
       ...typeof raw.last_run === "string" && RUN_ID_RE.test(raw.last_run) && isRedactionSafe(raw.last_run) ? { last_run: raw.last_run } : {}
     };
@@ -5902,7 +5902,12 @@ var ScheduleStore = class _ScheduleStore {
     }
     try {
       const run = create();
-      this.writeRecord({ ...this.read().record, last_run: path8.basename(run.dir) });
+      try {
+        this.writeRecord({ ...this.read().record, last_run: path8.basename(run.dir) });
+      } catch (err2) {
+        fs7.rmSync(run.dir, { recursive: true, force: true });
+        throw new RunError(`The run could not be recorded in schedule ${path8.basename(this.dir)} (${err2.message}). No run was made.`);
+      }
       return run;
     } finally {
       fs7.rmSync(lock, { force: true });
@@ -5920,10 +5925,15 @@ var ScheduleStore = class _ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: (/* @__PURE__ */ new Date()).toISOString(),
-      title: init.title?.trim() ?? ""
+      title: oneLine(init.title, TITLE_MAX)
     };
-    store.writeRecord(record);
-    store.files.writeText("idea.md", idea.trim() + "\n");
+    try {
+      store.writeRecord(record);
+      store.files.writeText("idea.md", idea.trim() + "\n");
+    } catch (err2) {
+      fs7.rmSync(store.dir, { recursive: true, force: true });
+      throw err2;
+    }
     return store;
   }
 };
@@ -6075,17 +6085,10 @@ acceptance criteria and the open questions. Everything stays on your machine:
 your key is read locally and sent only to the model provider.
 
 Your own key (Anthropic):
-  schedule "<idea>" | --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
-                                         Save an ideation idea for this workspace; calls no model.
-                                         Prints the command that starts it (--json: status
-                                         "scheduled", id, dir, start_command)
-  schedule list [--runs-dir DIR] [--json]
-                                         Saved ideation schedules, in this workspace or in that
-                                         runs folder
-  schedule start <id> [run flags]        Start that saved idea as an ideation run, on demand
-                                         (<id> from schedule list, or "last"; the flags of run
-                                         without --file). Refused while the run it last started
-                                         is unfinished
+  schedule start <id> [run flags]        Start a saved idea (see schedule below) as an ideation
+                                         run, on demand (<id> from schedule list, or "last"; the
+                                         flags of run without --file). Refused while the run it
+                                         last started is unfinished
   run "<idea>" | --file idea.md | -      Review an idea and write the prompt (prints it)
       --title "a few words"              Name the run folder (default: from the idea's own words)
       --outcome prompt|ideation          What the run ends in: a coding-agent prompt (default), or an
@@ -6122,7 +6125,13 @@ Free, no model call:
   board "<idea>" [--tier ...]            Preview the tier and which reviewers would sit
   agents list | show <id> | add <file.md> | remove <id> | path
   runs list | show <run>
-  schedule "<idea>" | list
+  schedule "<idea>" | --file idea.md [--title "a few words"] [--runs-dir DIR] [--json]
+                                         Save an ideation idea for this workspace, to start later
+                                         with schedule start. Prints the command that starts it
+                                         (--json: status "scheduled", id, dir, start_command)
+  schedule list [--runs-dir DIR] [--json]
+                                         Saved ideation schedules, in this workspace or in that
+                                         runs folder
   config init | show | path
   doctor [--offline]                     Check Node, config, key and API access
 

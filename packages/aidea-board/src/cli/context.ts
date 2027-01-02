@@ -84,17 +84,17 @@ export function runsDirFrom(flag: string | undefined): string {
 }
 
 export function schedulesDirFrom(runsDirFlag: string | undefined): string {
-  const runs = runsDirFrom(runsDirFlag);
   if (runsDirFlag ?? envSetting("RUNS_DIR")) {
     // A named runs folder keeps its schedules inside it: the folder it sits in is not the person's choice and may hold
     // a "schedules" of its own. The path holds the runs folder, so it is shielded with it. The person did not name
     // this one segment either, and a cloned project can carry it as a link.
-    const named = path.resolve(runs);
+    const named = path.resolve(runsDirFrom(runsDirFlag));
     const dir = path.join(named, "schedules");
     refuseLinksBelow(named, dir);
     return dir;
   }
-  // The default sits in the project's .aidea-board/ folder, behind the same link check as runs.
+  // The default sits in the project's .aidea-board/ folder, behind the same link check as runs. Saving and listing do
+  // not use the runs folder, so it is not looked at here: a link there is refused by the command that starts a run.
   const dir = defaultSchedulesDir();
   refuseLinksBelow(process.cwd(), dir);
   return dir;
