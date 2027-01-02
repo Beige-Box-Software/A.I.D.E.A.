@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { isTierChoice, type TierChoice } from "../core/board.ts";
-import { isRedactionSafe, redact, redactedJson, REDACTION_MARK, shield } from "../core/redact.ts";
+import { isRedactionSafe, oneLine, redact, redactedJson, REDACTION_MARK, shield } from "../core/redact.ts";
 
 /** 2: reviews moved to review/reviewers/<id>.json and reviewer task ids to reviewer-<id>. */
 export const RUN_FORMAT_VERSION = 2;
@@ -165,13 +165,8 @@ export function idList(value: unknown): string[] {
   return value.filter((x): x is string => typeof x === "string" && AGENT_ID.test(x)).slice(0, 50);
 }
 
-/** Free text read back from a run folder, as one short line. */
-export function oneLine(value: unknown, max: number): string {
-  if (typeof value !== "string") return "";
-  // eslint-disable-next-line no-control-regex
-  const flat = value.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").trim();
-  return flat.length > max ? flat.slice(0, max) + "…" : flat;
-}
+// oneLine() lives in core, because the code there that reads a model's answer needs it too. The run code still imports it from here.
+export { oneLine };
 
 /**
  * The ids this tool makes: a date and a short title ("2026-12-01-task-manager", with "-2" and up when

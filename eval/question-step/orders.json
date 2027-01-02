@@ -1,0 +1,62 @@
+{
+ "q1": {
+  "A": "plain8",
+  "B": "plain3",
+  "C": "old",
+  "D": "new"
+ },
+ "q2": {
+  "A": "plain8",
+  "B": "new",
+  "C": "plain3",
+  "D": "old"
+ },
+ "q3": {
+  "A": "old",
+  "B": "plain3",
+  "C": "new",
+  "D": "plain8"
+ },
+ "q4": {
+  "A": "plain8",
+  "B": "new",
+  "C": "plain3",
+  "D": "old"
+ },
+ "q5": {
+  "A": "old",
+  "B": "plain3",
+  "C": "new",
+  "D": "plain8"
+ },
+ "q6": {
+  "A": "plain8",
+  "B": "plain3",
+  "C": "new",
+  "D": "old"
+ },
+ "q7": {
+  "A": "plain8",
+  "B": "plain3",
+  "C": "old",
+  "D": "new"
+ },
+ "q8": {
+  "A": "plain3",
+  "B": "old",
+  "C": "plain8",
+  "D": "new"
+ },
+ "q9": {
+  "A": "old",
+  "B": "plain3",
+  "C": "new",
+  "D": "plain8"
+ },
+ "q10": {
+  "A": "old",
+  "B": "new",
+  "C": "plain3",
+  "D": "plain8"
+ }
+}
