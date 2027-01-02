@@ -42,6 +42,15 @@ The comments in the files named here explain them, and most have tests.
 - **The old addresses keep working** only through GitHub's redirects. The repository was `papamills86-moon/agent-review`, then `Beige-Box-Software/A.I.D.E.A.`, then `Beige-Box-Software/AIDEA`, and is now `Beige-Box-Software/A.Idea`. A new repository or fork under an old address would end its redirect and cut off the installs that use it. The product name was written with dots until 2026-12-30; `eval/` keeps that spelling because it records what was run.
 - **Token tracking** is never optional and never removed. Every API call is recorded, also one that failed or was cancelled after the stream started: in a run it goes to `usage.jsonl` (marked `partial`). `agents generate` has no run and only prints its tokens; a failed call there prints none yet, which is a gap to fix, not a pattern to copy.
 
+## Merging a pull request
+
+Two review bots read pull requests here: Cursor Bugbot and Graphify. GitHub requires only the two CI checks, and it merges a few seconds after they pass, which is minutes before either bot has commented. Nothing in GitHub makes a merge wait for the bots, so you wait:
+
+- Turn on auto-merge, or merge, only after both bots have reported on the newest commit and every review thread is answered and resolved. A bot has reported when its check run on that commit is completed. Graphify's comments arrive a few seconds after its check.
+- After a later push, ask for the reviews again. Bugbot does not run again by itself: comment `bugbot run` on the pull request. Graphify reviews a later push once pushes have stopped for 30 minutes, and its comment on the pull request says how to start it sooner.
+- A pull request that a bot does not pick up is not held for that bot. If a bot has started no check run ten minutes after the pull request opened, such as on one of Dependabot's if the bots skip those, go on without it.
+- When every check has passed and no thread is open, GitHub refuses auto-merge because nothing is left to wait for. Merge by squash instead.
+
 ## Workflow plugins
 
 - A workflow plugin such as Superpowers says how to work. This file wins where the two disagree, and a skill's request for approval adds no stop for work that can be undone.
