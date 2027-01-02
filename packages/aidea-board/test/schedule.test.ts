@@ -845,6 +845,10 @@ test("a linked runs folder does not stop saving or listing a schedule, only star
     const started = cli("bin-skill", ["schedule", "start", "last"], { cwd: t.dir, env: t.env });
     assert.equal(started.status, 1, started.stdout);
     assert.match(String(started.json().reason), /symbolic link/);
+    // The refusal offers --runs-dir, which looks for the schedule in another folder: it says what does start this one.
+    assert.match(String(started.json().reason), /saved in this workspace, so a named runs folder does not hold it: remove the link to start it\.$/);
+    const named = cli("bin-skill", ["schedule", "start", "last", "--runs-dir", outside], { cwd: t.dir, env: t.env });
+    assert.equal(named.status, 2, named.stdout);
     assert.deepEqual(fs.readdirSync(outside), []);
   } finally {
     t.cleanup();
@@ -872,20 +876,95 @@ test("a run that the schedule cannot record is not kept", async () => {
   const t = tempHome();
   try {
     const { runsDir, id, folder } = savedIn(t.dir, t.env);
+    const file = path.join(folder, "schedule.json");
+    const good = fs.readFileSync(file, "utf8");
+    // The record stops being one this build reads between the run being made and the run being recorded.
+    // The cause is given as it comes, and the message stays whole sentences with or without its full stop.
+    for (const [broken, message] of [
+      ["{}", /could not be recorded in schedule \S+: .* this build reads 1\)\. No run was made\.$/],
+      [JSON.stringify({ ...readJson(file), id: "2026-12-01-another-name" }), /could not be recorded in schedule \S+: .* did not write\. Save the idea again\. No run was made\.$/],
+    ] as const) {
+      fs.writeFileSync(file, good);
+      let runDir = "";
+      const started = cmdSchedule(["start", id, "--runs-dir", runsDir], async (idea, _values, claim) => {
+        claim(() => {
+          const run = RunStore.create(runsDir, idea, INIT);
+          runDir = run.dir;
+          fs.writeFileSync(file, broken);
+          return run;
+        });
+        return 0;
+      });
+      await assert.rejects(started, message);
+      assert.notEqual(runDir, "");
+      assert.equal(fs.existsSync(runDir), false);
+      assert.equal(fs.existsSync(path.join(folder, "starting.lock")), false);
+    }
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a run whose record cannot be written is not kept, and the schedule names no run", async (ctx) => {
+  const t = tempHome();
+  try {
+    const { runsDir, id, folder } = savedIn(t.dir, t.env);
     let runDir = "";
     const started = cmdSchedule(["start", id, "--runs-dir", runsDir], async (idea, _values, claim) => {
       claim(() => {
         const run = RunStore.create(runsDir, idea, INIT);
         runDir = run.dir;
-        // The record stops being one this build reads between the run being made and the run being recorded.
-        fs.writeFileSync(path.join(folder, "schedule.json"), "{}");
+        // A full disk, from here on: the record is written to a temp file and renamed onto schedule.json.
+        const rename = fs.renameSync;
+        ctx.mock.method(fs, "renameSync", (from: fs.PathLike, to: fs.PathLike) => {
+          if (String(to).endsWith("schedule.json")) throw Object.assign(new Error("ENOSPC: no space left on device, rename"), { code: "ENOSPC" });
+          return rename(from, to);
+        });
         return run;
       });
       return 0;
     });
-    await assert.rejects(started, /could not be recorded in schedule .*No run was made/);
+    await assert.rejects(started, /could not be recorded in schedule \S+: ENOSPC.*\. No run was made\.$/);
+    ctx.mock.restoreAll();
     assert.notEqual(runDir, "");
     assert.equal(fs.existsSync(runDir), false);
+    assert.equal(fs.existsSync(path.join(folder, "starting.lock")), false);
+    assert.equal(readJson(path.join(folder, "schedule.json")).last_run, undefined);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a run folder that cannot be removed is named, with the reason the run was not recorded", async (ctx) => {
+  const t = tempHome();
+  try {
+    const { runsDir, id, folder } = savedIn(t.dir, t.env);
+    let runDir = "";
+    const started = cmdSchedule(["start", id, "--runs-dir", runsDir], async (idea, _values, claim) => {
+      claim(() => {
+        const run = RunStore.create(runsDir, idea, INIT);
+        runDir = run.dir;
+        fs.writeFileSync(path.join(folder, "schedule.json"), "{}");
+        // What Windows answers while another program holds a file in the folder.
+        const rm = fs.rmSync;
+        ctx.mock.method(fs, "rmSync", (target: fs.PathLike, options?: fs.RmOptions) => {
+          if (String(target) === run.dir) throw Object.assign(new Error("EBUSY: resource busy or locked, rmdir"), { code: "EBUSY" });
+          return rm(target, options);
+        });
+        return run;
+      });
+      return 0;
+    });
+    const failure = await started.then(
+      () => "",
+      (e: Error) => e.message,
+    );
+    ctx.mock.restoreAll();
+    assert.notEqual(runDir, "");
+    // The first failure is the reason, and the message does not say that no run was made: the folder is still there.
+    assert.match(failure, /could not be recorded in schedule \S+: .* this build reads 1\)\. /);
+    assert.ok(failure.endsWith(`The run folder ${runDir} could not be removed: delete it by hand.`), failure);
+    assert.doesNotMatch(failure, /No run was made|EBUSY/);
     assert.equal(fs.existsSync(path.join(folder, "starting.lock")), false);
   } finally {
     t.cleanup();
@@ -897,15 +976,42 @@ test("a save that fails partway leaves no schedule folder behind", (ctx) => {
   try {
     const root = schedulesDir(t.dir);
     const write = fs.writeFileSync;
+    // Each file a save writes into the folder it claimed, in the order it writes them.
+    for (const name of [".gitignore", "schedule.json", "idea.md"]) {
+      const mocked = ctx.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, ...rest: [string, fs.WriteFileOptions?]) => {
+        if (path.dirname(String(file)) !== root && path.basename(String(file)).startsWith(name)) throw Object.assign(new Error("ENOSPC: no space left on device"), { code: "ENOSPC" });
+        return write(file, ...rest);
+      });
+      assert.throws(() => ScheduleStore.create(root, IDEA, { title: "meal plan" }), /ENOSPC/, name);
+      mocked.mock.restore();
+      assert.deepEqual(fs.readdirSync(root).filter((n) => n !== ".gitignore"), [], name);
+    }
+    // The name is free again: the next save gets it, not "-2".
+    assert.match(path.basename(ScheduleStore.create(root, IDEA, { title: "meal plan" }).dir), /-meal-plan$/);
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a save that fails and cannot remove its folder still reports the failure that caused it", (ctx) => {
+  const t = tempHome();
+  try {
+    const root = schedulesDir(t.dir);
+    const write = fs.writeFileSync;
     ctx.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, ...rest: [string, fs.WriteFileOptions?]) => {
-      if (String(file).includes("idea.md")) throw Object.assign(new Error("ENOSPC: no space left on device"), { code: "ENOSPC" });
+      if (path.basename(String(file)).startsWith("idea.md")) throw Object.assign(new Error("ENOSPC: no space left on device"), { code: "ENOSPC" });
       return write(file, ...rest);
+    });
+    const rm = fs.rmSync;
+    ctx.mock.method(fs, "rmSync", (target: fs.PathLike, options?: fs.RmOptions) => {
+      if (String(target).startsWith(root)) throw Object.assign(new Error("EBUSY: resource busy or locked, rmdir"), { code: "EBUSY" });
+      return rm(target, options);
     });
     assert.throws(() => ScheduleStore.create(root, IDEA, { title: "meal plan" }), /ENOSPC/);
     ctx.mock.restoreAll();
-    assert.deepEqual(fs.readdirSync(root).filter((n) => n !== ".gitignore"), []);
-    // The name is free again: the next save gets it, not "-2".
-    assert.match(path.basename(ScheduleStore.create(root, IDEA, { title: "meal plan" }).dir), /-meal-plan$/);
+    // The half-made folder is not a schedule, so it is not listed.
+    const listed = cli("bin-skill", ["schedule", "list"], { cwd: t.dir, env: t.env });
+    assert.match(listed.stdout, /^No schedules in /);
   } finally {
     t.cleanup();
   }
@@ -923,6 +1029,31 @@ test("a key in a long title is masked before the title is cut, wherever the cut 
       // No part of the key past its public prefix is left in the file.
       assert.ok(!meta.includes(key.slice(13, 17)), `${before}: ${meta}`);
     }
+  } finally {
+    t.cleanup();
+  }
+});
+
+test("a key in a title this tool did not write is masked before the title is cut", () => {
+  const t = tempHome();
+  try {
+    cli("bin-skill", ["schedule", "--title", "meal plan", IDEA], { cwd: t.dir, env: t.env });
+    const folder = onlySchedule(t.dir);
+    const file = path.join(folder, "schedule.json");
+    // Every build masks a title when it saves it, so only an edited or planted file holds a key. Here the cut at 40
+    // characters goes through the key and leaves a piece too short for the masking of what is printed to know.
+    const key = "sk-" + "Q7xLm2Zp9Rt4Vb8Nc3Hd6Jf1Kg5Ws0Ye";
+    const piece = key.slice(3, 9);
+    fs.writeFileSync(file, JSON.stringify({ ...readJson(file), title: `a plan for the whole team ${key}` }));
+    const listed = cli("bin-skill", ["schedule", "list", "--json"], { cwd: t.dir, env: t.env });
+    assert.equal(listed.status, 0, listed.stderr);
+    assert.ok(!listed.stdout.includes(piece), listed.stdout);
+    // Starting writes the record back and names the run folder by the title: neither holds a piece of the key.
+    const started = cli("bin-skill", ["schedule", "start", "last"], { cwd: t.dir, env: t.env });
+    assert.equal(started.status, 0, started.stderr + started.stdout);
+    assert.ok(!started.stdout.toLowerCase().includes(piece.toLowerCase()), started.stdout);
+    assert.ok(!fs.readFileSync(file, "utf8").includes(piece), fs.readFileSync(file, "utf8"));
+    assert.equal(readJson(file).title, "a plan for the whole team sk-…[redacted]");
   } finally {
     t.cleanup();
   }

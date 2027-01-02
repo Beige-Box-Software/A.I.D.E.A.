@@ -99,7 +99,15 @@ async function startSaved(argv: string[], start: ScheduleStarter, editionOptions
   if (loaded.idea.length > MAX_PROMPT_CHARS) {
     throw new RunError(`The idea saved in schedule ${loaded.record.id} is ${loaded.idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}. Save a shorter idea.`);
   }
-  const runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined);
+  let runsDir: string;
+  try {
+    runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : undefined);
+  } catch (e) {
+    // Only the default runs folder is refused, as a link. That refusal offers --runs-dir, and the schedules of a named
+    // runs folder are the ones inside it, so following it would not find this schedule.
+    if (e instanceof RunError) throw new RunError(`${e.message} Schedule ${loaded.record.id} was saved in this workspace, so a named runs folder does not hold it: remove the link to start it.`);
+    throw e;
+  }
   const refuseWhileGoing = (lastRun: string | undefined): void => {
     if (lastRun && runStillGoing(runsDir, lastRun)) {
       throw new UsageError(`Schedule ${loaded.record.id} still has run ${lastRun} going. Finish that run (next or resume), or delete its folder, before starting the schedule again.`);

@@ -30,8 +30,16 @@ const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const IGNORE_ALL = "# AIDEA: a schedule holds an idea to run later. Delete this file to commit it.\n*\n";
 const MAX_SAME_NAME = 500;
 const LOCK_FILE = "starting.lock";
-/** A title is one short line, cut when it is saved and again when it is read, so the record a start writes back is the one it read. */
 const TITLE_MAX = 40;
+
+/**
+ * A title is one short line, made the same way when it is saved and when it is read, so the record a start writes back
+ * is the one it read. It is masked before it is cut: a key that the cut went through would be too short for the
+ * masking to know, and a schedule.json that this tool did not write can hold one.
+ */
+function shortTitle(value: unknown): string {
+  return typeof value === "string" ? oneLine(redact(value), TITLE_MAX) : "";
+}
 
 function writeIgnoreFile(file: string): void {
   try {
@@ -82,7 +90,7 @@ export class ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id: raw.id as string,
       created_at: raw.created_at as string,
-      title: oneLine(raw.title, TITLE_MAX),
+      title: shortTitle(raw.title),
       // Joined into a path and printed: only an id that key masking leaves alone, as every id this tool makes is.
       ...(typeof raw.last_run === "string" && RUN_ID_RE.test(raw.last_run) && isRedactionSafe(raw.last_run) ? { last_run: raw.last_run } : {}),
     };
@@ -116,8 +124,15 @@ export class ScheduleStore {
       } catch (err) {
         // The schedule would not know this run, and a second start would make another. Nothing has run in it yet:
         // it is the folder `create` made a moment ago, so it is removed and the command fails with no run made.
-        fs.rmSync(run.dir, { recursive: true, force: true });
-        throw new RunError(`The run could not be recorded in schedule ${path.basename(this.dir)} (${(err as Error).message}). No run was made.`);
+        // A folder that cannot be removed is named in place of that, with the failure that came first.
+        const cause = (err as Error).message;
+        let left = "No run was made.";
+        try {
+          fs.rmSync(run.dir, { recursive: true, force: true });
+        } catch {
+          left = `The run folder ${run.dir} could not be removed: delete it by hand.`;
+        }
+        throw new RunError(`The run could not be recorded in schedule ${path.basename(this.dir)}: ${cause}${/[.!?]$/.test(cause) ? "" : "."} ${left}`);
       }
       return run;
     } finally {
@@ -133,20 +148,23 @@ export class ScheduleStore {
     writeIgnoreFile(path.join(root, ".gitignore"));
     const id = claimFolder(root, newRunId(idea, new Date(), init.title ?? ""));
     const store = new ScheduleStore(path.join(root, id));
-    writeIgnoreFile(path.join(store.dir, ".gitignore"));
     const record: ScheduleRecord = {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: new Date().toISOString(),
-      // Masked before it is cut: a key that the cut went through would be too short for the masking to know.
-      title: oneLine(redact(init.title ?? ""), TITLE_MAX),
+      title: shortTitle(init.title),
     };
     try {
+      writeIgnoreFile(path.join(store.dir, ".gitignore"));
       store.writeRecord(record);
       store.files.writeText("idea.md", idea.trim() + "\n");
     } catch (err) {
       // A folder with half a schedule in it would keep this name and push the next save to "-2". It was made empty a moment ago, by this command.
-      fs.rmSync(store.dir, { recursive: true, force: true });
+      try {
+        fs.rmSync(store.dir, { recursive: true, force: true });
+      } catch {
+        // The failure that stopped the save is the one to report.
+      }
       throw err;
     }
     return store;

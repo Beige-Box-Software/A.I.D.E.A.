@@ -5830,6 +5830,9 @@ var IGNORE_ALL2 = "# AIDEA: a schedule holds an idea to run later. Delete this f
 var MAX_SAME_NAME2 = 500;
 var LOCK_FILE = "starting.lock";
 var TITLE_MAX = 40;
+function shortTitle(value) {
+  return typeof value === "string" ? oneLine(redact(value), TITLE_MAX) : "";
+}
 function writeIgnoreFile2(file) {
   try {
     fs7.writeFileSync(file, IGNORE_ALL2, { encoding: "utf8", flag: "wx" });
@@ -5875,7 +5878,7 @@ var ScheduleStore = class _ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id: raw.id,
       created_at: raw.created_at,
-      title: oneLine(raw.title, TITLE_MAX),
+      title: shortTitle(raw.title),
       // Joined into a path and printed: only an id that key masking leaves alone, as every id this tool makes is.
       ...typeof raw.last_run === "string" && RUN_ID_RE.test(raw.last_run) && isRedactionSafe(raw.last_run) ? { last_run: raw.last_run } : {}
     };
@@ -5905,8 +5908,14 @@ var ScheduleStore = class _ScheduleStore {
       try {
         this.writeRecord({ ...this.read().record, last_run: path8.basename(run.dir) });
       } catch (err2) {
-        fs7.rmSync(run.dir, { recursive: true, force: true });
-        throw new RunError(`The run could not be recorded in schedule ${path8.basename(this.dir)} (${err2.message}). No run was made.`);
+        const cause = err2.message;
+        let left = "No run was made.";
+        try {
+          fs7.rmSync(run.dir, { recursive: true, force: true });
+        } catch {
+          left = `The run folder ${run.dir} could not be removed: delete it by hand.`;
+        }
+        throw new RunError(`The run could not be recorded in schedule ${path8.basename(this.dir)}: ${cause}${/[.!?]$/.test(cause) ? "" : "."} ${left}`);
       }
       return run;
     } finally {
@@ -5920,19 +5929,21 @@ var ScheduleStore = class _ScheduleStore {
     writeIgnoreFile2(path8.join(root, ".gitignore"));
     const id = claimFolder(root, newRunId(idea, /* @__PURE__ */ new Date(), init.title ?? ""));
     const store = new _ScheduleStore(path8.join(root, id));
-    writeIgnoreFile2(path8.join(store.dir, ".gitignore"));
     const record = {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: (/* @__PURE__ */ new Date()).toISOString(),
-      // Masked before it is cut: a key that the cut went through would be too short for the masking to know.
-      title: oneLine(redact(init.title ?? ""), TITLE_MAX)
+      title: shortTitle(init.title)
     };
     try {
+      writeIgnoreFile2(path8.join(store.dir, ".gitignore"));
       store.writeRecord(record);
       store.files.writeText("idea.md", idea.trim() + "\n");
     } catch (err2) {
-      fs7.rmSync(store.dir, { recursive: true, force: true });
+      try {
+        fs7.rmSync(store.dir, { recursive: true, force: true });
+      } catch {
+      }
       throw err2;
     }
     return store;
@@ -6052,7 +6063,13 @@ async function startSaved(argv, start, editionOptions) {
   if (loaded.idea.length > MAX_PROMPT_CHARS) {
     throw new RunError(`The idea saved in schedule ${loaded.record.id} is ${loaded.idea.length.toLocaleString()} characters; the limit is ${MAX_PROMPT_CHARS.toLocaleString()}. Save a shorter idea.`);
   }
-  const runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : void 0);
+  let runsDir;
+  try {
+    runsDir = runsDirFrom(typeof values["runs-dir"] === "string" ? values["runs-dir"] : void 0);
+  } catch (e) {
+    if (e instanceof RunError) throw new RunError(`${e.message} Schedule ${loaded.record.id} was saved in this workspace, so a named runs folder does not hold it: remove the link to start it.`);
+    throw e;
+  }
   const refuseWhileGoing = (lastRun) => {
     if (lastRun && runStillGoing(runsDir, lastRun)) {
       throw new UsageError(`Schedule ${loaded.record.id} still has run ${lastRun} going. Finish that run (next or resume), or delete its folder, before starting the schedule again.`);
