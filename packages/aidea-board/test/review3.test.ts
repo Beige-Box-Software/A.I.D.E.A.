@@ -32,12 +32,14 @@ const harnessRun = (dir: string, idea: string, options = {}) => RunStore.create(
 const SKILL_SCRIPT = path.resolve(ROOT, "../../skills/aidea/scripts/aidea.mjs");
 
 // Made-up keys in the shapes the providers issue. None of them is real.
+// The Google and OpenRouter ones are written in two pieces, and a new one goes in the same way: GitHub's secret
+// scanning reads a whole one in a file as a leaked key and opens an alert on the repository.
 const ANT = "sk-ant-api03-hT4mQ9_xLw2Vb7RkYc0NpZ8-sJd5FgA1uE6oIiB3tKyGnHrXvWqUz_MlCjPa-O2e7D9fS4h6T1bV8kR0yN3cZ5wLxAA";
 const PROJ = "sk-proj-Qw7_eRt2YuI9oPa-S4dFgH6jKl1ZxCvBn-M8qWeR5tYuI3oPaS0dFgHjKl";
 const GHP = "ghp_kaxUh0JY44VatZJtumhbiWlTT2D862s0eQgS";
-const GOOGLE = "AIzaSyD4k9Lm2Qx7Vb0NcR8tYw3ZpH6jFgU1eKs";
+const GOOGLE = "AIza" + "SyD4k9Lm2Qx7Vb0NcR8tYw3ZpH6jFgU1eKs";
 const HEX = "sk-0f3a9c7e1b5d2468ace0bdf13579a2c4";
-const OPENROUTER = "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";
+const OPENROUTER = "sk-or-" + "v1-0f3a9c7e1b5d2468ace0bdf13579a2c40f3a9c7e1b5d2468ace0bdf13579a2c4";
 /** A short proxy key with hyphens (the shape LiteLLM issues): no long stretch without a hyphen, so only where it stands marks it as a key. */
 const LITE = "sk-Xr3fQ2Lm-Pz7KdW0a-B4cYtU9e";
 const KEYS = [ANT, PROJ, GHP, GOOGLE, HEX, OPENROUTER, LITE];
