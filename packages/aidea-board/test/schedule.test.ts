@@ -910,3 +910,20 @@ test("a save that fails partway leaves no schedule folder behind", (ctx) => {
     t.cleanup();
   }
 });
+
+test("a key in a long title is masked before the title is cut, wherever the cut falls", () => {
+  const t = tempHome();
+  try {
+    const key = "sk-ant-api03-" + "hT4mQ9xLw2Vb7RkYc0NpZ8sJd5FgA1uE6oIiB3tKy";
+    const root = schedulesDir(t.dir);
+    // The title is cut at 40 characters. Each save puts the key one character later, so the cut goes through every part of it.
+    for (let before = 12; before <= 38; before++) {
+      const store = ScheduleStore.create(root, IDEA, { title: `${"plan ".repeat(8).slice(0, before - 1)} ${key}` });
+      const meta = fs.readFileSync(path.join(store.dir, "schedule.json"), "utf8");
+      // No part of the key past its public prefix is left in the file.
+      assert.ok(!meta.includes(key.slice(13, 17)), `${before}: ${meta}`);
+    }
+  } finally {
+    t.cleanup();
+  }
+});

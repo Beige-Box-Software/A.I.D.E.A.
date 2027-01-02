@@ -5925,7 +5925,8 @@ var ScheduleStore = class _ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: (/* @__PURE__ */ new Date()).toISOString(),
-      title: oneLine(init.title, TITLE_MAX)
+      // Masked before it is cut: a key that the cut went through would be too short for the masking to know.
+      title: oneLine(redact(init.title ?? ""), TITLE_MAX)
     };
     try {
       store.writeRecord(record);

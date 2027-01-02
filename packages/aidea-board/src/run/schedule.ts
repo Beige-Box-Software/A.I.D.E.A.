@@ -7,7 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { isRedactionSafe } from "../core/redact.ts";
+import { isRedactionSafe, redact } from "../core/redact.ts";
 import { madeHere, newRunId, oneLine, RUN_ID_RE, RunError, RunStore } from "./store.ts";
 
 export const SCHEDULE_FORMAT_VERSION = 1;
@@ -138,7 +138,8 @@ export class ScheduleStore {
       version: SCHEDULE_FORMAT_VERSION,
       id,
       created_at: new Date().toISOString(),
-      title: oneLine(init.title, TITLE_MAX),
+      // Masked before it is cut: a key that the cut went through would be too short for the masking to know.
+      title: oneLine(redact(init.title ?? ""), TITLE_MAX),
     };
     try {
       store.writeRecord(record);
