@@ -13,11 +13,10 @@ It runs on your machine. There is no account, no hosted service and no database.
 
 The skill is the folder [`skills/aidea`](skills/aidea/SKILL.md). It needs Node.js 20 or newer on the machine.
 
-**Claude Code**, as a plugin:
+**Claude Code**, as a plugin. This one command adds the marketplace and installs `aidea`:
 
 ```
-/plugin marketplace add Beige-Box-Software/A.Idea
-/plugin install aidea@aidea
+/plugin install aidea --marketplace Beige-Box-Software/A.Idea
 ```
 
 The plugin declares no version, so it follows this repository's commits: `/plugin marketplace update aidea` (or turning on auto-update for the marketplace under **Marketplaces** in `/plugin`) brings in the latest.
